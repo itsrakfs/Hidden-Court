@@ -1929,6 +1929,10 @@ html:not(.lite) .pod.p1 .av[class*="tk-"]{animation:none}
 .rf-t{grid-column:1/-1;margin:6px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-weight:700}
 .tgrid{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .tgrid label{font-size:12.5px}
+.bc{position:relative}
+.rsh{position:absolute;top:12px;right:12px;left:auto;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;padding:0}
+.rsh:hover,.rsh:focus-visible{color:var(--accent);border-color:var(--accent)}
+.rsh svg{width:16px;height:16px}
 </style>
 
 </head><body><div id="maint" hidden></div><div id="courtbg" aria-hidden="true"><svg viewBox="0 0 200 300" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="20" y="20" width="160" height="260" rx="4"/><path d="M20 150h160M100 80v140M20 80h160M20 220h160" /><path d="M20 150h160" stroke-width="3" stroke-dasharray="3 5"/></svg></div><div id="splash" aria-hidden="true"><svg class="sp-c" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="1"><rect class="l1" x="40" y="80" width="320" height="540" rx="4" pathLength="1"/><path class="l2" d="M40 350H360" pathLength="1"/><path class="l3" d="M40 215H360M40 485H360" pathLength="1"/><path class="l4" d="M200 215V485" pathLength="1"/></g></svg><i class="sp-ball"></i><div class="sp-m"><svg  viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="sb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a0830"/><stop offset="1" stop-color="#06050c"/></linearGradient><linearGradient id="ss1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9f8"/><stop offset="1" stop-color="#ff2bd6"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#sb1)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="16.4" fill="none" stroke="#ff2bd6" stroke-opacity=".55" stroke-width="1.5"/><g fill="none" stroke="#00f0ff" stroke-opacity=".5" stroke-width="1.1"><rect x="11" y="11" width="42" height="42" rx="3"/><path d="M11 32h6M47 32h6"/></g><path d="M22 18v28M42 18v28M22 32h20" fill="none" stroke="url(#ss1)" stroke-width="5.6" stroke-linecap="round"/><circle cx="49.5" cy="15" r="2.6" fill="#39ff88"/></svg></div><div class="sp-t"><b class="en">THE HIDDEN COURT</b><small class="en">PADEL RANKING</small></div><div class="sp-b"><i></i></div></div><script>try{if(!sessionStorage.getItem("hc_i")&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){document.getElementById("splash").classList.add("intro");sessionStorage.setItem("hc_i","1");}}catch(e){}</script><div id="root" dir="rtl" lang="ar">
@@ -2219,8 +2223,8 @@ html:not(.lite) .pod.p1 .av[class*="tk-"]{animation:none}
     const pips = lv ? [1,2,3].map(n => '<rect x="'+(13.75+(n-1)*7.5)+'" y="38.4" width="5.5" height="2.5" rx="1.25" fill="'+(n <= lv ? L : C)+'" fill-opacity="'+(n <= lv ? 1 : .3)+'"/>').join('') : '';
     return '<svg class="tbi" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#0d0a18" stroke="'+C+'" stroke-opacity=".7" stroke-width="2"/><path d="M3 24h5M40 24h5" stroke="'+C+'" stroke-opacity=".45" stroke-width="1.4"/><g transform="translate(24 '+(lv ? 21.4 : 24)+') scale('+(lv ? .8 : .86)+') translate(-24 -24)">'+tierGlyph(k, C, '#0a0814')+'</g>'+pips+'<circle cx="38" cy="10" r="3.1" fill="#3dff88"/></svg>';
   };
-  const tIcImg = {};
-  const loadTierIcons = () => Promise.all(Object.keys(TCOL).map(k => new Promise(r => { if(tIcImg[k]) return r(); const im = new Image(); im.onload = () => { tIcImg[k] = im; r(); }; im.onerror = () => r(); im.src = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(tierIcon(k, 'badge', 0).replace('<svg ', '<svg width="192" height="192" ')); })));
+  const tIcImg = {}, tCrImg = {};
+  const loadTierIcons = () => Promise.all(Object.keys(TCOL).map(k => Promise.all([[tIcImg, tierIcon(k, 'badge', 0).replace('<svg ', '<svg width="192" height="192" ')], [tCrImg, tierIcon(k, 'chip').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" ').replace(/currentColor/g, TCOL[k][0])]].map(a => new Promise(r => { if(a[0][k]) return r(); const im = new Image(); im.onload = () => { a[0][k] = im; r(); }; im.onerror = () => r(); im.src = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(a[1]); })))));
   const TCOL = {leg:['#ff3df0','#ffc2fb','255,61,240'], eme:['#10e08a','#b6ffdc','16,224,138'], dia:['#5ee7ff','#d3f8ff','94,231,255'], gld:['#f2c14e','#ffe9a6','242,193,78'], slv:['#aab4c3','#e3e8ef','170,180,195'], brz:['#d08a4e','#f0c39c','208,138,78']};
   const tierTag = (p, ex) => { const t = tierOf(p); return '<span class="tier en t-'+t.k+(ex ? ' '+ex : '')+'" style="--tc:'+TCOL[t.k][0]+'" title="'+t.n+'">'+tierIcon(t.k, 'chip')+t.n+'</span>'; };
   const tierChip = p => tierTag(p);
@@ -2281,6 +2285,7 @@ html:not(.lite) .pod.p1 .av[class*="tk-"]{animation:none}
   function cnTxt(c){ const t = String(c.cancel || ''); if(LANG !== 'en') return t; const r = tr(t); return /[\u0600-\u06FF]/.test(r) ? 'Withdrawing a day or less before the tournament deducts '+(c.penalty|0)+' point'+((c.penalty|0) === 1 ? '' : 's') : r; }
   Object.assign(EN_D, {"باقي {} نقطة لـ {}": "{} pts to {}", "باقي {} نقطة لـ {} {}": "{} pts to {} {}", "أعلى مستوى في الدوري": "Top tier in the league", "التصنيفات": "Tiers", "تصنيفك بيتحدد بنقاطك، وكل تصنيف ليه 3 مستويات.": "Your tier is set by your points, and each tier has 3 levels.", "ليجيندري بيتفتح من {} نقطة وهو مستوى واحد.": "Legendary unlocks at {} points and has a single level."}); /* en-add3 */
   Object.assign(EN_D, {"نقاط الشهر · الترتيب": "Month pts · Rank"}); /* en-add4 */
+  Object.assign(EN_D, {"شارك القاعدة كصورة": "Share this rule as an image"}); /* en-add5 */
   function setLang(l){ LANG = l === 'en' ? 'en' : 'ar'; try{ localStorage.setItem('hc_lang', LANG); }catch(e){} trc.clear(); i18nApply(); renderAll(); trNode(document.body); }
   (function(){ const p = CanvasRenderingContext2D.prototype, f = p.fillText, st = p.strokeText, mt = p.measureText;
     p.fillText = function(t){ if(LANG === 'en'){ arguments[0] = tr(String(t)); this.direction = 'ltr'; } return f.apply(this, arguments); };
@@ -2495,6 +2500,7 @@ html:not(.lite) .pod.p1 .av[class*="tk-"]{animation:none}
   const lateTxt = c => 'أي فريق بيتأخر '+c.lateMin+' دقايق بيتخصم له '+c.lateGames+' أشواط من أول ماتش.';
   const lateSub = c => 'أول ماتش بس: الفريق بيبدأ 0-'+c.lateGames+' وبيلعبه عادي.';
   const lastTxt = c => 'أي لاعب بيطلع مركز أخير '+c.lastTimes+' مرات بيتوقف عن اللعب لمدة '+banTxt(c.lastBan)+'.';
+  const rb = k => '<button class="rsh" type="button" data-rshare="'+k+'" aria-label="شارك القاعدة كصورة">'+ico('share')+'</button>';
   function rulesHtml(){
     const c = S.cfg, mx = Math.max(1, ...c.finish);
     const ladder = c.finish.map((v,i) => '<div class="step'+(i===0?' top':'')+'" style="--i:'+i+'"><span class="sv num">'+v+'</span><i style="height:'+(10+Math.round(v/mx*110))+'px"></i><span class="sl">'+(ORD[i]||('#'+(i+1)))+'</span></div>').join('');
@@ -2503,16 +2509,16 @@ html:not(.lite) .pod.p1 .av[class*="tk-"]{animation:none}
     const pz = [2,1,3].map(k => '<div class="pz'+(k===1?' first':'')+'"><b class="num">'+k+'</b><span>المركز '+ORD[k-1]+'</span></div>').join('');
     let h = '';
     h += '<section class="bc s2"><span class="k">FORMAT</span><h3>'+c.teams+' فرق</h3><p>كل فريق بيلعب ضد كل الفرق الباقية.</p>'+fmtSvg(c.teams)+'</section>';
-    h += '<section class="bc s4"><span class="k">POINTS</span><h3>نقاط المراكز</h3><p>النقاط بتتوزع على حسب مركز فريقك في الجلسة.</p><div class="ladder">'+ladder+'</div><span class="chip"><b>×2</b>'+esc(swTxt(c.sweep))+'</span></section>';
-    h += '<section class="bc s3"><span class="k">STREAK</span><h3>الستريك</h3><div class="streak">'+nodes+'</div><div class="stl">'+stkLadder(c).map(x => '<span class="'+(x[1] > c.streakBonus ? 'big' : '')+'"><i class="num">'+x[0]+'</i><b class="num">'+sgn(x[1])+'</b></span>').join('')+'<em>وهكذا</em></div><ul><li>كل دورة تحضرها ورا بعض بتزود الستريك 1، سواء كسبت أو خسرت.</li><li>الغياب عن دورة بيصفّر الستريك.</li><li>'+stkTxt(c)+'</li><li>أعلى ستريك وصلتله بيظهر في بروفايلك.</li></ul></section>';
-    h += '<section class="bc s3"><span class="k">TIERS</span><h3>التصنيفات</h3><p>تصنيفك بيتحدد بنقاطك، وكل تصنيف ليه 3 مستويات.</p>'+tierLadder()+'<p>ليجيندري بيتفتح من '+TIER_DEFS()[15].lo+' نقطة وهو مستوى واحد.</p></section>';
-    h += '<section class="bc s3 mvpcard"><span class="k">MVP</span><div class="big num">'+sgn(c.mvpBonus)+'</div><h3>لاعب الدورة</h3><ul><li>لاعب واحد بس في كل دورة بيبقى لاعب الدورة.</li><li>بياخد النقطة فورًا، واسمه بيظهر في الترتيب باللون السماوي.</li><li>عدد مرات التتويج بيظهر في بروفايل اللاعب.</li></ul><span class="mvpname"><span class="badge">MVP</span>اسم اللاعب</span></section>';
-    h += '<section class="bc s3"><span class="k">PRIZES</span><h3>جوايز الشهر</h3><div class="prizes">'+pz+'</div><p>'+esc(c.prizes)+'</p></section>';
-    h += '<section class="bc s3"><span class="k">SCHEDULE</span><h3>المواعيد</h3><div class="days">'+c.days.map(d => '<span class="day">'+esc(d)+'</span>').join('')+'</div><div class="clock">'+esc(c.time)+'</div><div class="penalty"><span class="big bigdn num">−'+c.penalty+'</span><p>'+esc(cnTxt(c))+'</p></div></section>';
-    h += '<section class="bc s3 late"><span class="k">LATE</span><h3>التأخير</h3><div class="sbd" dir="ltr"><b class="num">0</b><i></i><b class="num dn">'+c.lateGames+'</b></div><p>'+esc(lateTxt(c))+'</p><span class="chip">'+esc(lateSub(c))+'</span></section>';
+    h += '<section class="bc s4"><span class="k">POINTS</span>'+rb('points')+'<h3>نقاط المراكز</h3><p>النقاط بتتوزع على حسب مركز فريقك في الجلسة.</p><div class="ladder">'+ladder+'</div><span class="chip"><b>×2</b>'+esc(swTxt(c.sweep))+'</span></section>';
+    h += '<section class="bc s3"><span class="k">STREAK</span>'+rb('streak')+'<h3>الستريك</h3><div class="streak">'+nodes+'</div><div class="stl">'+stkLadder(c).map(x => '<span class="'+(x[1] > c.streakBonus ? 'big' : '')+'"><i class="num">'+x[0]+'</i><b class="num">'+sgn(x[1])+'</b></span>').join('')+'<em>وهكذا</em></div><ul><li>كل دورة تحضرها ورا بعض بتزود الستريك 1، سواء كسبت أو خسرت.</li><li>الغياب عن دورة بيصفّر الستريك.</li><li>'+stkTxt(c)+'</li><li>أعلى ستريك وصلتله بيظهر في بروفايلك.</li></ul></section>';
+    h += '<section class="bc s3"><span class="k">TIERS</span>'+rb('tiers')+'<h3>التصنيفات</h3><p>تصنيفك بيتحدد بنقاطك، وكل تصنيف ليه 3 مستويات.</p>'+tierLadder()+'<p>ليجيندري بيتفتح من '+TIER_DEFS()[15].lo+' نقطة وهو مستوى واحد.</p></section>';
+    h += '<section class="bc s3 mvpcard"><span class="k">MVP</span>'+rb('mvp')+'<div class="big num">'+sgn(c.mvpBonus)+'</div><h3>لاعب الدورة</h3><ul><li>لاعب واحد بس في كل دورة بيبقى لاعب الدورة.</li><li>بياخد النقطة فورًا، واسمه بيظهر في الترتيب باللون السماوي.</li><li>عدد مرات التتويج بيظهر في بروفايل اللاعب.</li></ul><span class="mvpname"><span class="badge">MVP</span>اسم اللاعب</span></section>';
+    h += '<section class="bc s3"><span class="k">PRIZES</span>'+rb('prizes')+'<h3>جوايز الشهر</h3><div class="prizes">'+pz+'</div><p>'+esc(c.prizes)+'</p></section>';
+    h += '<section class="bc s3"><span class="k">SCHEDULE</span>'+rb('schedule')+'<h3>المواعيد</h3><div class="days">'+c.days.map(d => '<span class="day">'+esc(d)+'</span>').join('')+'</div><div class="clock">'+esc(c.time)+'</div><div class="penalty"><span class="big bigdn num">−'+c.penalty+'</span><p>'+esc(cnTxt(c))+'</p></div></section>';
+    h += '<section class="bc s3 late"><span class="k">LATE</span>'+rb('late')+'<h3>التأخير</h3><div class="sbd" dir="ltr"><b class="num">0</b><i></i><b class="num dn">'+c.lateGames+'</b></div><p>'+esc(lateTxt(c))+'</p><span class="chip">'+esc(lateSub(c))+'</span></section>';
     const pips = Array.from({length:Math.max(1,Math.min(6,c.lastTimes|0))}, (_,i) => '<span class="pip num">'+(i+1)+'</span>').join('<span class="link"></span>');
-    h += '<section class="bc s3 lastp"><span class="k">LAST PLACE</span><h3>المركز الأخير</h3><div class="strikes">'+pips+'<span class="link"></span><span class="pip ban" aria-hidden="true"><i></i><i></i></span></div><p>'+esc(lastTxt(c))+'</p></section>';
-    S.rules.forEach(r => { h += '<section class="bc s3 extra"><span class="k">NOTES</span><h3>'+esc(r.title)+'</h3><ul>'+r.items.map(i => '<li>'+esc(i)+'</li>').join('')+'</ul></section>'; });
+    h += '<section class="bc s3 lastp"><span class="k">LAST PLACE</span>'+rb('last')+'<h3>المركز الأخير</h3><div class="strikes">'+pips+'<span class="link"></span><span class="pip ban" aria-hidden="true"><i></i><i></i></span></div><p>'+esc(lastTxt(c))+'</p></section>';
+    S.rules.forEach((r, ri) => { h += '<section class="bc s3 extra"><span class="k">NOTES</span>'+rb('n'+ri)+'<h3>'+esc(r.title)+'</h3><ul>'+r.items.map(i => '<li>'+esc(i)+'</li>').join('')+'</ul></section>'; });
     return h;
   }
 
@@ -2788,6 +2794,7 @@ function lgSchedule(L){
     const cp = e.target.closest('[data-pcopy]'); if(cp){ const u = playerUrl(cp.getAttribute('data-pcopy'));
       try{ if(navigator.share && /Mobi|Android/i.test(navigator.userAgent)){ await navigator.share({url:u, title:'THE HIDDEN COURT'}); return; } await navigator.clipboard.writeText(u); toast('تم نسخ الرابط'); }catch(x){ toast(u); } }
   });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-rshare]'); if(b) shareImage('rules', b.getAttribute('data-rshare')); });
   $('card').addEventListener('click', e => { const g = e.target.closest('[data-ppage]'); if(g){ const id = g.getAttribute('data-ppage'); vtGo($('card').querySelector('.ch .av'), () => { hide(); setView('player', id); }, '.pph .av'); } });
 
   /* ---------- history engine with reasons + undo ---------- */
@@ -3244,7 +3251,7 @@ function lgSchedule(L){
       let fs = i === 0 ? 38 : 32; g.font = '700 '+fs+'px '+FB; while(fs > 20 && g.measureText(p.name).width > cw-30){ fs -= 2; g.font = '700 '+fs+'px '+FB; }
       g.fillStyle = p.is_mvp ? '#38bdf8' : '#ffffff'; g.fillText(p.name, x+cw/2, y+34+av+62);
       g.font = (i === 0 ? '900 80px ' : '900 62px ')+FD; g.fillStyle = md[1]; g.fillText(String(p.points), x+cw/2, y+34+av+(i === 0 ? 142 : 128));
-      g.font = '700 18px '+FD; g.fillStyle = '#8f84b0'; try{ g.letterSpacing = '6px'; }catch(e){} g.fillText('PTS', x+cw/2, y+h-30); try{ g.letterSpacing = '0px'; }catch(e){}
+      tierMini(g, p, x+cw/2, y+h-34, 'center', 19);
     });
     const rh = 98, rg = 14, free = H - 190 - (base + 40), step = rest.length ? Math.min(rh+rg+14, Math.floor(free/rest.length)) : 0, rh2 = Math.min(rh, step-rg);
     rest.forEach((p, j) => {
@@ -3255,7 +3262,7 @@ function lgSchedule(L){
       chAv(g, imgs[i], p.name, x+118, cy-ar/2, ar, 'rgba(255,255,255,.35)', 2);
       g.textAlign = 'left'; let fs = 32; g.font = '700 '+fs+'px '+FB; while(fs > 20 && g.measureText(p.name).width > 460){ fs -= 2; g.font = '700 '+fs+'px '+FB; }
       g.fillStyle = p.is_mvp ? '#38bdf8' : '#f1ecfa'; g.fillText(p.name, x+118+ar+24, cy-12);
-      const bx = x+118+ar+24, bw = 400; rr(g,bx,cy+16,bw,9,4); g.fillStyle = '#1d1636'; g.fill(); rr(g,bx,cy+16,Math.max(9,bw*p.points/mx),9,4); g.fillStyle = '#00f0ff'; g.fill();
+      const bx = x+118+ar+24, bw = 330; tierMini(g, p, x+w-150, cy+2, 'right', 21); rr(g,bx,cy+16,bw,9,4); g.fillStyle = '#1d1636'; g.fill(); rr(g,bx,cy+16,Math.max(9,bw*p.points/mx),9,4); g.fillStyle = '#00f0ff'; g.fill();
       g.textAlign = 'right'; g.font = '900 48px '+FD; g.fillStyle = '#ffffff'; g.fillText(String(p.points), x+w-30, cy+2);
     });
     siteFoot(g,W,H);
@@ -3267,8 +3274,8 @@ function lgSchedule(L){
     words.forEach(w => { const t = cur ? cur+' '+w : w; if(g.measureText(t).width > maxW && cur){ lines.push(cur); cur = w; } else cur = t; });
     if(cur) lines.push(cur); return lines;
   }
-  async function drawRules(){
-    await loadFonts();
+  async function drawRules(only){
+    await loadFonts(); const want = k => !only || only === k;
     const c = S.cfg, W = 1080, T = document.createElement('canvas'); T.width = W; T.height = 4200; const g = T.getContext('2d');
     const card = (x,y,w,h,acc,glow) => { rr(g,x,y,w,h,30); g.fillStyle = '#150e25'; g.fill(); if(glow){ const gr = g.createLinearGradient(0,y,0,y+h); gr.addColorStop(0,glow); gr.addColorStop(.6,'rgba(0,0,0,0)'); rr(g,x,y,w,h,30); g.fillStyle = gr; g.fill(); } g.lineWidth = 2; g.strokeStyle = acc || '#2d2248'; rr(g,x,y,w,h,30); g.stroke(); };
     const lab = (x,y,t,col) => { g.direction = 'ltr'; g.textAlign = 'left'; g.font = '600 20px '+FD; g.fillStyle = col || '#b9a2ff'; try{ g.letterSpacing = '6px'; }catch(e){} g.fillText(t, x, y); try{ g.letterSpacing = '0px'; }catch(e){} };
@@ -3279,42 +3286,52 @@ function lgSchedule(L){
     g.textBaseline = 'middle';
     let y = 0; const X = 60, WD = 960, XR = X+WD-40;
     // POINTS
-    { g.font = '600 26px '+FB; const sw = wrapT(g,'×2  '+swTxt(c.sweep),880), h = 470 + (sw.length-1)*34; card(X,y,WD,h); lab(X+40,y+52,'POINTS'); ttl(XR,y+118,'نقاط المراكز'); para(XR,y+172,'النقاط بتتوزع على حسب مركز فريقك في الجلسة.',860,28,null,36);
+    if(want('points')){ g.font = '600 26px '+FB; const sw = wrapT(g,'×2  '+swTxt(c.sweep),880), h = 470 + (sw.length-1)*34; card(X,y,WD,h); lab(X+40,y+52,'POINTS'); ttl(XR,y+118,'نقاط المراكز'); para(XR,y+172,'النقاط بتتوزع على حسب مركز فريقك في الجلسة.',860,28,null,36);
       const fin = c.finish, mx = Math.max(1,...fin), n = fin.length, cw = Math.min(112,(WD-80-(n-1)*10)/n), gp = n>1 ? (WD-80-n*cw)/(n-1) : 0, base = y+340;
       fin.forEach((v,i) => { const bx = XR-cw-i*(cw+gp), bh = 16+Math.round(v/mx*78); rr(g,bx,base-bh,cw,bh,Math.min(14,bh/2)); g.fillStyle = i===0 ? '#9b7bff' : '#2a1f47'; g.fill(); g.direction = 'ltr'; g.textAlign = 'center'; g.font = '700 '+(cw<80?30:38)+'px '+FD; g.fillStyle = i===0 ? '#b9a2ff' : '#f1ecfa'; g.fillText(String(v), bx+cw/2, base-bh-26); g.direction = 'rtl'; g.font = '500 '+(cw<80?20:24)+'px '+FB; g.fillStyle = '#a094bd'; g.fillText(ORD[i]||('#'+(i+1)), bx+cw/2, base+30, cw+gp-4); });
       g.direction = 'rtl'; g.textAlign = 'right'; g.font = '600 26px '+FB; g.fillStyle = '#f1ecfa'; sw.forEach((l,k) => g.fillText(l, XR, y+h-40-(sw.length-1-k)*34, 880)); y += h+26; }
     // STREAK
-    { const N = Math.max(2,Math.min(8,c.streakEvery|0)); const L = ['كل دورة تحضرها ورا بعض بتزود الستريك 1، سواء كسبت أو خسرت.','الغياب عن دورة بيصفّر الستريك.',stkTxt(c),'أعلى ستريك وصلتله بيظهر في بروفايلك.'];
+    if(want('streak')){ const N = Math.max(2,Math.min(8,c.streakEvery|0)); const L = ['كل دورة تحضرها ورا بعض بتزود الستريك 1، سواء كسبت أو خسرت.','الغياب عن دورة بيصفّر الستريك.',stkTxt(c),'أعلى ستريك وصلتله بيظهر في بروفايلك.'];
       let yy = y+280; g.font = '500 28px '+FB; const hh = 280 + L.reduce((a,t) => a + wrapT(g,t,830).length*40+8, 0) + 36;
       card(X,y,WD,hh); lab(X+40,y+52,'STREAK'); ttl(XR,y+118,'الستريك');
       const cy = y+205, step = (WD-160)/(N-0.4), x0 = XR-30;
       for(let i=0;i<N;i++){ const x = x0 - i*step; if(i<N-1){ g.strokeStyle = '#9b7bff'; g.lineWidth = 4; g.beginPath(); g.moveTo(x-30,cy); g.lineTo(x-step+(i===N-2?42:30),cy); g.stroke(); } }
       for(let i=0;i<N;i++){ const x = x0 - i*step; if(i===N-1) node(x,cy,40,sgn(c.streakBonus),true,'#9b7bff'); else node(x,cy,30,String(i+1),true,'#9b7bff'); }
       bullets(XR,yy+30,L,830,28,40); y += hh+26; }
+    // TIERS
+    if(want('tiers')){ const TD = TIER_DEFS(), ks = ['leg','eme','dia','gld','slv','brz'], rh = 96, hh = 236 + ks.length*rh + 28;
+      card(X,y,WD,hh); lab(X+40,y+52,'TIERS'); ttl(XR,y+118,'التصنيفات'); para(XR,y+172,'تصنيفك بيتحدد بنقاطك، وكل تصنيف ليه 3 مستويات.',860,28,null,36);
+      ks.forEach((k,i) => { const ry = y+216+i*rh, c = TCOL[k], ds = TD.filter(d => d.k === k), ic = tIcImg[k];
+        rr(g,X+30,ry,WD-60,rh-14,22); g.fillStyle = 'rgba('+c[2]+',.09)'; g.fill(); g.lineWidth = 2; g.strokeStyle = 'rgba('+c[2]+',.45)'; g.stroke();
+        if(ic) g.drawImage(ic, X+WD-30-14-68, ry+(rh-14-68)/2, 68, 68);
+        g.direction = 'ltr'; g.textAlign = 'right'; g.textBaseline = 'middle'; g.font = '800 34px '+FD; g.fillStyle = c[0]; try{ g.letterSpacing = '3px'; }catch(e){} g.fillText(ds[0].nm.toUpperCase(), X+WD-30-14-68-18, ry+(rh-14)/2+2); try{ g.letterSpacing = '0px'; }catch(e){}
+        ds.forEach((d,j) => { const cw = k === 'leg' ? 150 : 148, cx = 640-cw-j*(cw+10), cy = ry+(rh-14-52)/2; rr(g,cx,cy,cw,52,14); g.fillStyle = 'rgba(255,255,255,.06)'; g.fill();
+          g.direction = 'ltr'; g.textAlign = 'center'; g.font = '700 24px '+FD; g.fillStyle = c[1]; g.fillText(k === 'leg' ? d.lo+'+' : d.lv+' · '+d.lo+'–'+d.hi, cx+cw/2, cy+27); }); });
+      y += hh+26; }
     // MVP | PRIZES
-    { const w2 = (WD-26)/2, xa = X+w2+26, xb = X, mvpL = ['لاعب واحد بس في كل دورة.','بياخد النقطة فورًا واسمه بيظهر باللون السماوي.','عدد مرات التتويج بيظهر في بروفايله.'];
+    if(want('mvp') || want('prizes')){ const wm = want('mvp'), wp = want('prizes'), pair = wm && wp, w2 = pair ? (WD-26)/2 : WD, xa = pair ? X+w2+26 : X, xb = X, mvpL = ['لاعب واحد بس في كل دورة.','بياخد النقطة فورًا واسمه بيظهر باللون السماوي.','عدد مرات التتويج بيظهر في بروفايله.'];
       g.font = '500 26px '+FB; const nl = t => wrapT(g,t,w2-72).length;
-      const h = Math.max(470, 296 + mvpL.reduce((a,t) => a + (wrapT(g,t,w2-102).length*36+8), 0) + 44, 316 + nl(c.prizes)*38 + 44);
-      card(xa,y,w2,h,'rgba(56,189,248,.4)','rgba(56,189,248,.10)'); lab(xa+36,y+52,'MVP','#38bdf8'); g.direction = 'ltr'; g.textAlign = 'left'; g.font = '700 120px '+FD; g.fillStyle = '#38bdf8'; g.fillText(sgn(c.mvpBonus), xa+34, y+150);
-      ttl(xa+w2-36,y+232,'لاعب الدورة',null,w2-72); bullets(xa+w2-36,y+296,mvpL,w2-72,26,36);
-      card(xb,y,w2,h); lab(xb+36,y+52,'PRIZES'); ttl(xb+w2-36,y+124,'جوايز الشهر',null,w2-72);
+      const h = Math.max(470, wm ? 296 + mvpL.reduce((a,t) => a + (wrapT(g,t,w2-102).length*36+8), 0) + 44 : 0, wp ? 316 + nl(c.prizes)*38 + 44 : 0);
+      if(wm){ card(xa,y,w2,h,'rgba(56,189,248,.4)','rgba(56,189,248,.10)'); lab(xa+36,y+52,'MVP','#38bdf8'); g.direction = 'ltr'; g.textAlign = 'left'; g.font = '700 120px '+FD; g.fillStyle = '#38bdf8'; g.fillText(sgn(c.mvpBonus), xa+34, y+150);
+      ttl(xa+w2-36,y+232,'لاعب الدورة',null,w2-72); bullets(xa+w2-36,y+296,mvpL,w2-72,26,36); }
+      if(wp){ card(xb,y,w2,h); lab(xb+36,y+52,'PRIZES'); ttl(xb+w2-36,y+124,'جوايز الشهر',null,w2-72);
       [2,1,3].forEach((k,i) => { const md = MED[k], mx2 = xb+w2/2 + (i-1)*104, my = y+212 - (k===1?14:0), r = k===1?44:36; const gr = g.createLinearGradient(mx2-r,my-r,mx2+r,my+r); gr.addColorStop(0,md[1]); gr.addColorStop(.55,md[0]); gr.addColorStop(1,md[2]); g.beginPath(); g.arc(mx2,my,r,0,7); g.fillStyle = gr; g.fill(); g.direction = 'ltr'; g.textAlign = 'center'; g.font = '700 '+(k===1?44:36)+'px '+FD; g.fillStyle = '#1a1203'; g.fillText(String(k), mx2, my+2); });
-      para(xb+w2-36,y+316,c.prizes,w2-72,26,null,38); y += h+26; }
+      para(xb+w2-36,y+316,c.prizes,w2-72,26,null,38); } y += h+26; }
     // LATE | LAST
-    { const w2 = (WD-26)/2, xa = X+w2+26, xb = X;
+    if(want('late') || want('last')){ const wl = want('late'), wt = want('last'), pair = wl && wt, w2 = pair ? (WD-26)/2 : WD, xa = pair ? X+w2+26 : X, xb = X;
       g.font = '500 26px '+FB; const l1 = wrapT(g,lateTxt(c),w2-72).length, l3 = wrapT(g,lastTxt(c),w2-72).length; g.font = '500 24px '+FB; const l2 = wrapT(g,lateSub(c),w2-72).length;
-      const h = Math.max(470, 332 + l1*38 + 8 + l2*34 + 44, 332 + l3*38 + 44);
-      card(xa,y,w2,h); lab(xa+36,y+52,'LATE'); ttl(xa+w2-36,y+124,'التأخير',null,w2-72);
+      const h = Math.max(470, wl ? 332 + l1*38 + 8 + l2*34 + 44 : 0, wt ? 332 + l3*38 + 44 : 0);
+      if(wl){ card(xa,y,w2,h); lab(xa+36,y+52,'LATE'); ttl(xa+w2-36,y+124,'التأخير',null,w2-72);
       const bx = [xa+w2/2-118, xa+w2/2+118]; [['0',false],[String(c.lateGames),true]].forEach((s,i) => { const cx = xa+w2/2 + (i?96:-96); rr(g,cx-62,y+160,124,120,22); g.fillStyle = s[1] ? 'rgba(248,113,113,.14)' : '#241a40'; g.fill(); g.lineWidth = 2; g.strokeStyle = s[1] ? '#f87171' : '#3a2d5e'; g.stroke(); g.direction = 'ltr'; g.textAlign = 'center'; g.font = '700 80px '+FD; g.fillStyle = s[1] ? '#f87171' : '#f1ecfa'; g.fillText(s[0], cx, y+222); });
       g.fillStyle = '#6a5a99'; g.fillRect(xa+w2/2-14,y+218,28,4);
-      let yy = para(xa+w2-36,y+332,lateTxt(c),w2-72,26,null,38); para(xa+w2-36,yy+8,lateSub(c),w2-72,24,'#b9a2ff',34);
-      card(xb,y,w2,h,'rgba(248,113,113,.3)'); lab(xb+36,y+52,'LAST PLACE'); ttl(xb+w2-36,y+124,'المركز الأخير',null,w2-72);
+      let yy = para(xa+w2-36,y+332,lateTxt(c),w2-72,26,null,38); para(xa+w2-36,yy+8,lateSub(c),w2-72,24,'#b9a2ff',34); }
+      if(wt){ card(xb,y,w2,h,'rgba(248,113,113,.3)'); lab(xb+36,y+52,'LAST PLACE'); ttl(xb+w2-36,y+124,'المركز الأخير',null,w2-72);
       const np = Math.max(1,Math.min(6,c.lastTimes|0)), tot = np+1, sp = Math.min(76,(w2-110)/(tot-1)); let px = xb+w2/2 + (tot-1)*sp/2;
       for(let i=0;i<tot;i++){ const x = px - i*sp; if(i<tot-1){ g.strokeStyle = '#6a4fc4'; g.lineWidth = 3; g.beginPath(); g.moveTo(x-24,y+222); g.lineTo(x-sp+24,y+222); g.stroke(); }
         if(i<np) node(x,y+222,28,String(i+1),false); else { g.beginPath(); g.arc(x,y+222,34,0,7); g.fillStyle = 'rgba(248,113,113,.16)'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#f87171'; g.stroke(); g.fillStyle = '#f87171'; rr(g,x-12,y+204,8,36,3); g.fill(); rr(g,x+4,y+204,8,36,3); g.fill(); } }
-      para(xb+w2-36,y+332,lastTxt(c),w2-72,26,null,38); y += h+26; }
+      para(xb+w2-36,y+332,lastTxt(c),w2-72,26,null,38); } y += h+26; }
     // SCHEDULE
-    { g.direction = 'rtl'; g.font = '700 38px '+FD; const chips = []; let rowN = 0, dx = XR; c.days.forEach(d => { const w = Math.min(880, g.measureText(d).width+70); if(dx-w < X+40 && dx !== XR){ rowN++; dx = XR; } chips.push([d,dx,w,rowN]); dx -= w+14; });
+    if(want('schedule')){ g.direction = 'rtl'; g.font = '700 38px '+FD; const chips = []; let rowN = 0, dx = XR; c.days.forEach(d => { const w = Math.min(880, g.measureText(d).width+70); if(dx-w < X+40 && dx !== XR){ rowN++; dx = XR; } chips.push([d,dx,w,rowN]); dx -= w+14; });
       const rows = chips.length ? rowN+1 : 0, chipEnd = 156 + rows*86;
       g.font = '500 26px '+FB; const pl = wrapT(g,cnTxt(c),700), ph = Math.max(70, pl.length*34), h = chipEnd + 84 + ph + 60;
       card(X,y,WD,h); lab(X+40,y+52,'SCHEDULE'); ttl(XR,y+118,'المواعيد');
@@ -3322,8 +3339,8 @@ function lgSchedule(L){
       g.direction = 'rtl'; g.textAlign = 'right'; g.font = '600 38px '+FB; g.fillStyle = '#f1ecfa'; g.fillText(c.time, XR, y+chipEnd+30, 880);
       const py = y+chipEnd+84; g.direction = 'ltr'; g.textAlign = 'right'; g.font = '700 60px '+FD; g.fillStyle = '#f87171'; g.fillText('\u2212'+c.penalty, XR, py+ph/2); g.direction = 'rtl'; g.textAlign = 'right'; g.font = '500 26px '+FB; g.fillStyle = '#a094bd'; pl.forEach((l,k) => g.fillText(l, XR-120, py+ph/2-(pl.length-1)*17+k*34)); y += h+26; }
     // notes
-    S.rules.forEach(r => { g.font = '500 28px '+FB; const hh = 150 + r.items.reduce((a,t) => a + wrapT(g,t,830).length*40+8, 0) + 20; card(X,y,WD,hh); lab(X+40,y+52,'NOTES'); ttl(XR,y+118,r.title); bullets(XR,y+186,r.items,830,28,40); y += hh+26; });
-    const top = 330, H = top + y + 120, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const f = cv.getContext('2d');
+    S.rules.forEach((r, ri) => { if(!want('n'+ri)) return; g.font = '500 28px '+FB; const hh = 150 + r.items.reduce((a,t) => a + wrapT(g,t,830).length*40+8, 0) + 20; card(X,y,WD,hh); lab(X+40,y+52,'NOTES'); ttl(XR,y+118,r.title); bullets(XR,y+186,r.items,830,28,40); y += hh+26; });
+    const top = 330, H = top + y + 150, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const f = cv.getContext('2d');
     courtBg(f, W, H, 420, H-300); brandHead(f);
     f.direction = 'rtl'; f.textAlign = 'right'; f.textBaseline = 'middle'; f.fillStyle = '#f1ecfa'; f.font = '700 84px '+FD; f.fillText('قواعد الدوري', 1020, 205);
     f.fillStyle = '#a094bd'; f.font = '500 28px '+FB; f.fillText('كل اللي محتاج تعرفه قبل أول ماتش', 1020, 276);
@@ -3394,6 +3411,16 @@ const tPaint = p => { const t = tierOf(p), c = TCOL[t.k]; return {n:t.n.toUpperC
 function seasonStat(p){
   const cur = curSeason(), k = (seasonEvents(cur).length || cur === 1) ? cur : cur - 1, D = seasonList(k), r = D.L.find(x => x.id === p.id);
   return {k:k, pts:r ? r.points : 0, rk:r ? r.rank : 0, n:D.L.length, att:r ? r._att : 0};
+}
+function crownAfter(g, nm, cx, cy, fs, up){
+  const pp = S.players.find(q => q.name === nm), ic = pp && tCrImg[tierOf(pp).k]; if(!ic) return;
+  const is = Math.round(fs*.85), w = g.measureText(up ? String(nm).toUpperCase() : nm).width; g.drawImage(ic, cx+w/2+14, cy-is/2, is, is);
+}
+function tierMini(g, p, x, y, align, fs){
+  const t = tierOf(p), c = TCOL[t.k], ic = tCrImg[t.k]; fs = fs || 22; g.save(); g.direction = 'ltr'; g.textBaseline = 'middle'; g.font = '800 '+fs+'px '+FD; try{ g.letterSpacing = '3px'; }catch(e){}
+  const txt = t.n.toUpperCase(), tw = g.measureText(txt).width, is = Math.round(fs*1.3), gp = 8, w = (ic ? is+gp : 0) + tw, x0 = align === 'center' ? x-w/2 : align === 'right' ? x-w : x;
+  if(ic) g.drawImage(ic, x0, y-is/2, is, is);
+  g.fillStyle = c[1]; g.textAlign = 'left'; g.fillText(txt, x0+(ic ? is+gp : 0), y+1); try{ g.letterSpacing = '0px'; }catch(e){} g.restore(); return w;
 }
 function tierPill(g, p, x, y, align, fs){
   const T = tPaint(p), ic = tIcImg[tierOf(p).k]; fs = fs || 26; g.save(); g.direction = 'ltr'; g.textBaseline = 'middle'; g.font = '800 '+fs+'px '+FD; try{ g.letterSpacing = '5px'; }catch(e){}
@@ -3623,7 +3650,7 @@ async function drawTicket(it){
   g.lineWidth = 3; g.strokeStyle = '#ffe14d'; g.save(); g.shadowColor = '#ffe14d'; g.shadowBlur = 16; rr(g,60,y,960,ch,34); g.stroke(); g.restore();
   rr(g,60,y+30,300,56,10); g.fillStyle = '#ffe14d'; g.fill(); g.fillStyle = '#07050d'; g.direction = 'ltr'; g.textAlign = 'center'; g.font = '900 26px '+FD; try{ g.letterSpacing = '5px'; }catch(e){} g.fillText(L ? 'CHAMPIONS' : 'WINNERS', 210, y+59); try{ g.letterSpacing = '0px'; }catch(e){}
   glyph(g, P_CUP, 1020-110, y+22, 80, true);
-  cl.forEach((nm, i) => { g.direction = 'ltr'; g.textAlign = 'center'; g.fillStyle = '#ffffff'; let fs = fs0; g.font = '800 '+fs+'px '+FB; while(fs > 28 && g.measureText(nm).width > 860){ fs -= 2; g.font = '800 '+fs+'px '+FB; } g.fillText(nm.toUpperCase(), W/2, y+140+i*(fs0+16)); });
+  cl.forEach((nm, i) => { g.direction = 'ltr'; g.textAlign = 'center'; g.fillStyle = '#ffffff'; let fs = fs0; g.font = '800 '+fs+'px '+FB; while(fs > 28 && g.measureText(nm).width > 860){ fs -= 2; g.font = '800 '+fs+'px '+FB; } g.fillText(nm.toUpperCase(), W/2, y+140+i*(fs0+16)); g.font = '800 '+fs+'px '+FB; crownAfter(g, nm, W/2, y+140+i*(fs0+16), fs, true); });
   if(sub){ g.direction = 'rtl'; g.textAlign = 'center'; g.fillStyle = '#ffe14d'; g.font = '600 30px '+FB; g.fillText(sub, W/2, y+ch-36); }
   y += ch+30;
   // runners-up
@@ -3633,7 +3660,7 @@ async function drawTicket(it){
       g.save(); rr(g,bx,y,bw,bh,28); g.clip(); g.direction = 'ltr'; g.textAlign = 'center'; g.font = '900 230px '+FD; g.lineWidth = 3; g.strokeStyle = 'rgba('+md[3]+',.25)'; g.strokeText(String(b.k), bx+bw/2, y+bh-60); g.restore();
       g.lineWidth = 2.5; g.strokeStyle = md[0]; rr(g,bx,y,bw,bh,28); g.stroke(); g.fillStyle = md[0]; g.fillRect(bx+24,y,bw-48,5);
       g.direction = 'ltr'; g.textAlign = 'center'; g.fillStyle = md[0]; g.font = '900 34px '+FD; g.fillText('#'+b.k, bx+bw/2, y+44);
-      b.lines.slice(0,2).forEach((nm, j) => { g.fillStyle = '#ffffff'; let fs = bn > 2 ? 26 : 32; g.font = '700 '+fs+'px '+FB; while(fs > 18 && g.measureText(nm).width > bw-40){ fs -= 2; g.font = '700 '+fs+'px '+FB; } g.fillText(nm, bx+bw/2, y+100+j*40); });
+      b.lines.slice(0,2).forEach((nm, j) => { g.fillStyle = '#ffffff'; let fs = bn > 2 ? 26 : 32; g.font = '700 '+fs+'px '+FB; while(fs > 18 && g.measureText(nm).width > bw-40){ fs -= 2; g.font = '700 '+fs+'px '+FB; } g.fillText(nm, bx+bw/2, y+100+j*40); crownAfter(g, nm, bx+bw/2, y+100+j*40, fs); });
       g.direction = 'rtl'; g.fillStyle = '#a094bd'; g.font = '500 24px '+FB; g.fillText(b.sub, bx+bw/2, y+bh-34, bw-30); });
     y += bh+30; }
   if(ev && ev.mvp){ const q = evNm(ev, ev.mvp); rr(g,60,y,960,110,26); g.fillStyle = 'rgba(0,240,255,.10)'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#00f0ff'; g.save(); g.shadowColor = '#00f0ff'; g.shadowBlur = 14; g.stroke(); g.restore();
@@ -3765,7 +3792,7 @@ async function drawPlayerClassic(p){
       else if(shSt.mode === 'news'){ const nn = shSt.nobj || (S.news || []).find(x => x.id === shSt.nid); if(!nn) return; cv = await drawNews(nn); name += 'news-'+(nn.id || 'draft'); }
       else if(shSt.mode === 'event'){ const ev = (S.events || []).find(x => x.aid === shSt.eid); if(!ev) return; cv = await drawTicket({L:null, ev:ev}); name += 'tournament-'+ev.n; }
       else if(shSt.mode === 'recap'){ const rp = byId(shSt.pid); if(!rp) return; cv = await drawRecap(rp); name += 'recap-'+rp.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
-      else if(shSt.mode === 'rules'){ cv = await drawRules(); name += 'rules'; }
+      else if(shSt.mode === 'rules'){ cv = await drawRules(shSt.rule || ''); name += 'rules'+(shSt.rule ? '-'+shSt.rule : ''); }
       else if(shSt.mode === 'one'){ const p = byId(shSt.pid) || all[0]; if(!p) return; cv = await drawPlayer(p); name += 'player-'+p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
       else { const vl = viewList(), sfx = scopeNow() === 'season' ? ' · الشهر '+seasonShown() : '', n = shSt.mode === 'all' ? vl.length : +shSt.mode; if(!vl.length) return; cv = await drawList(vl.slice(0,n), (shSt.mode === 'all' ? 'التصنيف الكامل' : 'أفضل '+n+' لاعبين')+sfx); name += shSt.mode === 'all' ? 'ranking' : 'top'+n; }
     }catch(e){ if(my === shSt.tok) box.innerHTML = '<div class="msg">تعذر تجهيز الصورة</div>'; return; }
@@ -3780,7 +3807,7 @@ async function drawPlayerClassic(p){
     if($('sh-copy')) $('sh-copy').onclick = async () => { try{ await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]); toast('تم نسخ الصورة'); }catch(e){ toast('النسخ مش متاح هنا. احفظ الصورة بدل كده'); } };
   }
   function shareImage(mode, pid){
-    shSt.mode = mode || shSt.mode; if(mode === 'event') shSt.eid = pid; else if(mode === 'league') shSt.lid = pid; else if(mode === 'news') shSt.nid = pid; else if(mode === 'compare'){} else if(pid) shSt.pid = pid; if(!shSt.pid && ranked()[0]) shSt.pid = ranked()[0].id;
+    shSt.mode = mode || shSt.mode; if(mode === 'rules') shSt.rule = pid || ''; else if(mode === 'event') shSt.eid = pid; else if(mode === 'league') shSt.lid = pid; else if(mode === 'news') shSt.nid = pid; else if(mode === 'compare'){} else if(pid) shSt.pid = pid; if(!shSt.pid && ranked()[0]) shSt.pid = ranked()[0].id;
     const opts = ranked().map(p => '<option value="'+p.id+'"'+(p.id===shSt.pid?' selected':'')+'>'+p.rank+'. '+esc(p.name)+'</option>').join('');
     show('<div class="ch"><h3>مشاركة كصورة</h3>'+closeBtn+'</div>'+
       '<div class="seg" id="sh-seg" role="group" aria-label="اختار اللي هتشاركه"'+(shSt.mode==='rules'||shSt.mode==='event'||shSt.mode==='league'||shSt.mode==='news'||shSt.mode==='compare'||shSt.mode==='recap'?' hidden':'')+'>'+SH_OPTS.map(o => '<button type="button" data-m="'+o[0]+'" aria-pressed="'+(o[0]===shSt.mode)+'">'+o[1]+'</button>').join('')+'</div>'+
@@ -4915,7 +4942,7 @@ async function drawPlayerClassic(p){
       const fd = g.createLinearGradient(0,PY+PH-230,0,PY+PH); fd.addColorStop(0,'rgba(8,6,16,0)'); fd.addColorStop(1,'rgba(8,6,16,.97)'); g.fillStyle = fd; g.fillRect(x,PY+PH-230,PW,230); g.restore();
       g.lineWidth = 4; g.strokeStyle = col; g.save(); g.shadowColor = col; g.shadowBlur = 16; path(); g.stroke(); g.restore();
       g.textBaseline = 'middle'; g.direction = 'ltr'; g.textAlign = 'center'; let fs = 44; g.font = '800 '+fs+'px '+FB; const nmU = p.name.toUpperCase(); while(fs > 24 && g.measureText(nmU).width > PW-40){ fs -= 2; g.font = '800 '+fs+'px '+FB; }
-      g.fillStyle = '#ffffff'; g.fillText(nmU, x+PW/2, PY+PH-92);
+      g.fillStyle = '#ffffff'; g.fillText(nmU, x+PW/2, PY+PH-92); tierMini(g, p, x+PW/2, PY+PH-148, 'center', 21);
       g.direction = 'rtl'; g.font = '600 28px '+FB; g.fillStyle = col; g.fillText('المركز '+p.rank+' · '+p.points+' نقطة', x+PW/2, PY+PH-42);
       rr(g,x+(right?PW-110:20),PY+20,90,50,12); g.fillStyle = col; g.fill(); g.fillStyle = '#07050d'; g.direction = 'ltr'; g.font = '900 30px '+FD; g.fillText('#'+p.rank, x+(right?PW-65:65), PY+46); };
     panel(a, ims[0], 520, '#ff2bd6', '255,43,214', true); panel(b, ims[1], 60, '#00f0ff', '0,240,255', false);
