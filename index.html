@@ -1922,6 +1922,13 @@ html:not(.lite) .pod.p1 .av[class*="tk-"]{animation:none}
 .pod.p1[class*="tk-"]{box-shadow:0 12px 34px -16px rgba(var(--mr),.6)}
 .pod.p1[class*="tk-"] .crown{filter:drop-shadow(0 0 8px rgba(var(--mr),.8))}
 #pub .pcv[class*="tk-"] .av{border-color:var(--m)}
+.tcr{display:inline-flex;vertical-align:middle;margin-inline-start:6px;flex:none}
+.tcr svg{width:16px;height:16px;filter:drop-shadow(0 0 4px currentColor)}
+.pph h1 .tcr svg{width:26px;height:26px}
+.pod .nm .tcr,.pod .tcr{margin-inline:4px}
+.rf-t{grid-column:1/-1;margin:6px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-weight:700}
+.tgrid{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tgrid label{font-size:12.5px}
 </style>
 
 </head><body><div id="maint" hidden></div><div id="courtbg" aria-hidden="true"><svg viewBox="0 0 200 300" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="20" y="20" width="160" height="260" rx="4"/><path d="M20 150h160M100 80v140M20 80h160M20 220h160" /><path d="M20 150h160" stroke-width="3" stroke-dasharray="3 5"/></svg></div><div id="splash" aria-hidden="true"><svg class="sp-c" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="1"><rect class="l1" x="40" y="80" width="320" height="540" rx="4" pathLength="1"/><path class="l2" d="M40 350H360" pathLength="1"/><path class="l3" d="M40 215H360M40 485H360" pathLength="1"/><path class="l4" d="M200 215V485" pathLength="1"/></g></svg><i class="sp-ball"></i><div class="sp-m"><svg  viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="sb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a0830"/><stop offset="1" stop-color="#06050c"/></linearGradient><linearGradient id="ss1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9f8"/><stop offset="1" stop-color="#ff2bd6"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#sb1)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="16.4" fill="none" stroke="#ff2bd6" stroke-opacity=".55" stroke-width="1.5"/><g fill="none" stroke="#00f0ff" stroke-opacity=".5" stroke-width="1.1"><rect x="11" y="11" width="42" height="42" rx="3"/><path d="M11 32h6M47 32h6"/></g><path d="M22 18v28M42 18v28M22 32h20" fill="none" stroke="url(#ss1)" stroke-width="5.6" stroke-linecap="round"/><circle cx="49.5" cy="15" r="2.6" fill="#39ff88"/></svg></div><div class="sp-t"><b class="en">THE HIDDEN COURT</b><small class="en">PADEL RANKING</small></div><div class="sp-b"><i></i></div></div><script>try{if(!sessionStorage.getItem("hc_i")&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){document.getElementById("splash").classList.add("intro");sessionStorage.setItem("hc_i","1");}}catch(e){}</script><div id="root" dir="rtl" lang="ar">
@@ -2197,19 +2204,15 @@ html:not(.lite) .pod.p1 .av[class*="tk-"]{animation:none}
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const initials = n => { const p = n.trim().split(/\s+/); return ((p[0]||'?')[0] + (p[1]?p[1][0]:'')).toUpperCase(); };
   const TIERS = [['leg','Legendary'],['eme','Emerald'],['dia','Diamond'],['gld','Gold'],['slv','Silver'],['brz','Bronze']];
-  const TIER_DEF = []; [['brz','Bronze',[0,5,10,15]],['slv','Silver',[15,20,25,30]],['gld','Gold',[30,35,40,45]],['dia','Diamond',[45,50,55,60]],['eme','Emerald',[60,70,80,100]]].forEach(d => { for(let i = 0; i < 3; i++) TIER_DEF.push({k:d[0], nm:d[1], lv:i+1, lo:d[2][i], hi:d[2][i+1]}); }); TIER_DEF.push({k:'leg', nm:'Legendary', lv:0, lo:100, hi:Infinity});
+  const DEF_TIERS = [5,10,15,20,25,30,35,40,45,50,55,60,70,80,100], TIER_NM = [['brz','Bronze'],['slv','Silver'],['gld','Gold'],['dia','Diamond'],['eme','Emerald']];
+  let _tdk = '', _tdv = null;
+  const tierCfg = () => { const a = S.cfg && S.cfg.tiers; return Array.isArray(a) && a.length === 15 && a.every((v, i) => Number.isInteger(v) && v > (i ? a[i-1] : 0)) ? a : DEF_TIERS; };
+  const TIER_DEFS = () => { const b = tierCfg(), k = b.join(','); if(k !== _tdk){ const out = []; for(let n = 0; n < 15; n++) out.push({k:TIER_NM[Math.floor(n/3)][0], nm:TIER_NM[Math.floor(n/3)][1], lv:n % 3 + 1, lo:n ? b[n-1] : 0, hi:b[n]}); out.push({k:'leg', nm:'Legendary', lv:0, lo:b[14], hi:Infinity}); _tdv = out; _tdk = k; } return _tdv; };
   const TDK = {leg:'#a8189a', eme:'#089a5d', dia:'#2fa6be', gld:'#b8862b', slv:'#6f7a8a', brz:'#8f5628'};
   const tMed = p => { const k = tierOf(p).k; return [TCOL[k][0], TCOL[k][1], TDK[k], TCOL[k][2]]; };
   const tierName = d => d.nm + (d.lv ? ' '+d.lv : '');
-  const tierOf = p => { const pts = Math.max(0, (p._s ? (byId(p.id) || p) : p).points || 0); let i = TIER_DEF.length - 1; for(let j = 0; j < TIER_DEF.length; j++) if(pts < TIER_DEF[j].hi){ i = j; break; } const d = TIER_DEF[i], nx = TIER_DEF[i+1] || null; return {k:d.k, n:tierName(d), lv:d.lv, lo:d.lo, hi:d.hi, pct:nx ? Math.round((pts - d.lo) * 100 / (d.hi - d.lo)) : 100, next:nx ? tierName(nx) : '', need:nx ? d.hi - pts : 0}; };
-  const tierGlyph = (k, c, b) => ({
-    brz:'<circle cx="24" cy="24" r="11.5" fill="'+c+'"/><path d="M14.4 19.3c4.7 4.4 14.5 4.4 19.2 0M14.4 28.7c4.7-4.4 14.5-4.4 19.2 0" fill="none" stroke="'+b+'" stroke-width="2.2" stroke-linecap="round"/>',
-    slv:'<ellipse cx="24" cy="20.5" rx="9.6" ry="11" fill="none" stroke="'+c+'" stroke-width="2.7"/><g fill="'+c+'"><circle cx="20.4" cy="15.6" r="1.4"/><circle cx="27.6" cy="15.6" r="1.4"/><circle cx="24" cy="20" r="1.4"/><circle cx="19.6" cy="24.4" r="1.4"/><circle cx="28.4" cy="24.4" r="1.4"/></g><path d="M24 31.5V39" stroke="'+c+'" stroke-width="4.2" stroke-linecap="round"/>',
-    gld:'<path d="M16 13h16v8a8 8 0 0 1-16 0z" fill="'+c+'"/><path d="M16 15h-4.5v3a5 5 0 0 0 5 5M32 15h4.5v3a5 5 0 0 1-5 5" fill="none" stroke="'+c+'" stroke-width="2.2"/><rect x="22" y="29" width="4" height="5.5" fill="'+c+'"/><rect x="16.5" y="34" width="15" height="3.8" rx="1.6" fill="'+c+'"/><circle cx="24" cy="20" r="2.4" fill="'+b+'" fill-opacity=".55"/>',
-    dia:'<path d="M16 14h16l6.5 8L24 38.5 9.5 22z" fill="'+c+'"/><path d="M9.5 22h29M16 14l8 8 8-8M24 22v16.5M17.8 22L24 38.5 30.2 22" fill="none" stroke="'+b+'" stroke-opacity=".55" stroke-width="1.5" stroke-linejoin="round"/>',
-    eme:'<path d="M24 9.5l11.5 6.6v15.8L24 38.5 12.5 31.9V16.1z" fill="'+c+'"/><path d="M19.6 17.8v12.4M28.4 17.8v12.4M19.6 24h8.8" fill="none" stroke="'+b+'" stroke-width="3.2" stroke-linecap="round"/>',
-    leg:'<path d="M9.5 34V16l8.4 7.2L24 12.5l6.1 10.7 8.4-7.2v18z" fill="'+c+'"/><rect x="9.5" y="36" width="29" height="3.2" rx="1.6" fill="'+c+'"/><circle cx="24" cy="27.2" r="3.3" fill="'+b+'" fill-opacity=".6"/><circle cx="9.5" cy="15.2" r="1.9" fill="'+c+'"/><circle cx="24" cy="11.5" r="1.9" fill="'+c+'"/><circle cx="38.5" cy="15.2" r="1.9" fill="'+c+'"/>'
-  })[k];
+  const tierOf = p => { const pts = Math.max(0, (p._s ? (byId(p.id) || p) : p).points || 0); const TD = TIER_DEFS(); let i = TD.length - 1; for(let j = 0; j < TD.length; j++) if(pts < TD[j].hi){ i = j; break; } const d = TD[i], nx = TD[i+1] || null; return {k:d.k, n:tierName(d), lv:d.lv, lo:d.lo, hi:d.hi, pct:nx ? Math.round((pts - d.lo) * 100 / (d.hi - d.lo)) : 100, next:nx ? tierName(nx) : '', need:nx ? d.hi - pts : 0}; };
+  const tierGlyph = (k, c, b) => '<path d="M9.5 34V16l8.4 7.2L24 12.5l6.1 10.7 8.4-7.2v18z" fill="'+c+'"/><rect x="9.5" y="36" width="29" height="3.2" rx="1.6" fill="'+c+'"/><circle cx="24" cy="27.2" r="3.3" fill="'+b+'" fill-opacity=".6"/><circle cx="9.5" cy="15.2" r="1.9" fill="'+c+'"/><circle cx="24" cy="11.5" r="1.9" fill="'+c+'"/><circle cx="38.5" cy="15.2" r="1.9" fill="'+c+'"/>';
   const tierIcon = (k, mode, lv) => {
     const C = TCOL[k][0], L = TCOL[k][1];
     if(mode === 'chip') return '<svg class="tic" viewBox="8 8 32 32" aria-hidden="true">'+tierGlyph(k, 'currentColor', 'rgba(10,8,20,.6)')+'</svg>';
@@ -2221,11 +2224,14 @@ html:not(.lite) .pod.p1 .av[class*="tk-"]{animation:none}
   const TCOL = {leg:['#ff3df0','#ffc2fb','255,61,240'], eme:['#10e08a','#b6ffdc','16,224,138'], dia:['#5ee7ff','#d3f8ff','94,231,255'], gld:['#f2c14e','#ffe9a6','242,193,78'], slv:['#aab4c3','#e3e8ef','170,180,195'], brz:['#d08a4e','#f0c39c','208,138,78']};
   const tierTag = (p, ex) => { const t = tierOf(p); return '<span class="tier en t-'+t.k+(ex ? ' '+ex : '')+'" style="--tc:'+TCOL[t.k][0]+'" title="'+t.n+'">'+tierIcon(t.k, 'chip')+t.n+'</span>'; };
   const tierChip = p => tierTag(p);
+  const tcr = p => { const t = tierOf(p); return '<span class="tcr" style="color:'+TCOL[t.k][0]+'" title="'+t.n+'" aria-label="'+t.n+'">'+tierIcon(t.k, 'chip')+'</span>'; };
   function tierBar(p){ const t = tierOf(p), c = TCOL[t.k];
     return '<div class="tbar" style="--tc:'+c[0]+';--tl:'+c[1]+';--rgb:'+c[2]+'"><span class="tbadge">'+tierIcon(t.k, 'badge', t.lv)+'</span><div class="tbm"><div class="tbt"><b class="en">'+t.n+'</b><small>'+(t.next ? 'باقي '+t.need+' نقطة لـ '+t.next : 'أعلى مستوى في الدوري')+'</small></div><div class="tbk" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+t.pct+'"><i style="width:'+t.pct+'%"></i></div><div class="tbe num"><span>'+t.lo+'</span><span>'+(t.next ? t.hi : '∞')+'</span></div></div></div>'; }
   function tierLadder(){
-    return '<div class="tlad">'+[['leg','Legendary',[100]],['eme','Emerald',[60,70,80,100]],['dia','Diamond',[45,50,55,60]],['gld','Gold',[30,35,40,45]],['slv','Silver',[15,20,25,30]],['brz','Bronze',[0,5,10,15]]].map(d => {
-      const c = TCOL[d[0]]; return '<div class="trw" style="--tc:'+c[0]+';--tl:'+c[1]+'"><span class="trb">'+tierIcon(d[0], 'badge', 0)+'</span><b class="en">'+d[1]+'</b>'+(d[0] === 'leg' ? '<span class="trs"><i><em class="num">100+</em></i></span>' : '<span class="trs">'+[0,1,2].map(i => '<i><u class="num">'+(i+1)+'</u><em class="num">'+d[2][i]+'–'+d[2][i+1]+'</em></i>').join('')+'</span>')+'</div>'; }).join('')+'</div>'; }
+    const TD = TIER_DEFS();
+    return '<div class="tlad">'+['leg','eme','dia','gld','slv','brz'].map(k => {
+      const c = TCOL[k], ds = TD.filter(d => d.k === k), nm = ds[0].nm;
+      return '<div class="trw" style="--tc:'+c[0]+';--tl:'+c[1]+'"><span class="trb">'+tierIcon(k, 'badge', 0)+'</span><b class="en">'+nm+'</b>'+(k === 'leg' ? '<span class="trs"><i><em class="num">'+ds[0].lo+'+</em></i></span>' : '<span class="trs">'+ds.map(d => '<i><u class="num">'+d.lv+'</u><em class="num">'+d.lo+'–'+d.hi+'</em></i>').join('')+'</span>')+'</div>'; }).join('')+'</div>'; }
   const stkBonus = (st, c) => { c = c || S.cfg; const e = c.streakEvery || 4; if(!st || st % e !== 0) return 0; return st >= (c.streakFrom || 12) ? (c.streakBonus2 == null ? c.streakBonus : c.streakBonus2) : c.streakBonus; };
   const stkLadder = c => { const e = c.streakEvery || 4, out = []; for(let i = 1; i <= 4; i++) out.push([e*i, stkBonus(e*i, c)]); return out; };
   const stkTxt = c => 'كل '+c.streakEvery+' ستريك بيدّوك '+c.streakBonus+' نقطة بونص، ومن ستريك '+c.streakFrom+' وفوق البونص بيبقى '+c.streakBonus2+' نقطة.';
@@ -2403,7 +2409,7 @@ html:not(.lite) .pod.p1 .av[class*="tk-"]{animation:none}
   /* ---------- public: ranking ---------- */
   function rowHtml(p, mx, i){
     return '<tr data-id="'+p.id+'" tabindex="0" class="'+medalOf(p).trim()+' tr-'+tierOf(p).k+'" style="--i:'+Math.min(i||0,12)+';--t:'+Math.max(0,1-(i||0)/10).toFixed(2)+'"><td class="rank num">'+(p.rank <= 3 ? '<span class="medal">'+p.rank+'</span>' : p.rank)+mvMini(p)+'</td>'+
-      '<td><div class="who">'+avatar(p,'sm')+'<span class="n en'+(p.is_mvp?' mvp mvpbg':'')+'">'+esc(p.name)+'</span>'+zk(p)+''+tierTag(p)+'</div></td>'+
+      '<td><div class="who">'+avatar(p,'sm')+'<span class="n en'+(p.is_mvp?' mvp mvpbg':'')+'">'+esc(p.name)+tcr(p)+'</span>'+zk(p)+''+tierTag(p)+'</div></td>'+
       '<td class="team">'+esc(p.team||'')+'</td>'+
       '<td><div class="pts"><b class="num">'+p.points+'</b><span class="track"><i style="width:'+(p.points/mx*100)+'%"></i></span></div></td>'+
       '<td>'+mvHtml(p)+'</td><td class="st num">'+(p.streak ? cx(FLAME,p.streak) : '–')+'</td><td class="st num">'+(p.tournaments ? cx(CUP,p.tournaments) : '–')+'</td></tr>';
@@ -2432,7 +2438,7 @@ html:not(.lite) .pod.p1 .av[class*="tk-"]{animation:none}
     $('podium').innerHTML = [1,0,2].map(k => { const p = top[k]; if(!p) return '';
       return '<div class="pod p'+(k+1)+medalOf(p)+'" data-id="'+p.id+'" data-r="'+p.rank+'" tabindex="0" role="button">'+
         (k === 0 ? '<svg class="crown" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 14 1 4l5.5 5L12 1l5.5 8L23 4l-1 10z" fill="currentColor"/></svg>' : '')+
-        '<span class="rk num">#'+p.rank+'</span>'+avatar(p)+'<span class="nm en'+(p.is_mvp?' mvp':'')+'">'+esc(p.name)+'</span>'+zk(p)+''+
+        '<span class="rk num">#'+p.rank+'</span>'+avatar(p)+'<span class="nm en'+(p.is_mvp?' mvp':'')+'">'+esc(p.name)+tcr(p)+'</span>'+zk(p)+''+
         '<span class="pt num">'+p.points+'<small>نقطة</small></span><span class="pst">'+cx(FLAME,p.streak)+cx(CUP,p.tournaments)+'</span></div>'; }).join('');
   }
   function renderTeams(){
@@ -2499,7 +2505,7 @@ html:not(.lite) .pod.p1 .av[class*="tk-"]{animation:none}
     h += '<section class="bc s2"><span class="k">FORMAT</span><h3>'+c.teams+' فرق</h3><p>كل فريق بيلعب ضد كل الفرق الباقية.</p>'+fmtSvg(c.teams)+'</section>';
     h += '<section class="bc s4"><span class="k">POINTS</span><h3>نقاط المراكز</h3><p>النقاط بتتوزع على حسب مركز فريقك في الجلسة.</p><div class="ladder">'+ladder+'</div><span class="chip"><b>×2</b>'+esc(swTxt(c.sweep))+'</span></section>';
     h += '<section class="bc s3"><span class="k">STREAK</span><h3>الستريك</h3><div class="streak">'+nodes+'</div><div class="stl">'+stkLadder(c).map(x => '<span class="'+(x[1] > c.streakBonus ? 'big' : '')+'"><i class="num">'+x[0]+'</i><b class="num">'+sgn(x[1])+'</b></span>').join('')+'<em>وهكذا</em></div><ul><li>كل دورة تحضرها ورا بعض بتزود الستريك 1، سواء كسبت أو خسرت.</li><li>الغياب عن دورة بيصفّر الستريك.</li><li>'+stkTxt(c)+'</li><li>أعلى ستريك وصلتله بيظهر في بروفايلك.</li></ul></section>';
-    h += '<section class="bc s3"><span class="k">TIERS</span><h3>التصنيفات</h3><p>تصنيفك بيتحدد بنقاطك، وكل تصنيف ليه 3 مستويات.</p>'+tierLadder()+'<p>ليجيندري بيتفتح من 100 نقطة وهو مستوى واحد.</p></section>';
+    h += '<section class="bc s3"><span class="k">TIERS</span><h3>التصنيفات</h3><p>تصنيفك بيتحدد بنقاطك، وكل تصنيف ليه 3 مستويات.</p>'+tierLadder()+'<p>ليجيندري بيتفتح من '+TIER_DEFS()[15].lo+' نقطة وهو مستوى واحد.</p></section>';
     h += '<section class="bc s3 mvpcard"><span class="k">MVP</span><div class="big num">'+sgn(c.mvpBonus)+'</div><h3>لاعب الدورة</h3><ul><li>لاعب واحد بس في كل دورة بيبقى لاعب الدورة.</li><li>بياخد النقطة فورًا، واسمه بيظهر في الترتيب باللون السماوي.</li><li>عدد مرات التتويج بيظهر في بروفايل اللاعب.</li></ul><span class="mvpname"><span class="badge">MVP</span>اسم اللاعب</span></section>';
     h += '<section class="bc s3"><span class="k">PRIZES</span><h3>جوايز الشهر</h3><div class="prizes">'+pz+'</div><p>'+esc(c.prizes)+'</p></section>';
     h += '<section class="bc s3"><span class="k">SCHEDULE</span><h3>المواعيد</h3><div class="days">'+c.days.map(d => '<span class="day">'+esc(d)+'</span>').join('')+'</div><div class="clock">'+esc(c.time)+'</div><div class="penalty"><span class="big bigdn num">−'+c.penalty+'</span><p>'+esc(cnTxt(c))+'</p></div></section>';
@@ -2758,7 +2764,7 @@ function lgSchedule(L){
     const li = items.map(x => '<li><span class="evn num">'+x.n+'</span><div class="grow"><b class="t">'+esc(x.label)+(x.live ? ' · جارية' : '')+'</b><small>'+(x.rk ? 'المركز <bdi class="num">'+x.rk+'</bdi> من <bdi class="num">'+x.tot+'</bdi>'+(x.mates.length ? ' · مع '+x.mates.map(esc).join('، ') : '')+' · <bdi class="num">'+x.w+'</bdi> فوز <bdi class="num">'+x.l+'</bdi> خسارة' : (x.win ? 'فاز بالدورة' : 'شارك'))+'</small></div>'+(x.d !== null && x.d !== undefined ? '<b class="d num '+(x.d>0?'up':x.d<0?'dn':'')+'">'+(x.d ? sgn(x.d) : '—')+'</b>' : '')+'</li>').join('');
     const cell = (v, l) => '<div><b class="num">'+v+'</b><span>'+l+'</span></div>';
     b.innerHTML = '<div class="pp"><div class="ppact"><button class="btn" type="button" data-pback>→ التصنيف</button></div>'+
-      '<header class="pph pcv pcl'+medalOf(p)+'" data-r="'+p.rank+'" style="'+pcs(p.name)+'">'+avatar(p)+'<div><h1 class="en'+(p.is_mvp?' mvp':'')+'">'+esc(p.name)+zk(p)+'</h1><small>المركز <bdi class="num">'+p.rank+'</bdi> من <bdi class="num">'+S.players.length+'</bdi>'+(p.team ? ' · '+esc(p.team) : '')+'</small><div class="pcv-tg">'+tierChip(p)+champHtml(p)+'</div></div>'+
+      '<header class="pph pcv pcl'+medalOf(p)+'" data-r="'+p.rank+'" style="'+pcs(p.name)+'">'+avatar(p)+'<div><h1 class="en'+(p.is_mvp?' mvp':'')+'">'+esc(p.name)+tcr(p)+zk(p)+'</h1><small>المركز <bdi class="num">'+p.rank+'</bdi> من <bdi class="num">'+S.players.length+'</bdi>'+(p.team ? ' · '+esc(p.team) : '')+'</small><div class="pcv-tg">'+tierChip(p)+champHtml(p)+'</div></div>'+
         '<div class="pcv-s"><span><b class="num">'+p.points+'</b>نقطة</span><span>'+mvHtml(p)+'</span><span>'+FLAME+'<b class="num">'+p.streak+'</b>ستريك</span></div>'+pcvBadges(p)+'</header>'+tierBar(p)+seasonBlock(p)+
       '<div class="kv kv4">'+cell(p.points,'النقاط')+cell(FLAME+p.streak,'الستريك')+cell(CUP+p.tournaments,'دورات الفوز')+cell(wr,'نسبة الفوز')+'</div>'+
       '<div class="kvmw"><button type="button" class="btn sm" data-kvm aria-expanded="'+(ui.kvm ? 'true' : 'false')+'">'+(ui.kvm ? 'أقل' : 'المزيد من الأرقام')+'</button></div>'+
@@ -4284,6 +4290,7 @@ async function drawPlayerClassic(p){
         '<label>الميعاد<input id="r-time" value="'+esc(c.time)+'"></label>'+
         '<label class="full">نص الانسحاب<input id="r-cancel" value="'+esc(c.cancel)+'"></label>'+
         '<label class="full">نص جوايز الشهر<input id="r-prizes" value="'+esc(c.prizes)+'"></label>'+
+        '<div class="rf-t">حدود التصنيفات (النقطة اللي كل مستوى بيبدأ منها)</div><p class="hint full">Bronze 1 بيبدأ من صفر. الأرقام لازم تكون بتزيد من واحد للتاني.</p><div class="tgrid" id="tgrid">'+TIER_DEFS().slice(1).map((d, i) => '<label class="en">'+tierName(d)+' <span style="font-family:Cairo,sans-serif">يبدأ من</span><input class="tin" type="number" min="1" step="1" value="'+d.lo+'"></label>').join('')+'</div><div class="full"><button class="btn sm" type="button" id="tdef">الرجوع للأرقام الأصلية</button></div>'+
         '<label class="full">ملاحظات إضافية (السطر اللي يبدأ بـ # عنوان قسم، وتحته البنود)<textarea id="r-notes" spellcheck="false">'+esc(notes)+'</textarea></label></div>'+
         '<div class="foot"><button class="btn pri" type="submit">حفظ القواعد</button></div></form>';
     }
@@ -4302,7 +4309,7 @@ async function drawPlayerClassic(p){
     $('tabbar').innerHTML = TABS.map(t => tabBtn(t,true)).join('');
     $('apanel').innerHTML = lastBar() + panelHtml();
     if(ui.tab === 'tourn') { if(ui.tstep === 'final') tournBind(); else matchBind(); }
-    if(ui.tab === 'rules') $('rf').onsubmit = saveRules;
+    if(ui.tab === 'rules'){ $('rf').onsubmit = saveRules; $('tdef').onclick = () => { document.querySelectorAll('#tgrid .tin').forEach((el, i) => { el.value = DEF_TIERS[i]; }); }; }
     if(ui.tab === 'backup') bindBackup();
   }
   async function saveRules(e){
@@ -4313,10 +4320,11 @@ async function drawPlayerClassic(p){
     $('r-notes').value.split('\n').forEach(l => { l = l.trim(); if(!l) return;
       if(l[0] === '#'){ cur = {title:l.replace(/^#+\s*/,''), items:[]}; notes.push(cur); } else { if(!cur){ cur = {title:'ملاحظات', items:[]}; notes.push(cur); } cur.items.push(l.replace(/^[-•]\s*/,'')); } });
     const n = (id, d) => { const v = parseInt($(id).value,10); return isNaN(v) ? d : v; };
+    const tv = Array.from(document.querySelectorAll('#tgrid .tin')).map(el => parseInt(el.value, 10)); if(tv.length !== 15 || tv.some((v, i) => !Number.isInteger(v) || v <= (i ? tv[i-1] : 0))){ toast('حدود التصنيفات لازم تكون أرقام صحيحة وبتزيد'); return; }
     await commit(() => {
       const act = newAct('rules','تعديل القواعد',''); act.snap = {cfg:snap(S.cfg), rules:snap(S.rules)};
       S.cfg = Object.assign({}, S.cfg, {teams:Math.max(2,Math.min(12,n('r-teams',6))), finish:fin, sweep:$('r-sweep').value.trim(), streakEvery:Math.max(2,Math.min(8,n('r-se',4))), streakBonus:Math.max(0,n('r-sb',1)), streakFrom:Math.max(2,n('r-sf',12)), streakBonus2:Math.max(0,n('r-sb2',2)), mvpBonus:Math.max(0,n('r-mvp',1)), penalty:Math.max(0,n('r-pen',1)), lateMin:Math.max(1,n('r-lm',10)), lateGames:Math.max(1,n('r-lg',3)), lastTimes:Math.max(1,Math.min(6,n('r-lt',3))), lastBan:Math.max(1,n('r-lb',1)),
-        days:$('r-days').value.split(/[,،]+/).map(x => x.trim()).filter(Boolean), time:$('r-time').value.trim(), cancel:$('r-cancel').value.trim(), prizes:$('r-prizes').value.trim()});
+        days:$('r-days').value.split(/[,،]+/).map(x => x.trim()).filter(Boolean), time:$('r-time').value.trim(), cancel:$('r-cancel').value.trim(), prizes:$('r-prizes').value.trim(), tiers:tv});
       S.rules = notes; pushLog(act);
     }, 'تم حفظ القواعد');
   }
