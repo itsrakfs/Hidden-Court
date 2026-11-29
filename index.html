@@ -1943,6 +1943,22 @@ html:not(.lite) .pod.p1 .av[class*="tk-"]{animation:none}
 #pub .stats>.stat span{font-size:11px!important;white-space:nowrap;letter-spacing:.06em}
 html[dir=ltr] #pub .stats>.stat span{font-size:10px!important;letter-spacing:.02em}
 }
+.recs{margin:18px 0 6px;padding:14px 12px 12px;border:1px solid rgba(0,240,255,.28);border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,rgba(0,240,255,.09),transparent 60%),var(--surface)}
+.recs .hh{display:flex;justify-content:center;margin-bottom:12px}.recs .hh h2{font-size:20px;margin:0}
+.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.rec{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);text-align:center;min-width:0}
+.rec .rci{width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:#00f0ff}.rec .rci svg{width:26px;height:26px}
+.rec .rcb{font:800 13px/1 var(--fd,inherit);color:#38bdf8;border:1.5px solid #38bdf8;border-radius:6px;padding:4px 6px}
+.rec small{font-size:12px;color:var(--muted,#8f84b0)}.rec>b{font-size:30px;line-height:1.1}
+.rch{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;align-items:center;max-width:100%}
+.rcn{background:none;border:0;padding:2px 4px;color:#f1ecfa;font:700 13px/1.3 inherit;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rcn:hover{color:#00f0ff}.rch em{font-style:normal;font-size:12px;color:var(--muted,#8f84b0)}
+.rmt{margin:16px 0 8px;font-size:14px;text-align:center;color:var(--muted,#8f84b0);font-weight:600}
+.rms{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.rcm{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);color:#f1ecfa;cursor:pointer;font:600 13px/1 inherit;max-width:100%}
+.rcm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px}.rcm svg{width:16px;height:16px;flex:none}
+.evtabs{display:flex;flex-wrap:nowrap;margin:12px 0 14px}.evtabs button{flex:1;padding:9px 6px;font-size:14px;white-space:nowrap}
+.evstats .stat b{font-size:22px}.evstats{margin-bottom:0}
 </style>
 
 </head><body><div id="maint" hidden></div><div id="courtbg" aria-hidden="true"><svg viewBox="0 0 200 300" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="20" y="20" width="160" height="260" rx="4"/><path d="M20 150h160M100 80v140M20 80h160M20 220h160" /><path d="M20 150h160" stroke-width="3" stroke-dasharray="3 5"/></svg></div><div id="splash" aria-hidden="true"><svg class="sp-c" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="1"><rect class="l1" x="40" y="80" width="320" height="540" rx="4" pathLength="1"/><path class="l2" d="M40 350H360" pathLength="1"/><path class="l3" d="M40 215H360M40 485H360" pathLength="1"/><path class="l4" d="M200 215V485" pathLength="1"/></g></svg><i class="sp-ball"></i><div class="sp-m"><svg  viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="sb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a0830"/><stop offset="1" stop-color="#06050c"/></linearGradient><linearGradient id="ss1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9f8"/><stop offset="1" stop-color="#ff2bd6"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#sb1)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="16.4" fill="none" stroke="#ff2bd6" stroke-opacity=".55" stroke-width="1.5"/><g fill="none" stroke="#00f0ff" stroke-opacity=".5" stroke-width="1.1"><rect x="11" y="11" width="42" height="42" rx="3"/><path d="M11 32h6M47 32h6"/></g><path d="M22 18v28M42 18v28M22 32h20" fill="none" stroke="url(#ss1)" stroke-width="5.6" stroke-linecap="round"/><circle cx="49.5" cy="15" r="2.6" fill="#39ff88"/></svg></div><div class="sp-t"><b class="en">THE HIDDEN COURT</b><small class="en">PADEL RANKING</small></div><div class="sp-b"><i></i></div></div><script>try{if(!sessionStorage.getItem("hc_i")&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){document.getElementById("splash").classList.add("intro");sessionStorage.setItem("hc_i","1");}}catch(e){}</script><div id="root" dir="rtl" lang="ar">
@@ -2196,6 +2212,7 @@ html[dir=ltr] #pub .stats>.stat span{font-size:10px!important;letter-spacing:.02
     plus:'<path d="M12 5v14M5 12h14"/>', flag:'<path d="M5 21V4M5 5h12l-2 4 2 4H5"/>',
     history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>', book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4zM5 17a3 3 0 0 1 3-3h11"/>',
     download:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', out:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
+    link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
     share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.9l7.6-4.3M8.2 13.1l7.6 4.3"/>',
     undo:'<path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>', edit:'<path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/>',
     trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>', grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
@@ -2296,6 +2313,7 @@ html[dir=ltr] #pub .stats>.stat span{font-size:10px!important;letter-spacing:.02
   Object.assign(EN_D, {"باقي {} نقطة لـ {}": "{} pts to {}", "باقي {} نقطة لـ {} {}": "{} pts to {} {}", "أعلى مستوى في الدوري": "Top tier in the league", "التصنيفات": "Tiers", "تصنيفك بيتحدد بنقاطك، وكل تصنيف ليه 3 مستويات.": "Your tier is set by your points, and each tier has 3 levels.", "ليجيندري بيتفتح من {} نقطة وهو مستوى واحد.": "Legendary unlocks at {} points and has a single level."}); /* en-add3 */
   Object.assign(EN_D, {"نقاط الشهر · الترتيب": "Month pts · Rank"}); /* en-add4 */
   Object.assign(EN_D, {"شارك القاعدة كصورة": "Share this rule as an image"}); /* en-add5 */
+  Object.assign(EN_D, {"أقسام الدورات":"Sections","الأبطال":"Champions","الأرقام القياسية":"Records","لسه مفيش أبطال.":"No champions yet.","لسه مفيش أرقام.":"No records yet.","قاعة الأرقام القياسية":"Hall of records","الستريك الأعلى":"Top streak","أكتر نقاط":"Most points","أكتر مرات MVP":"Most MVPs","أكتر دورات فاز بيها":"Most tournaments won","أعلى نسبة فوز":"Best win rate","أكتر ماتشات لعبها":"Most matches played","أبطال الشهور":"Month champions","نسخ رابط الدورة":"Copy tournament link","أنت أوفلاين، بتشوف آخر نسخة محفوظة":"You're offline, showing the last saved version","رجع النت، البيانات اتحدثت":"Back online, data refreshed"});
   function setLang(l){ LANG = l === 'en' ? 'en' : 'ar'; try{ localStorage.setItem('hc_lang', LANG); }catch(e){} trc.clear(); i18nApply(); renderAll(); trNode(document.body); }
   (function(){ const p = CanvasRenderingContext2D.prototype, f = p.fillText, st = p.strokeText, mt = p.measureText;
     p.fillText = function(t){ if(LANG === 'en'){ arguments[0] = tr(String(t)); this.direction = 'ltr'; } return f.apply(this, arguments); };
@@ -2679,7 +2697,7 @@ function lgSchedule(L){
   }
   document.addEventListener('click', e => { const b = e.target.closest('[data-lgreplay]'); if(!b) return; const L = (S.leagues || []).find(x => x.id === b.getAttribute('data-lgreplay')); if(L) lgReplay(L); });
   function tcardHtml(it, i, open){
-    const L = it.l, ev = it.ev, share = L ? '<button class="btn sm" type="button" data-lgshare="'+esc(L.id)+'" aria-label="مشاركة الدورة">'+ico('share')+'</button>' : (ev ? '<button class="btn sm" type="button" data-evshare="'+esc(ev.aid)+'" aria-label="مشاركة الدورة">'+ico('share')+'</button>' : '');
+    const L = it.l, ev = it.ev, ekey = L ? 'l:'+L.id : (ev ? 'e:'+ev.aid : ''), cpb = ekey ? '<button class="btn sm" type="button" data-ecopy="'+esc(ekey)+'" aria-label="نسخ رابط الدورة">'+ico('link')+'</button>' : '', share = cpb + (L ? '<button class="btn sm" type="button" data-lgshare="'+esc(L.id)+'" aria-label="مشاركة الدورة">'+ico('share')+'</button>' : (ev ? '<button class="btn sm" type="button" data-evshare="'+esc(ev.aid)+'" aria-label="مشاركة الدورة">'+ico('share')+'</button>' : ''));
     let head, pod = '', body = '';
     if(L){
       const T = lgTable(L), tot = L.matches.length, pl = L.matches.filter(lgPlayed).length, live = !ev && L.status !== 'done';
@@ -2740,6 +2758,25 @@ function lgSchedule(L){
     });
   })();
 
+  function recordsHtml(){
+    ranked(); const P = S.players.slice(), mpO = q => (q.mw || 0) + (q.ml || 0);
+    if(!P.length) return '';
+    const defs = [
+      ['الستريك الأعلى', FLAME, q => q.streak_peak || 0, v => '<b class="num">'+v+'</b>'],
+      ['أكتر نقاط', ico('flag'), q => q.points || 0, v => '<b class="num">'+v+'</b>'],
+      ['أكتر مرات MVP', '<span class="rcb">MVP</span>', q => q.mvp_count || 0, v => '<b class="num">'+v+'</b>'],
+      ['أكتر دورات فاز بيها', CUP, q => q.tournaments || 0, v => '<b class="num">×'+v+'</b>'],
+      ['أعلى نسبة فوز', ico('history'), q => mpO(q) >= 10 ? (q.mw || 0)/mpO(q) : 0, v => '<b class="num">'+Math.round(v*100)+'%</b>'],
+      ['أكتر ماتشات لعبها', ico('users'), q => mpO(q), v => '<b class="num">'+v+'</b>']
+    ];
+    let cards = '';
+    defs.forEach(d => { const mx = Math.max.apply(null, P.map(d[2])); if(!(mx > 0)) return; const hs = P.filter(q => d[2](q) === mx), shown = hs.slice(0,2);
+      cards += '<div class="rec"><span class="rci" aria-hidden="true">'+d[1]+'</span><small>'+d[0]+'</small>'+d[3](mx)+'<div class="rch">'+shown.map(q => '<button type="button" class="rcn en" data-rec="'+esc(q.id)+'">'+esc(q.name)+'</button>').join('')+(hs.length > shown.length ? '<em class="num">+'+(hs.length-shown.length)+'</em>' : '')+'</div></div>'; });
+    if(!cards) return '';
+    const cur = curSeason(); let ms = '';
+    for(let k = cur - 1; k >= 1; k--){ const D = seasonList(k), w = D.L[0]; if(w && w.points > 0) ms += '<button type="button" class="rcm" data-rec="'+esc(w.id)+'"><span>الشهر '+k+'</span><b class="en">'+esc(w.name)+'</b>'+CROWN+'</button>'; }
+    return '<section class="recs"><div class="hh"><h2>قاعة الأرقام القياسية</h2></div><div class="rgrid">'+cards+'</div>'+(ms ? '<h3 class="rmt">أبطال الشهور</h3><div class="rms">'+ms+'</div>' : '')+'</section>';
+  }
   function eventsHtml(){
     const L = evList(), A = S.leagues || [], champs = S.players.filter(p => p.tournaments > 0).sort((a,b) => b.tournaments-a.tournaments || b.points-a.points || a.name.localeCompare(b.name));
     const items = A.map(l => ({t:l.date, n:l.n, l:l, ev:L.find(e => e.lg === l.id) || null}));
@@ -2747,6 +2784,7 @@ function lgSchedule(L){
     items.sort((a,b) => String(b.t).localeCompare(String(a.t)) || (b.n||0)-(a.n||0));
     const mt = A.reduce((a,l) => a+l.matches.filter(lgPlayed).length, 0);
     let h = '<section class="evstats"><div class="stat"><b class="num">'+Math.max(S.total_tournaments, items.length)+'</b><span>دورة</span></div><div class="stat"><b class="num">'+mt+'</b><span>ماتش</span></div><div class="stat"><b class="num">'+champs.length+'</b><span>بطل</span></div></section>';
+    const stats = h; h = '';
     if(champs.length){ const gr = {}; champs.forEach(p => { (gr[p.tournaments] = gr[p.tournaments] || []).push(p); });
       let seen = 0; const LIM = 10, ks = Object.keys(gr).map(Number).sort((a,b) => b-a);
       const chip = (p, big) => { seen++; return '<span class="hc'+(big ? ' bg' : '')+(seen > LIM ? ' hx' : '')+'">'+avatar({name:p.name,image:p.image},big ? '' : 'xs')+'<b class="en">'+esc(p.name)+'</b></span>'; };
@@ -2756,14 +2794,17 @@ function lgSchedule(L){
         else h += '<div class="hrow r'+Math.min(gi,3)+'"><span class="hgn">'+CUP+'<b class="num">×'+n+'</b></span><div class="hgc">'+gr[n].map(p => chip(p, false)).join('')+'</div></div>';
       });
       h += (champs.length > LIM ? '<button type="button" class="hmore btn sm" data-hmore aria-expanded="false">عرض الباقي (<bdi class="num">'+(champs.length-LIM)+'</bdi>)</button>' : '')+'</section>'; }
-    h += '<h2 class="evh">الدورات</h2>';
+    const hall = h, tb = ui.evTab === 'ch' || ui.evTab === 'rc' ? ui.evTab : 'lg';
+    h = stats+'<div class="evtabs seg" role="group" aria-label="أقسام الدورات">'+[['lg','الدورات'],['ch','الأبطال'],['rc','الأرقام القياسية']].map(t => '<button type="button" data-evtab="'+t[0]+'" aria-pressed="'+(tb === t[0])+'">'+t[1]+'</button>').join('')+'</div>';
+    if(tb === 'ch') return h+(hall || emp('court','لسه مفيش أبطال.'));
+    if(tb === 'rc') return h+(recordsHtml() || emp('court','لسه مفيش أرقام.'));
     if(!items.length && ui.ld){ ui.sk = 1; return skel('ev'); }
     if(!items.length) return h+''+emp('court','لسه مفيش دورات. أي دورة بتتعتمد من لوحة الإدارة هتظهر هنا بنتايجها وترتيبها.')+'';
     const key = it => it.l ? 'l:'+it.l.id : 'e:'+it.ev.aid; let cur = items.find(it => key(it) === ui.evSel) || items[0];
     h += '<div class="evtop"><div class="evlbl">اختار الدورة</div><input class="evq" type="search" inputmode="numeric" autocomplete="off" placeholder="دوّر برقم الدورة" aria-label="دوّر برقم الدورة"></div><div class="evsel" role="group" aria-label="اختار الدورة">'+items.map(it => '<button type="button" class="evchip" data-evsel="'+esc(key(it))+'" aria-pressed="'+(it === cur)+'"><span class="num">'+(it.n || '؟')+'</span><small>دورة</small></button>').join('')+'</div>';
     return h+'<div class="tcs">'+tcardHtml(cur, 0, true)+'</div>';
   }
-  function putEvents(quiet){ const b = $('eventsbody'), h = eventsHtml(); if(quiet && b._h === h) return; b._h = h; b.innerHTML = h; const c = b.querySelector('.evchip[aria-pressed="true"]'); if(c){ try{ const r = c.parentNode; r.scrollLeft = c.offsetLeft - r.clientWidth/2 + c.offsetWidth/2 - (r.dir === 'rtl' || getComputedStyle(r).direction === 'rtl' ? 0 : 0); }catch(e){} } }
+  function putEvents(quiet){ const b = $('eventsbody'), h = eventsHtml(); try{ if(ui.view === 'events') history.replaceState(null, '', ui.evSel ? '#e/'+encodeURIComponent(ui.evSel) : '#events'); }catch(e){} if(quiet && b._h === h) return; b._h = h; b.innerHTML = h; const c = b.querySelector('.evchip[aria-pressed="true"]'); if(c){ try{ const r = c.parentNode; r.scrollLeft = c.offsetLeft - r.clientWidth/2 + c.offsetWidth/2 - (r.dir === 'rtl' || getComputedStyle(r).direction === 'rtl' ? 0 : 0); }catch(e){} } }
 
 
   function playerUrl(id){ return location.origin.replace(/^null$/,'') + location.pathname + '#p/' + id; }
@@ -3236,6 +3277,7 @@ function lgSchedule(L){
     g.save(); rr(g,x,y,s,s+.01,s*.22); g.clip(); if(im) g.drawImage(im, x, y, s, s); else { const gg = g.createLinearGradient(x,y,x+s,y+s); gg.addColorStop(0,'#2a1747'); gg.addColorStop(1,'#0b1320'); g.fillStyle = gg; g.fillRect(x,y,s,s); g.fillStyle = '#fff'; g.font = '700 '+Math.round(s*.34)+'px '+FD; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'ltr'; g.fillText(initials(name), x+s/2, y+s/2+2); } g.restore();
     g.lineWidth = lw || 4; g.strokeStyle = col; g.save(); g.shadowColor = col; g.shadowBlur = 18; rr(g,x,y,s,s+.01,s*.22); g.stroke(); g.restore();
   }
+  function fitE(g,t,mw){ if(g.measureText(t).width<=mw) return t; while(t.length>1 && g.measureText(t+'…').width>mw) t=t.slice(0,-1); return t.trim()+'…'; }
   async function drawList(list, title){
     await loadFonts();
     const W = 1080, n = list.length, top = list.slice(0,3), rest = list.slice(3), PH = 520;
@@ -3259,8 +3301,8 @@ function lgSchedule(L){
       g.direction = 'ltr'; g.textAlign = 'center'; g.textBaseline = 'middle';
       const bw = 92; rr(g,x+(cw-bw)/2,y+34+av-20,bw,40,10); g.fillStyle = col; g.fill(); g.fillStyle = '#07050d'; g.font = '800 24px '+FD; g.fillText('#'+p.rank, x+cw/2, y+34+av+1);
       let fs = i === 0 ? 38 : 32; g.font = '700 '+fs+'px '+FB; while(fs > 20 && g.measureText(p.name).width > cw-30){ fs -= 2; g.font = '700 '+fs+'px '+FB; }
-      g.fillStyle = p.is_mvp ? '#38bdf8' : '#ffffff'; g.fillText(p.name, x+cw/2, y+34+av+62);
-      g.font = (i === 0 ? '900 80px ' : '900 62px ')+FD; g.fillStyle = md[1]; g.fillText(String(p.points), x+cw/2, y+34+av+(i === 0 ? 142 : 128));
+      g.fillStyle = p.is_mvp ? '#38bdf8' : '#ffffff'; g.fillText(fitE(g,p.name,cw-24), x+cw/2, y+34+av+(i === 2 ? 52 : 62));
+      g.font = (i === 0 ? '900 80px ' : '900 62px ')+FD; g.fillStyle = md[1]; g.fillText(String(p.points), x+cw/2, Math.min(y+34+av+(i === 0 ? 142 : 128), y+h-34-(i === 0 ? 62 : 56)));
       tierMini(g, p, x+cw/2, y+h-34, 'center', 19);
     });
     const rh = 98, rg = 14, free = H - 190 - (base + 40), step = rest.length ? Math.min(rh+rg+14, Math.floor(free/rest.length)) : 0, rh2 = Math.min(rh, step-rg);
@@ -3478,7 +3520,7 @@ async function drawPlayerRare(p){
     rr(g, cx1, cy1, cw, 132, 24); g.fillStyle = 'rgba(0,0,0,.32)'; g.fill(); g.lineWidth = 2; g.strokeStyle = 'rgba('+rgb+',.38)'; rr(g, cx1, cy1, cw, 132, 24); g.stroke();
     g.direction = 'ltr'; g.textAlign = 'center'; g.font = '700 62px '+FD; g.fillStyle = c[2] || '#f1ecfa'; g.fillText(c[1], cx1+cw/2, cy1+52);
     g.direction = 'rtl'; g.font = '500 24px '+FB; g.fillStyle = '#a094bd'; g.fillText(c[0], cx1+cw/2, cy1+104); });
-  [[x+150, y+560, 16, .9], [x+w-120, y+300, 12, .7], [x+w-210, y+640, 9, .6], [x+250, y+680, 8, .5], [x+w-90, y+470, 8, .5]].forEach(s => sparkle(g, s[0], s[1], s[2], s[3]));
+  [[x+420, y+110, 16, .9], [x+w-120, y+300, 12, .7], [x+w-210, y+640, 9, .6], [x+250, y+680, 8, .5], [x+w-90, y+470, 8, .5]].forEach(s => sparkle(g, s[0], s[1], s[2], s[3]));
   foot(g, W, H); return cv;
 }
 
@@ -3495,12 +3537,12 @@ async function drawPlayerPoster(p){
   frameAv(g, im, p.name, 330, 430, 200, shSt.fr, c0);
   const parts = p.name.trim().split(/\s+/), first = parts[0].toUpperCase(), rest = parts.slice(1).join(' ').toUpperCase();
   const big = (txt, y, col) => { let fs = 150; g.font = '700 '+fs+'px '+FB; while(fs > 56 && g.measureText(txt).width > W-140){ fs -= 6; g.font = '700 '+fs+'px '+FB; } g.fillStyle = col; g.direction = 'ltr'; g.textAlign = 'left'; g.fillText(txt, 70, y); return fs; };
-  big(first, 700, p.is_mvp ? '#38bdf8' : '#f1ecfa'); if(rest) big(rest, 840, c1);
-  g.direction = 'rtl'; g.textAlign = 'right'; g.font = '500 30px '+FB; g.fillStyle = '#a094bd'; g.fillText((p.team ? p.team+' · ' : '')+'المركز '+p.rank+' من '+S.players.length, W-70, 925); champPill(g, p, W-70, 842, 'right');
+  big(first, 735, p.is_mvp ? '#38bdf8' : '#f1ecfa'); if(rest) big(rest, 875, c1);
+  g.direction = 'rtl'; g.textAlign = 'right'; g.font = '500 30px '+FB; g.fillStyle = '#a094bd'; g.fillText((p.team ? p.team+' · ' : '')+'المركز '+p.rank+' من '+S.players.length, W-70, 962); champPill(g, p, W-70, 875, 'right');
   const bands = [['النقاط', String(p.points), '#f1ecfa'], ['نسبة الفوز', st.wr, '#4ade80'], ['ماتشات (فوز - خسارة)', st.mw+' - '+st.ml, '#f1ecfa'], ['نقاط الشهر · الترتيب', sLine(p), c1]];
-  bands.forEach((b, i) => { const by = 960+i*92; rr(g, 60, by, 960, 80, 16); g.fillStyle = i % 2 ? 'rgba('+rgb+',.10)' : 'rgba('+rgb+',.20)'; g.fill(); g.fillStyle = c0; g.fillRect(1020-10, by+10, 10, 60);
+  bands.forEach((b, i) => { const by = 1000+i*92; rr(g, 60, by, 960, 80, 16); g.fillStyle = i % 2 ? 'rgba('+rgb+',.10)' : 'rgba('+rgb+',.20)'; g.fill(); g.fillStyle = c0; g.fillRect(1020-10, by+10, 10, 60);
     g.direction = 'rtl'; g.textAlign = 'right'; g.font = '600 30px '+FB; g.fillStyle = '#d6cdea'; g.fillText(b[0], 996, by+41); g.direction = 'ltr'; g.textAlign = 'left'; g.font = '700 52px '+FD; g.fillStyle = b[2]; g.fillText(b[1], 96, by+42); });
-  g.strokeStyle = 'rgba(255,255,255,.28)'; g.setLineDash([10, 12]); g.lineWidth = 2; g.beginPath(); g.moveTo(60, 1352); g.lineTo(W-60, 1352); g.stroke(); g.setLineDash([]);
+  g.strokeStyle = 'rgba(255,255,255,.28)'; g.setLineDash([10, 12]); g.lineWidth = 2; g.beginPath(); g.moveTo(60, 1392); g.lineTo(W-60, 1392); g.stroke(); g.setLineDash([]);
   foot(g, W, H+0); return cv;
 }
 
@@ -3614,7 +3656,7 @@ async function drawPlayerCard(p){
   const stats = [['ماتش', String(st.mp), Math.min(1, st.mp/80)], ['نسبة الفوز', st.wr, st.mp ? st.mw/st.mp : 0], ['ستريك', String(p.streak_peak || 0), (p.streak_peak||0)/mxS], ['دورات', String(p.tournaments || 0), Math.min(1,(p.tournaments||0)/20)], ['فوز', String(st.mw), Math.min(1, st.mw/60)], ['MVP', String(p.mvp_count || 0), Math.min(1,(p.mvp_count||0)/6)]];
   stats.forEach((t, i) => { const col = i%3, row = Math.floor(i/3), w = 290, x = cx+40+col*(w+15), y = ny+190+row*150;
     rr(g,x,y,w,128,18); g.fillStyle = 'rgba(5,5,9,.7)'; g.fill(); g.lineWidth = 2; g.strokeStyle = 'rgba('+rgb+',.4)'; g.stroke();
-    g.direction = 'ltr'; g.textAlign = 'left'; g.fillStyle = '#ffffff'; g.font = '900 56px '+FD; g.fillText(t[1], x+22, y+52);
+    g.direction = 'rtl'; g.font = '600 24px '+FB; const lw = g.measureText(t[0]).width; g.direction = 'ltr'; g.textAlign = 'left'; g.fillStyle = '#ffffff'; let nf = 56; g.font = '900 '+nf+'px '+FD; while(nf > 28 && g.measureText(t[1]).width > w-22-20-lw-16){ nf -= 3; g.font = '900 '+nf+'px '+FD; } g.fillText(t[1], x+22, y+52);
     g.direction = 'rtl'; g.textAlign = 'right'; g.fillStyle = '#a094bd'; g.font = '600 24px '+FB; g.fillText(t[0], x+w-20, y+52);
     rr(g,x+22,y+96,w-44,10,5); g.fillStyle = '#1d1636'; g.fill(); rr(g,x+22,y+96,Math.max(10,(w-44)*t[2]),10,5); g.fillStyle = [c0,'#00f0ff','#ff2bd6'][col]; g.fill(); });
   // id + qr (inside card)
@@ -3729,9 +3771,9 @@ async function drawPlayerClassic(p){
     const tile = (x, y, w, h, label, val, o) => {
       o = o || {}; rr(g,x,y,w,h,26); g.fillStyle = o.hi ? '#241a40' : '#150e25'; g.fill(); g.lineWidth = 2; g.strokeStyle = o.hi ? (md ? md[0] : '#9b7bff') : (o.line || '#2d2248'); g.stroke();
       g.direction = 'ltr'; g.textAlign = 'center'; let fs = o.fs || 80; const mxw = w-40-(o.ic?64:0); g.font = '700 '+fs+'px '+FD; while(fs > 30 && g.measureText(val).width > mxw){ fs -= 4; g.font = '700 '+fs+'px '+FD; }
-      g.fillStyle = o.col || (o.hi ? (md ? md[1] : '#b9a2ff') : '#f1ecfa'); const vx = o.ic ? x+w/2+22 : x+w/2, vy = y + h*0.42; g.fillText(val, vx, vy);
+      g.fillStyle = o.col || (o.hi ? (md ? md[1] : '#b9a2ff') : '#f1ecfa'); const sm = h < 150, vx = o.ic ? x+w/2+22 : x+w/2, vy = y + h*(sm ? 0.36 : 0.42); g.fillText(val, vx, vy);
       if(o.ic) glyph(g, o.ic, vx - g.measureText(val).width/2 - 54, vy-26, 48, o.ic === P_CUP);
-      g.direction = 'rtl'; g.font = '500 '+(o.lf || 26)+'px '+FB; g.fillStyle = '#a094bd'; g.fillText(label, x+w/2, y+h-34);
+      g.direction = 'rtl'; g.font = '500 '+(o.lf || 26)+'px '+FB; g.fillStyle = '#a094bd'; g.fillText(label, x+w/2, y+h-(sm ? 24 : 34), w-30);
     };
     const tw = 296, gap = 36, x0 = (W-(tw*3+gap*2))/2, col = i => x0 + (2-i)*(tw+gap);
     tile(col(0), 760, tw, 190, 'النقاط', String(p.points), {hi:1, fs:88}); tile(col(1), 760, tw, 190, 'الستريك', String(p.streak), {ic:P_FLAME, fs:88}); tile(col(2), 760, tw, 190, 'دورات فاز بيها', String(p.tournaments), {ic:P_CUP, fs:88, lf:24});
@@ -4899,16 +4941,16 @@ async function drawPlayerClassic(p){
     const ft = (g, k) => { siteFoot(g,W,H); g.textBaseline = 'middle'; g.direction = 'ltr'; g.textAlign = 'right'; g.fillStyle = '#00f0ff'; g.font = '700 26px '+FD; g.fillText((k+1)+' / 5', W-60, 156); };
     // 1 intro
     let g = slide('ملخص الموسم', 'موسمك مع الملعب', ac);
-    frameAv(g, im, p.name, W/2, 700, 200, shSt.fr, ac); g.textBaseline = 'middle'; g.direction = 'ltr'; g.textAlign = 'center'; let fs = 76; g.font = '700 '+fs+'px '+FB; while(fs > 40 && g.measureText(p.name).width > 900){ fs -= 2; g.font = '700 '+fs+'px '+FB; } g.fillStyle = '#f1ecfa'; g.fillText(p.name, W/2, 1000);
-    ar(g, 'المركز '+p.rank+' في التصنيف', W/2, 1050, 40, ac); tierPill(g, p, W/2, 1090, 'center', 22); ctr(g, String(p.points), W/2, 1250, 180, '#f1ecfa'); ar(g, 'نقطة', W/2, 1360, 36, '#a094bd');
+    frameAv(g, im, p.name, W/2, 700, 200, shSt.fr, ac); g.textBaseline = 'middle'; g.direction = 'ltr'; g.textAlign = 'center'; let fs = 76; g.font = '700 '+fs+'px '+FB; while(fs > 40 && g.measureText(p.name).width > 900){ fs -= 2; g.font = '700 '+fs+'px '+FB; } g.fillStyle = '#f1ecfa'; g.fillText(p.name, W/2, 985);
+    ar(g, 'المركز '+p.rank+' في التصنيف', W/2, 1060, 40, ac); tierPill(g, p, W/2, 1105, 'center', 22); ctr(g, String(p.points), W/2, 1275, 180, '#f1ecfa'); ar(g, 'نقطة', W/2, 1385, 36, '#a094bd');
     [['دورات لعبها', pl], ['ماتشات', M.length], ['MVP', p.mvp_count || 0]].forEach((x, i) => { const cx = 200+i*340; card(g, cx-150, 1480, 300, 200); ctr(g, String(x[1]), cx, 1560, 84, '#f1ecfa'); ar(g, x[0], cx, 1640, 28, '#a094bd'); }); ft(g, 0);
     // 2 matches
     g = slide('الماتشات', 'أداءك جوه الملعب', '#5fd68a');
     ctr(g, String(M.length), W/2, 700, 260, '#f1ecfa'); ar(g, 'ماتش لعبته', W/2, 860, 44, '#a094bd');
     card(g, 90, 980, 400, 230, 'rgba(255,122,136,.6)'); ctr(g, String(l), 290, 1080, 120, '#ff7a88'); ar(g, 'خسارة', 290, 1170, 32, '#a094bd');
     card(g, 590, 980, 400, 230, 'rgba(95,214,138,.6)'); ctr(g, String(w), 790, 1080, 120, '#5fd68a'); ar(g, 'فوز', 790, 1170, 32, '#a094bd');
-    g.lineWidth = 34; g.lineCap = 'round'; g.strokeStyle = '#241a40'; g.beginPath(); g.arc(W/2, 1530, 170, 0, Math.PI*2); g.stroke(); if(M.length){ g.strokeStyle = '#5fd68a'; g.beginPath(); g.arc(W/2, 1530, 170, -Math.PI/2, -Math.PI/2+Math.PI*2*w/M.length); g.stroke(); }
-    ctr(g, wr+'%', W/2, 1530, 100, '#f1ecfa'); ar(g, 'نسبة الفوز', W/2, 1770, 34, '#a094bd'); ft(g, 1);
+    g.lineWidth = 34; g.lineCap = 'round'; g.strokeStyle = '#241a40'; g.beginPath(); g.arc(W/2, 1470, 170, 0, Math.PI*2); g.stroke(); if(M.length){ g.strokeStyle = '#5fd68a'; g.beginPath(); g.arc(W/2, 1470, 170, -Math.PI/2, -Math.PI/2+Math.PI*2*w/M.length); g.stroke(); }
+    ctr(g, wr+'%', W/2, 1470, 100, '#f1ecfa'); ar(g, 'نسبة الفوز', W/2, 1692, 34, '#a094bd'); ft(g, 1);
     // 3 people
     g = slide('رفقاء الملعب', 'مين معاك ومين ضدك', '#b9a2ff');
     const bestMate = H2.mate.filter(x => x.w+x.l >= 3).sort((a, b) => (b.w+5)/(b.w+b.l+10)-(a.w+5)/(a.w+a.l+10) || (b.w+b.l)-(a.w+a.l))[0], nem = H2.opp.filter(x => x.l > x.w).sort((a, b) => (b.l-b.w)-(a.l-a.w))[0], vic = H2.opp.filter(x => x.w > x.l).sort((a, b) => (b.w-b.l)-(a.w-a.l))[0];
@@ -4927,14 +4969,14 @@ async function drawPlayerClassic(p){
     // 5 journey
     g = slide('الرحلة', 'نقاطك على مدار الموسم', ac);
     const pts = [0].concat((p.h || []).map(x => x.n)); if(pts.length < 2) pts.push(p.points);
-    const X0 = 110, X1 = 970, Y0 = 520, Y1 = 1280, mx = Math.max(1, Math.max.apply(null, pts)), px = i => X1-(X1-X0)*i/(pts.length-1), py = v => Y1-(Y1-Y0)*v/mx;
+    const X0 = 110, X1 = 970, Y0 = 500, Y1 = 1200, mx = Math.max(1, Math.max.apply(null, pts)), px = i => X1-(X1-X0)*i/(pts.length-1), py = v => Y1-(Y1-Y0)*v/mx;
     g.strokeStyle = '#241a40'; g.lineWidth = 2; for(let i = 0; i <= 4; i++){ g.beginPath(); g.moveTo(X0, Y0+(Y1-Y0)*i/4); g.lineTo(X1, Y0+(Y1-Y0)*i/4); g.stroke(); }
     g.beginPath(); pts.forEach((v, i) => { i ? g.lineTo(px(i), py(v)) : g.moveTo(px(i), py(v)); }); g.strokeStyle = ac; g.lineWidth = 8; g.lineJoin = 'round'; g.stroke();
     g.lineTo(px(pts.length-1), Y1); g.lineTo(px(0), Y1); g.closePath(); const fg = g.createLinearGradient(0, Y0, 0, Y1); fg.addColorStop(0, ac+'55'); fg.addColorStop(1, ac+'00'); g.fillStyle = fg; g.fill();
     g.beginPath(); g.arc(px(pts.length-1), py(pts[pts.length-1]), 16, 0, Math.PI*2); g.fillStyle = '#f1ecfa'; g.fill();
-    ctr(g, String(p.points), W/2, 1450, 170, '#f1ecfa'); ar(g, 'نقطة · المركز '+p.rank, W/2, 1570, 40, ac);
-    { const q = seasonStat(p); ar(g, 'الشهر '+q.k+': '+q.pts+' نقطة'+(q.rk ? ' · المركز '+q.rk+' في الشهر' : ''), W/2, 1645, 34, '#f1ecfa'); } champPill(g, p, W/2, 1685, 'center');
-    ar(g, 'كمّل رحلتك مع THE HIDDEN COURT', W/2, 1752, 34, '#a094bd'); ft(g, 4);
+    ctr(g, String(p.points), W/2, 1340, 150, '#f1ecfa'); ar(g, 'نقطة · المركز '+p.rank, W/2, 1450, 40, ac);
+    { const q = seasonStat(p); ar(g, 'الشهر '+q.k+' · '+q.pts+' نقطة'+(q.rk ? ' · المركز '+q.rk+' في الشهر' : ''), W/2, 1520, 34, '#f1ecfa'); } champPill(g, p, W/2, 1565, 'center');
+    ar(g, 'كمّل رحلتك مع THE HIDDEN COURT', W/2, 1675, 34, '#a094bd'); ft(g, 4);
     return cvs;
   }
   async function drawCompare(a, b){
@@ -4951,8 +4993,8 @@ async function drawPlayerClassic(p){
       if(im){ const sc = Math.max(PW/im.width, PH/im.height), dw = im.width*sc, dh = im.height*sc; g.drawImage(im, x+(PW-dw)/2, PY+(PH-dh)*.25, dw, dh); } else { const gg = g.createLinearGradient(x,PY,x+PW,PY+PH); gg.addColorStop(0,'rgba('+rgb+',.35)'); gg.addColorStop(1,'#0b0814'); g.fillStyle = gg; g.fillRect(x,PY,PW,PH); g.fillStyle = '#fff'; g.font = '900 150px '+FD; g.textAlign = 'center'; g.direction = 'ltr'; g.fillText(initials(p.name), x+PW/2, PY+PH/2-40); }
       const fd = g.createLinearGradient(0,PY+PH-230,0,PY+PH); fd.addColorStop(0,'rgba(8,6,16,0)'); fd.addColorStop(1,'rgba(8,6,16,.97)'); g.fillStyle = fd; g.fillRect(x,PY+PH-230,PW,230); g.restore();
       g.lineWidth = 4; g.strokeStyle = col; g.save(); g.shadowColor = col; g.shadowBlur = 16; path(); g.stroke(); g.restore();
-      g.textBaseline = 'middle'; g.direction = 'ltr'; g.textAlign = 'center'; let fs = 44; g.font = '800 '+fs+'px '+FB; const nmU = p.name.toUpperCase(); while(fs > 24 && g.measureText(nmU).width > PW-40){ fs -= 2; g.font = '800 '+fs+'px '+FB; }
-      g.fillStyle = '#ffffff'; g.fillText(nmU, x+PW/2, PY+PH-92); tierMini(g, p, x+PW/2, PY+PH-148, 'center', 21);
+      g.textBaseline = 'middle'; g.direction = 'ltr'; g.textAlign = 'center'; let fs = 44; g.font = '800 '+fs+'px '+FB; const nmU = p.name.toUpperCase(); while(fs > 24 && g.measureText(nmU).width > PW-110){ fs -= 2; g.font = '800 '+fs+'px '+FB; }
+      g.fillStyle = '#ffffff'; g.fillText(fitE(g,nmU,PW-110), x+PW/2, PY+PH-92); tierMini(g, p, x+PW/2, PY+PH-148, 'center', 21);
       g.direction = 'rtl'; g.font = '600 28px '+FB; g.fillStyle = col; g.fillText('المركز '+p.rank+' · '+p.points+' نقطة', x+PW/2, PY+PH-42);
       rr(g,x+(right?PW-110:20),PY+20,90,50,12); g.fillStyle = col; g.fill(); g.fillStyle = '#07050d'; g.direction = 'ltr'; g.font = '900 30px '+FD; g.fillText('#'+p.rank, x+(right?PW-65:65), PY+46); };
     panel(a, ims[0], 520, '#ff2bd6', '255,43,214', true); panel(b, ims[1], 60, '#00f0ff', '0,240,255', false);
@@ -5071,7 +5113,7 @@ async function drawPlayerClassic(p){
     $('v-rank').hidden = v !== 'rank'; $('v-rules').hidden = v !== 'rules'; $('v-events').hidden = v !== 'events'; $('v-news').hidden = v !== 'news'; $('v-compare').hidden = v !== 'compare'; $('v-badges').hidden = v !== 'badges'; $('v-chem').hidden = v !== 'chem'; $('v-player').hidden = v !== 'player';
     $('nav-rank').setAttribute('aria-pressed', v === 'rank' || v === 'player' || v === 'compare' || v === 'badges' || v === 'chem'); $('nav-rules').setAttribute('aria-pressed', v === 'rules'); $('nav-events').setAttribute('aria-pressed', v === 'events'); $('nav-news').setAttribute('aria-pressed', v === 'news');
     if(v === 'badges') putBadges(); if(v === 'chem') putChem(); if(v === 'compare') putCompare(true); if(v === 'news') putNews(false); if(v === 'rules') putRules(false); if(v === 'events') putEvents(false); if(v === 'player') putPlayer();
-    try{ if(v === 'player') history.replaceState(null, '', '#p/'+ui.pid); else if(v !== 'compare' && v !== 'badges' && /^#(p|c|b)\//.test(location.hash)) history.replaceState(null, '', location.pathname+location.search); }catch(e){}
+    try{ if(v === 'player') history.replaceState(null, '', '#p/'+ui.pid); else if(v === 'rules' || v === 'news') history.replaceState(null, '', '#'+v); else if(v === 'events') history.replaceState(null, '', ui.evSel ? '#e/'+encodeURIComponent(ui.evSel) : '#events'); else if(v !== 'compare' && v !== 'badges' && /^#(p\/|c\/|b\/|e\/|rules$|news$|events$)/.test(location.hash)) history.replaceState(null, '', location.pathname+location.search); }catch(e){}
     const vv = $(v === 'admin' ? 'v-admin' : v === 'rules' ? 'v-rules' : v === 'events' ? 'v-events' : v === 'news' ? 'v-news' : v === 'compare' ? 'v-compare' : v === 'badges' ? 'v-badges' : v === 'chem' ? 'v-chem' : v === 'player' ? 'v-player' : 'v-rank'); vv.classList.remove('view-in'); void vv.offsetWidth; vv.classList.add('view-in');
     if(v === 'rank'){ renderRows(true); }
     if(v === 'admin'){ $('login').hidden = ui.auth; $('dash').hidden = !ui.auth; if(ui.auth){ $('u-name').textContent = AUSER; $('u-init').textContent = AUSER[0].toUpperCase(); renderAdmin(); } else setTimeout(() => $('lu').focus(), 50); }
@@ -5127,7 +5169,11 @@ async function drawPlayerClassic(p){
     bd.addEventListener('input', e => { const q = e.target.closest && e.target.closest('.evq'); if(!q) return; const v = q.value.replace(/[^\d]/g, ''); [].forEach.call(bd.querySelectorAll('.evchip'), c => { c.hidden = !!v && c.querySelector('.num').textContent.trim().indexOf(v) !== 0; }); });
     bd.addEventListener('keydown', e => { if(e.key !== 'Enter' || !e.target.closest('.evq')) return; e.preventDefault(); const c = [].filter.call(bd.querySelectorAll('.evchip'), x => !x.hidden)[0]; if(c) c.click(); });
   })();
-  $('eventsbody').addEventListener('click', e => { const q = e.target.closest('[data-evsel]'); if(q){ ui.evSel = q.getAttribute('data-evsel'); putEvents(false); return; } const lg = e.target.closest('[data-lgshare]'); if(lg){ shareImage('league', lg.getAttribute('data-lgshare')); return; } const s = e.target.closest('[data-evshare]'); if(s) shareImage('event', s.getAttribute('data-evshare')); });
+  $('eventsbody').addEventListener('click', async e => { const ec = e.target.closest('[data-ecopy]'); if(ec){ const u = location.origin.replace(/^null$/,'') + location.pathname + '#e/' + encodeURIComponent(ec.getAttribute('data-ecopy'));
+      try{ if(navigator.share && /Mobi|Android/i.test(navigator.userAgent)){ await navigator.share({url:u, title:'THE HIDDEN COURT'}); return; } await navigator.clipboard.writeText(u); toast('تم نسخ الرابط'); }catch(x){ toast(u); } return; }
+    const rc = e.target.closest('[data-rec]'); if(rc){ setView('player', rc.getAttribute('data-rec')); return; }
+    const tt = e.target.closest('[data-evtab]'); if(tt){ ui.evTab = tt.getAttribute('data-evtab'); putEvents(false); return; }
+    const q = e.target.closest('[data-evsel]'); if(q){ ui.evSel = q.getAttribute('data-evsel'); putEvents(false); return; } const lg = e.target.closest('[data-lgshare]'); if(lg){ shareImage('league', lg.getAttribute('data-lgshare')); return; } const s = e.target.closest('[data-evshare]'); if(s) shareImage('event', s.getAttribute('data-evshare')); });
   (function(){ const b = document.createElement('button'); b.id = 'fback'; b.type = 'button'; b.hidden = true; b.setAttribute('aria-label', 'رجوع'); b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>رجوع</span>'; document.body.appendChild(b);
     b.addEventListener('click', () => { const pb = document.querySelector('[data-pback]'); if(ui.view === 'player' && pb) pb.click(); else setView('rank'); }); })();
   $('fbtn').addEventListener('click', () => { const p = $('fpanel'), o = p.hidden; p.hidden = !o; $('fbtn').setAttribute('aria-expanded', String(o)); });
@@ -5142,7 +5188,7 @@ async function drawPlayerClassic(p){
   if(cacheHit) setTimeout(hideSplash, 350);
   i18nStart(); i18nApply(); $('lang').addEventListener('click', () => setLang(LANG === 'en' ? 'ar' : 'en'));
   const h = (location.hash || '').replace('#','');
-  if(/^p\//.test(h)) setView('player', decodeURIComponent(h.slice(2))); else if(/^c\//.test(h)){ const q = h.slice(2).split('/').map(decodeURIComponent); setView('compare', [q[0] || '', q[1] || '']); } else if(/^b\//.test(h)){ const q = h.slice(2).split('/').map(decodeURIComponent); setView('badges', [q[0] || '', q[1] || '']); } else setView(h === 'admin' ? 'admin' : h === 'rules' ? 'rules' : h === 'events' ? 'events' : h === 'news' ? 'news' : (ss('hc-view') === 'player' ? 'rank' : (ss('hc-view') || 'rank')));
+  if(/^p\//.test(h)) setView('player', decodeURIComponent(h.slice(2))); else if(/^e\//.test(h)){ ui.evSel = decodeURIComponent(h.slice(2)); ui.evTab = 'lg'; setView('events'); } else if(/^c\//.test(h)){ const q = h.slice(2).split('/').map(decodeURIComponent); setView('compare', [q[0] || '', q[1] || '']); } else if(/^b\//.test(h)){ const q = h.slice(2).split('/').map(decodeURIComponent); setView('badges', [q[0] || '', q[1] || '']); } else setView(h === 'admin' ? 'admin' : h === 'rules' ? 'rules' : h === 'events' ? 'events' : h === 'news' ? 'news' : (ss('hc-view') === 'player' ? 'rank' : (ss('hc-view') || 'rank')));
   const m = ss('hc-toast'); if(m){ ss('hc-toast', null); toast(m); }
 
   (async () => {
@@ -5154,6 +5200,9 @@ async function drawPlayerClassic(p){
     if((got && !(cacheHit && sameCache)) || (CFG && ui.auth) || wasSk) renderAll();
     hideSplash();
     let lastLoad = Date.now();
+    addEventListener('offline', () => toast('أنت أوفلاين، بتشوف آخر نسخة محفوظة'));
+    addEventListener('online', async () => { if(!CFG || (ui.view === 'admin' && ui.auth)) return; if(await loadPublic()){ lastLoad = Date.now(); renderAll(); toast('رجع النت، البيانات اتحدثت'); } });
+    try{ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {}); }catch(e){}
     document.addEventListener('visibilitychange', async () => {
       if(document.hidden || !CFG || Date.now() - lastLoad < 30000 || (ui.view === 'admin' && ui.auth)) return;
       if(await loadPublic()){ lastLoad = Date.now(); renderAll(); }
