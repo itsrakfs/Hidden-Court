@@ -2108,6 +2108,42 @@ a.spn:hover{border-color:rgba(0,240,255,.5);transform:translateY(-2px)}
 .cptp{margin-top:12px}.cptp .cpcol{max-width:260px}
 .tick{margin:14px 0}.tkv{height:124px}.tkc{padding:14px 18px;gap:16px}.tka,.tka .av,.tkic{width:76px;height:76px}.tka .av{font-size:24px}.tkic svg{width:36px;height:36px}.tkl{font-size:12px;padding:3px 11px}.tkh{font-size:21px;line-height:1.35}.tks{font-size:14px}.tkg{font-size:32px}.tkp{height:4px}.tkd i{width:8px;height:8px}.tkd i.on{width:22px}
 @media (max-width:420px){.tkv{height:112px}.tka,.tka .av,.tkic{width:64px;height:64px}.tkh{font-size:18px}.tkc{padding:12px 14px;gap:12px}.tkg{font-size:26px}}
+
+/* ---- news ticker (marquee) ---- */
+.tick{margin:14px 0}.tick .tkw{display:none}
+.ntw{position:relative;display:flex;align-items:stretch;height:68px;border-radius:16px;overflow:hidden;border:1px solid rgba(0,240,255,.5);background:linear-gradient(90deg,rgba(0,240,255,.08),rgba(255,43,214,.10)),#07070d;box-shadow:0 0 28px -10px rgba(0,240,255,.7),inset 0 0 26px rgba(0,240,255,.06)}
+.nt-lb{flex:none;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:0 16px;background:linear-gradient(135deg,#ff2bd6,#8a2bff);color:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+html[dir=ltr] .nt-lb{clip-path:polygon(0 0,calc(100% - 0px) 0,100% 100%,14px 100%);}
+.nt-lb b{font:800 15px Orbitron,Changa,sans-serif;letter-spacing:.16em;display:flex;align-items:center;gap:8px}.nt-lb small{font-size:11px;opacity:.92}
+.nt-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.8);animation:ntp 1.4s infinite}
+.nt-lb .nt-dot{width:8px;height:8px;flex:none}
+@keyframes ntp{70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.nt-v{position:relative;flex:1;min-width:0;overflow:hidden;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
+.nt-tr{display:flex;width:max-content;height:100%;animation:ntm linear infinite;will-change:transform;direction:rtl}
+.nt-tr{position:absolute;top:0;bottom:0;right:0}html[dir=ltr] .nt-tr{direction:ltr;right:auto;left:0}
+.tick.hold .nt-tr{animation-play-state:paused}
+@keyframes ntm{from{transform:translateX(0)}to{transform:translateX(calc(var(--d,1)*var(--w,0px)))}}
+.nt-set{display:flex;align-items:center;flex:none}
+.nt-i{display:flex;align-items:center;gap:10px;flex:none;border:0;background:none;color:var(--fg);cursor:pointer;padding:0 6px;height:100%;--tc:var(--accent)}
+.nt-i[data-k=mvp]{--tc:var(--mvp)}.nt-i[data-k=up]{--tc:var(--up)}.nt-i[data-k=top],.nt-i[data-k=stk]{--tc:var(--warn)}.nt-i[data-k=stk]{--tc:#ff7a2f}
+.nt-a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 2px color-mix(in srgb,var(--tc) 60%,transparent),0 0 14px color-mix(in srgb,var(--tc) 45%,transparent)}.nt-a .av{width:42px;height:42px;font-size:14px}
+.nt-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:color-mix(in srgb,var(--tc) 22%,#0a0a13);color:var(--tc)}.nt-ic svg{width:22px;height:22px}
+.nt-i em{font-style:normal;font:700 11px Orbitron,Changa,sans-serif;letter-spacing:.1em;padding:3px 9px;border-radius:3px;background:var(--tc);color:#05050a;white-space:nowrap}
+.nt-i b{font-size:17px;font-weight:700;white-space:nowrap;text-shadow:0 0 12px color-mix(in srgb,var(--tc) 50%,transparent)}
+.nt-i small{font-size:13px;color:var(--muted);white-space:nowrap}
+.nt-sep{flex:none;width:8px;height:8px;margin:0 18px;transform:rotate(45deg);background:linear-gradient(135deg,#00f0ff,#ff2bd6);box-shadow:0 0 10px rgba(0,240,255,.8)}
+@media (max-width:420px){.ntw{height:62px}.nt-lb{padding:0 12px}.nt-lb small{font-size:10px}.nt-i b{font-size:15px}.nt-a,.nt-a .av,.nt-ic{width:36px;height:36px}.nt-sep{margin:0 12px}}
+.nt-i[data-k=pts]{--tc:#00f0ff}.nt-i[data-k=tier]{--tc:#9b7bff}.nt-i[data-k=new]{--tc:#38bdf8}
+.cpint{margin:6px 0 12px;color:var(--muted);line-height:1.7}
+.cpst{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:none}
+.cpst li{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.cpst li i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-style:normal;font-weight:800;color:#07070d;background:#ffe14d;box-shadow:0 0 14px rgba(255,225,77,.45)}
+.cpst li:nth-child(2) i{background:#00f0ff;box-shadow:0 0 14px rgba(0,240,255,.45)}.cpst li:nth-child(3) i{background:#ff2bd6;box-shadow:0 0 14px rgba(255,43,214,.45)}
+.cpst li div{display:flex;flex-direction:column;gap:3px;min-width:0}.cpst li b{font-size:16px}.cpst li span{color:var(--muted);font-size:14px;line-height:1.7}
+.cpst li::before{display:none}.cpnt{margin:12px 0 0;color:var(--muted);font-size:13px}
+.cpst li i.dm{width:14px;height:14px;margin:10px 10px 0;border-radius:3px;transform:rotate(45deg);background:#ffe14d;box-shadow:0 0 12px rgba(255,225,77,.5)}
+.cpst li:nth-child(3n+2) i{background:#00f0ff;box-shadow:0 0 14px rgba(0,240,255,.45)}.cpst li:nth-child(3n) i{background:#ff2bd6;box-shadow:0 0 14px rgba(255,43,214,.45)}.cpst li:nth-child(3n+1) i{background:#ffe14d}
+.cpfl3+.cpst,.cpsz+.cpst{margin-top:12px}
 </style>
 
 </head><body><div id="maint" hidden></div><div id="courtbg" aria-hidden="true"><svg viewBox="0 0 200 300" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="20" y="20" width="160" height="260" rx="4"/><path d="M20 150h160M100 80v140M20 80h160M20 220h160" /><path d="M20 150h160" stroke-width="3" stroke-dasharray="3 5"/></svg></div><div id="splash" aria-hidden="true"><svg class="sp-c" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="1"><rect class="l1" x="40" y="80" width="320" height="540" rx="4" pathLength="1"/><path class="l2" d="M40 350H360" pathLength="1"/><path class="l3" d="M40 215H360M40 485H360" pathLength="1"/><path class="l4" d="M200 215V485" pathLength="1"/></g></svg><i class="sp-ball"></i><div class="sp-m"><svg  viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="sb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a0830"/><stop offset="1" stop-color="#06050c"/></linearGradient><linearGradient id="ss1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9f8"/><stop offset="1" stop-color="#ff2bd6"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#sb1)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="16.4" fill="none" stroke="#ff2bd6" stroke-opacity=".55" stroke-width="1.5"/><g fill="none" stroke="#00f0ff" stroke-opacity=".5" stroke-width="1.1"><rect x="11" y="11" width="42" height="42" rx="3"/><path d="M11 32h6M47 32h6"/></g><path d="M22 18v28M42 18v28M22 32h20" fill="none" stroke="url(#ss1)" stroke-width="5.6" stroke-linecap="round"/><circle cx="49.5" cy="15" r="2.6" fill="#39ff88"/></svg></div><div class="sp-t"><b class="en">THE HIDDEN COURT</b><small class="en">PADEL RANKING</small></div><div class="sp-b"><i></i></div></div><script>try{if(!sessionStorage.getItem("hc_i")&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){document.getElementById("splash").classList.add("intro");sessionStorage.setItem("hc_i","1");}}catch(e){}</script><div id="root" dir="rtl" lang="ar">
@@ -2469,6 +2505,8 @@ a.spn:hover{border-color:rgba(0,240,255,.5);transform:translateY(-2px)}
   Object.assign(EN_D, {"المركز التالت":"Third place","خسرانين نصف النهائي بيلعبوا ماتش المركز التالت (في 8 و16 فريق). في 12 فريق مفيش ماتش تالت.":"The two semi-final losers play a third-place match (8 and 16 teams). With 12 teams there is no third-place match.","الألقاب":"Titles","دورات فاز بيها":"Tournaments won","إنت مين؟":"Who are you?","اختار اسمك والموقع هيفتحلك بروفايلك بسرعة. ده للعرض بس ومش بيعدّل أي حاجة.":"Pick your name and the site opens your profile quickly. View only, it never changes anything.","اختار اسمك":"Pick your name","مش دلوقتي":"Not now","إنت مين؟ اختار اسمك":"Who are you? Pick your name","أهلاً يا":"Welcome,","المركز":"Rank","ستريك":"Streak","ألقاب":"Titles","بروفايلي":"My profile","مش أنا":"Not me","اختار اسمك والموقع هيفتكره على جهازك. للعرض بس ومش بيعدّل أي حاجة، وتقدر تغيّره في أي وقت.":"Pick your name and the site remembers it on this device. View only, it never changes anything, and you can change it anytime.","ابحث عن اسمك":"Search your name","مفيش لاعب بالاسم ده":"No player with that name","امسح اختياري":"Clear my choice","اتحفظ اختيارك على الجهاز ده":"Saved on this device","اتمسح اختيارك":"Choice cleared"}); /* en-me */
   Object.assign(EN_D, {"باقي {} نقطة لـ {}": "{} pts to {}", "باقي {} نقطة لـ {} {}": "{} pts to {} {}", "أعلى مستوى في الدوري": "Top tier in the league", "التصنيفات": "Tiers", "تصنيفك بيتحدد بنقاطك، وكل تصنيف ليه 3 مستويات.": "Your tier is set by your points, and each tier has 3 levels.", "ليجيندري بيتفتح من {} نقطة وهو مستوى واحد.": "Legendary unlocks at {} points and has a single level."}); /* en-add3 */
   Object.assign(EN_D, {"نقاط الشهر · الترتيب": "Month pts · Rank"}); /* en-add4 */
+  Object.assign(EN_D, {"عدد الفرق": "Number of teams", "دور المجموعات": "Group stage", "الماتش": "The match", "توزيع المجموعات": "Group draw", "البطولة بـ {} فريق": "{}-team cup", "القرعة": "The draw", "ماتش المركز التالت": "Third-place match", "الخصم": "The deduction", "طريقة الحساب": "How it works", "التطبيق": "Applies to", "المواعيد": "Schedule", "الانسحاب": "Withdrawal", "بونص البطل": "Champion bonus", "لاعب البطولة": "Cup MVP", "الحضور": "Attendance", "الألقاب والشارات": "Titles and badges", "{} فرق": "{} teams", "{} فريق": "{} team"}); /* en-rows */
+  Object.assign(EN_D, {"قواعد الصعود": "Advancement rules", "الأول والتاني في كل مجموعة بيصعدوا. لو فيه تساوي، بنرتب بالترتيب ده:": "The top two in each group advance. If teams are level, we rank them in this order:", "الماتشات المكسوبة": "Matches won", "الفريق الي فاز بماتشات أكتر بيتقدم.": "The team that won more matches goes ahead.", "لو الماتشات المكسوبة متساوية، بنجمع فارق الأشواط في كل ماتشات المجموعة. لو كسبت {}–{} يبقى +{}، ولو خسرت {}–{} يبقى −{}، والمجموع +{}.": "If matches won are equal, we add up the game difference across all group matches. Winning {}–{} counts as +{}, losing {}–{} counts as −{}, for a total of +{}.", "المواجهة المباشرة": "Head-to-head", "لو لسه متساويين، الي فاز في الماتش بينهم هو الي يتقدم.": "If still level, the winner of the match between them goes ahead."}); /* en-adv */
   Object.assign(EN_D, {"شارك القاعدة كصورة": "Share this rule as an image"}); /* en-add5 */
   Object.assign(EN_D, {"شركاء الدوري":"League partners","اختار لاعب":"Choose a player","القواعد":"Rules","الرئيسية":"Home","أهلاً بيك في الدوري. آخر الأحداث والترتيب والفعالية الجاية في مكان واحد.":"Welcome to the league. Latest events, rankings and the next tournament in one place.","الدورة الجاية":"Next tournament","الدورة شغالة دلوقتي":"Tournament is live now","دورة جديدة":"New tournament","ضيف للتقويم":"Add to calendar","يوم":"Days","ساعة":"Hours","دقيقة":"Minutes","أفضل 3 لاعبين":"Top 3 players","التصنيف الكامل":"Full ranking","الترتيب الكلي":"All-time ranking","آخر دورة":"Latest tournament","تفاصيل الدورة":"Tournament details","أرقام قياسية":"Records","كل الأرقام":"All records","آخر الأخبار":"Latest news","كل الأخبار":"All news","روابط سريعة":"Quick links","قارن لاعبين":"Compare players","الشارات":"Badges","مفيش لاعب بالاسم ده":"No player with that name","وصل":"reached","دخل الدوري":"joined the league","أكتر نقاط في الدورة":"Top scorer","خد +{}":"scored +{}","بقى عنده {} نقطة":"Now on {} pts","ترقية تصنيف":"Tier up","{} وصل {}":"{} reached {}","+ {} لاعبين ترقّوا كمان":"+ {} more players moved up","ترقية في آخر دورة":"Moved up last tournament","لاعب جديد":"New player","{} دخل الدوري":"{} joined the league","+ {} لاعبين جداد كمان":"+ {} more new players","أول دورة له":"First tournament","أقسام الدورات":"Sections","الأبطال":"Champions","الأرقام القياسية":"Records","لسه مفيش أبطال.":"No champions yet.","لسه مفيش أرقام.":"No records yet.","قاعة الأرقام القياسية":"Hall of records","الستريك الأعلى":"Top streak","أكتر نقاط":"Most points","أكتر مرات MVP":"Most MVPs","أكتر دورات فاز بيها":"Most tournaments won","أعلى نسبة فوز":"Best win rate","أكتر ماتشات لعبها":"Most matches played","أبطال الشهور":"Month champions","نسخ رابط الدورة":"Copy tournament link","أنت أوفلاين، بتشوف آخر نسخة محفوظة":"You're offline, showing the last saved version","رجع النت، البيانات اتحدثت":"Back online, data refreshed"});
   Object.assign(EN_D, {"الفعاليات": "Events", "سجل": "Archive", "فعالية جديدة": "New event", "الفعالية الجاية": "Next event", "الفعالية شغالة دلوقتي": "Event is live now", "أقسام الفعاليات": "Sections", "فعاليات": "Events", "لسه مفيش فعاليات متسجلة للاعب ده.": "No events recorded for this player yet.", "نتيجة كل فعالية (دورة أو بطولة): مين فاز، مين لاعب الفعالية، وكام نقطة اتوزعت على اللاعبين.": "The result of every event (tournament or cup): who won, who was MVP, and how many points were handed out.", "النقاط والستريك ولاعب الفعالية والجوايز. كل اللي محتاج تعرفه قبل أول ماتش.": "Points, streaks, MVP and prizes. Everything you need to know before your first match.", "أهلاً بيك في الدوري. آخر الأحداث والترتيب والفعالية الجاية في مكان واحد.": "Welcome to the league. Latest events, rankings and the next event in one place.", "أكتر بطولات فاز بيها": "Most cups won", "أكتر بطولات شارك فيها": "Most cups played", "بطل البطولة": "Cup champion", "وصيف": "Runner-up", "نصف النهائي": "Semi-final", "ربع النهائي": "Quarter-final", "دور المجموعات": "Group stage", "بطولة جارية": "Cup in progress"});
@@ -2584,15 +2622,23 @@ a.spn:hover{border-color:rgba(0,240,255,.5);transform:translateY(-2px)}
   function tickRun(){
     clearInterval(tk.t); const box = $('tick'); if(!box || box.hidden || box.querySelectorAll('.tkc').length < 2) return;
     box.classList.remove('still');
-    tk.t = setInterval(() => { if(!document.hidden && ui.view === 'home' && !box.classList.contains('hold')) tickShow(tk.i + 1, 1); }, 5200);
+    
   }
   const TK_IC = {cup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg>'};
+  function tickFit(one){
+    const box = $('tick'); if(!box || box.hidden) return; const tr = box.querySelector('.nt-tr'), v = box.querySelector('.nt-v'); if(!tr || !v) return;
+    const set = tr.querySelector('.nt-set'); const w = set.getBoundingClientRect().width; if(!w){ setTimeout(() => tickFit(one), 300); return; }
+    let n = Math.max(2, Math.ceil(v.getBoundingClientRect().width / w) + 1); while(tr.children.length < n) tr.insertAdjacentHTML('beforeend', one);
+    const dir = document.documentElement.getAttribute('dir') === 'ltr' ? -1 : 1; tr.style.setProperty('--w', w+'px'); tr.style.setProperty('--d', dir); tr.style.animationDuration = Math.max(14, w / 55)+'s';
+  }
+  window.addEventListener('resize', () => { clearTimeout(tk.rz); tk.rz = setTimeout(() => { if($('tick') && !$('tick').hidden) renderTicker(); }, 250); });
   function renderTicker(){
     const box = $('tick'); if(!box) return; const its = tickItems();
     if(!its.length){ box.hidden = true; clearInterval(tk.t); return; }
     box.hidden = false; tk.i = Math.min(tk.i, its.length - 1);
-    box.innerHTML = '<div class="tkw"><div class="tkv">'+its.map((it, k) => '<button type="button" class="tkc'+(k === tk.i ? ' on' : '')+'" data-k="'+it.k+'" data-go="'+esc(it.go.join('|'))+'"><span class="tka">'+(it.p ? avatar(it.p) : '<span class="tkic">'+TK_IC[it.ic]+'</span>')+(it.p && it.ic ? '' : '')+'</span><span class="tkt"><em class="tkl">'+it.lab+'</em><b class="tkh">'+it.h+'</b>'+(it.s ? '<small class="tks">'+it.s+'</small>' : '')+'</span><span class="tkg" aria-hidden="true">‹</span></button>').join('')+'</div>'+
-      (its.length > 1 ? '<div class="tkd">'+its.map((x, k) => '<i data-n="'+k+'" class="'+(k === tk.i ? 'on' : '')+'"></i>').join('')+'</div><div class="tkp"><i></i></div>' : '')+'</div>';
+    const one = '<div class="nt-set">'+its.map(it => '<button type="button" class="nt-i" data-k="'+it.k+'" data-go="'+esc(it.go.join('|'))+'"><span class="nt-a">'+(it.p ? avatar(it.p) : '<span class="nt-ic">'+TK_IC[it.ic]+'</span>')+'</span><em>'+it.lab+'</em><b>'+it.h+'</b>'+(it.s ? '<small>'+it.s+'</small>' : '')+'</button><i class="nt-sep"></i>').join('')+'</div>';
+    box.innerHTML = '<div class="ntw"><div class="nt-lb"><b><i class="nt-dot"></i>LIVE</b><small>آخر الأحداث</small></div><div class="nt-v"><div class="nt-tr">'+one+'</div></div></div>';
+    tickFit(one);
     tickRun();
   }
   (function(){ let x0 = null, y0 = 0;
@@ -2603,7 +2649,7 @@ a.spn:hover{border-color:rgba(0,240,255,.5);transform:translateY(-2px)}
   })();
   document.addEventListener('click', e => {
     const d = e.target.closest('#tick .tkd i'); if(d){ tickShow(+d.getAttribute('data-n'), 1); tickRun(); return; }
-    const b = e.target.closest('#tick .tkc'); if(!b || (tk.sw && Date.now() - tk.sw < 400)) return; const g = b.getAttribute('data-go').split('|'); if(g[0] === 'events' && g[1] === 'cp') ui.evTab = 'cp'; if(g[0] === 'player') vtGo(b.querySelector('.tka .av'), () => setView(g[0], g[1]), '.pph .av'); else setView(g[0], g[1]);
+    const b = e.target.closest('#tick .nt-i'); if(!b || (tk.sw && Date.now() - tk.sw < 400)) return; const g = b.getAttribute('data-go').split('|'); if(g[0] === 'events' && g[1] === 'cp') ui.evTab = 'cp'; if(g[0] === 'player') vtGo(b.querySelector('.nt-a .av'), () => setView(g[0], g[1]), '.pph .av'); else setView(g[0], g[1]);
   });
   /* ---------- radar ---------- */
   function radarHtml(p){
@@ -2821,14 +2867,14 @@ a.spn:hover{border-color:rgba(0,240,255,.5);transform:translateY(-2px)}
     const c = S.cfg, P = cupPtsCfg(), L = [['c','البطل'],['f','الوصيف'],['sf','خسرانين نصف النهائي'],['qf','خسرانين ربع النهائي'],['g','خروج من المجموعات']];
     const rows = L.map(x => [x[1], [8,12,16].map(n => P[n][x[0]])]);
     return [
-      {k:'cpfmt', lab:'FORMAT', t:'نظام البطولة', b:['8 أو 12 أو 16 فريق، كل 4 فرق في مجموعة.','كل فريق بيلعب 3 ماتشات في مجموعته، والأول والتاني بيصعدوا.','الماتش لـ 6 أشواط زي الدورة، ومفيش تعادل.','المجموعات بتتوزع متوازنة حسب قوة الفرق، وبيقدر الأدمن يبدّل بين الفرق قبل أول ماتش.']},
-      {k:'cptie', lab:'GROUPS', t:'ترتيب المجموعة', b:['الفوز 3 نقاط والخسارة صفر.','لو فريقين متساويين: فرق الأجيام (الأجيام المكسوبة ناقص الخسرانة في كل ماتشات المجموعة)، وبعدها الأجيام المكسوبة، وبعدها المواجهة المباشرة.']},
-      {k:'cpbr', lab:'BRACKET', t:'أدوار خروج المغلوب', b:['8 فرق: نصف النهائي ثم النهائي.','16 فريق: ربع النهائي ثم نصف النهائي ثم النهائي.','12 فريق: 6 صاعدين بيلعبوا 3 ماتشات ربع نهائي، وصاحب أحسن فارق أشواط بيعدّي للنهائي علطول، والاتنين التانيين بيلعبوا نصف النهائي.','أول المجموعة بيقابل تاني مجموعة تانية.','خسرانين نصف النهائي بيلعبوا ماتش المركز التالت (في 8 و16 فريق). في 12 فريق مفيش ماتش تالت.']},
+      {k:'cpfmt', lab:'FORMAT', t:'نظام البطولة', rows:[['عدد الفرق','8 أو 12 أو 16 فريق، كل 4 فرق في مجموعة.'],['دور المجموعات','كل فريق بيلعب 3 ماتشات في مجموعته، والأول والتاني بيصعدوا.'],['الماتش','الماتش لـ 6 أشواط زي الدورة، ومفيش تعادل.'],['توزيع المجموعات','المجموعات بتتوزع متوازنة حسب قوة الفرق، وبيقدر الأدمن يبدّل بين الفرق قبل أول ماتش.']]},
+      {k:'cptie', lab:'ADVANCE', t:'قواعد الصعود', ord:true, intro:'الأول والتاني في كل مجموعة بيصعدوا. لو فيه تساوي، بنرتب بالترتيب ده:', rows:[['الماتشات المكسوبة','الفريق الي فاز بماتشات أكتر بيتقدم.'],['فارق الأشواط','لو الماتشات المكسوبة متساوية، بنجمع فارق الأشواط في كل ماتشات المجموعة. لو كسبت 6–0 يبقى +6، ولو خسرت 6–4 يبقى −2، والمجموع +4.'],['المواجهة المباشرة','لو لسه متساويين، الي فاز في الماتش بينهم هو الي يتقدم.']], note:'الفوز 3 نقاط والخسارة صفر.'},
+      {k:'cpbr', lab:'BRACKET', t:'أدوار خروج المغلوب', hide:2, rows:[['8 فرق','8 فرق: نصف النهائي ثم النهائي.'],['16 فريق','16 فريق: ربع النهائي ثم نصف النهائي ثم النهائي.'],['البطولة بـ 12 فريق','12 فريق: 6 صاعدين بيلعبوا 3 ماتشات ربع نهائي، وصاحب أحسن فارق أشواط بيعدّي للنهائي علطول، والاتنين التانيين بيلعبوا نصف النهائي.'],['القرعة','أول المجموعة بيقابل تاني مجموعة تانية.'],['ماتش المركز التالت','خسرانين نصف النهائي بيلعبوا ماتش المركز التالت (في 8 و16 فريق). في 12 فريق مفيش ماتش تالت.']]},
       {k:'cppts', lab:'POINTS', t:'نقاط البطولة', table:rows, b:[]},
-      {k:'cplate', lab:'LATE', t:'التأخير', b:[lateTxt(c), lateSub(c), 'التأخير بيتطبق على أول ماتش للفريق في البطولة.']},
-      {k:'cpsch', lab:'SCHEDULE', t:'المواعيد والانسحاب', b:['مواعيد الفعاليات: '+(c.days || []).join('، ')+' · '+c.time, cnTxt(c)]},
-      {k:'cpbon', lab:'BONUS', t:'البونص والخصم', b:['البطل لو فاز بكل ماتشاته بياخد +'+P.fl+' نقط.','لاعب البطولة (MVP) بياخد +'+c.mvpBonus+' زي الدورة.','حضور البطولة بيحسب حضور واحد في الستريك.','الانسحاب بيتخصم −'+c.penalty+' زي الدورة.','ألقاب البطولات وعدّادها منفصلين عن الدورات في بروفايل اللاعب، لكن الشارات بتتحسب عليهم مع بعض.']}
-    ].concat((S.rules || []).map((r, ri) => ({k:'cpn'+ri, lab:'NOTES', t:r.title, b:r.items || []})));
+      {k:'cplate', lab:'LATE', t:'التأخير', rows:[['الخصم', lateTxt(c)], ['طريقة الحساب', lateSub(c)], ['التطبيق', 'التأخير بيتطبق على أول ماتش للفريق في البطولة.']]},
+      {k:'cpsch', lab:'SCHEDULE', t:'المواعيد والانسحاب', rows:[['المواعيد', 'مواعيد الفعاليات: '+(c.days || []).join('، ')+' · '+c.time], ['الانسحاب', cnTxt(c)]]},
+      {k:'cpbon', lab:'BONUS', t:'البونص والخصم', rows:[['بونص البطل','البطل لو فاز بكل ماتشاته بياخد +'+P.fl+' نقط.'],['لاعب البطولة','لاعب البطولة (MVP) بياخد +'+c.mvpBonus+' زي الدورة.'],['الحضور','حضور البطولة بيحسب حضور واحد في الستريك.'],['الانسحاب','الانسحاب بيتخصم −'+c.penalty+' زي الدورة.'],['الألقاب والشارات','ألقاب البطولات وعدّادها منفصلين عن الدورات في بروفايل اللاعب، لكن الشارات بتتحسب عليهم مع بعض.']]}
+    ].map(x => { if(x.rows && !x.b) x.b = x.rows.map(r => r[1]); return x; }).concat((S.rules || []).map((r, ri) => ({k:'cpn'+ri, lab:'NOTES', t:r.title, b:r.items || []})));
   }
   function rulesCupHtml(){
     const fl = (a) => '<div class="cpflow">'+a.map((x, k) => (k ? '<i class="ar" aria-hidden="true">←</i>' : '')+'<span>'+x+'</span>').join('')+'</div>';
@@ -2836,7 +2882,8 @@ a.spn:hover{border-color:rgba(0,240,255,.5);transform:translateY(-2px)}
     const flows = '<div class="cpfl3"><div><b>8 فرق</b>'+fl(['نصف النهائي','النهائي'])+'</div><div><b>12 فريق</b>'+fl(['3 ربع نهائي','نصف نهائي (اتنين)','النهائي'])+'</div><div><b>16 فريق</b>'+fl(['ربع النهائي','نصف النهائي','النهائي'])+'</div></div>';
     return cupCards().map(x => { let inner;
       if(x.table) inner = '<div class="cppg"><div class="cph"><span></span><b>8 فرق</b><b>12 فريق</b><b>16 فريق</b></div>'+x.table.map((r, k) => '<div class="cpr'+(k === 0 ? ' top' : '')+'"><span>'+r[0]+'</span>'+r[1].map(v => '<b class="num">'+(v || '—')+'</b>').join('')+'</div>').join('')+'</div>';
-      else inner = (x.k === 'cpfmt' ? sizes : x.k === 'cpbr' ? flows : '')+'<ul>'+(x.k === 'cpbr' ? x.b.slice(2) : x.b).map(i => '<li>'+i+'</li>').join('')+'</ul>';
+      else if(x.rows){ const rw = x.rows.slice(x.hide || 0); inner = (x.k === 'cpfmt' ? sizes : x.k === 'cpbr' ? flows : '')+(x.intro ? '<p class="cpint">'+x.intro+'</p>' : '')+'<ol class="cpst">'+rw.map((t, k) => '<li><i class="'+(x.ord ? 'num' : 'dm')+'">'+(x.ord ? k+1 : '')+'</i><div><b>'+t[0]+'</b><span>'+t[1]+'</span></div></li>').join('')+'</ol>'+(x.note ? '<p class="cpnt">'+x.note+'</p>' : ''); }
+      else inner = '<ul>'+x.b.map(i => '<li>'+i+'</li>').join('')+'</ul>';
       return '<section class="bc s3 cprule cp-'+x.k+'"><span class="k">'+x.lab+'</span>'+rb(x.k)+'<h3>'+x.t+'</h3>'+inner+'</section>'; }).join('');
   }
   function rulesLgHtml(){
@@ -3722,6 +3769,15 @@ function lgSchedule(L){
           g.direction = 'rtl'; g.textAlign = 'right'; g.fillStyle = '#f1ecfa'; g.font = '600 27px '+FB; g.fillText(r[0], XR-20, yy+31, 330);
           g.direction = 'ltr'; g.textAlign = 'center'; g.font = '700 32px '+FD; g.fillStyle = ri2 === 0 ? '#ffe14d' : '#f1ecfa'; r[1].forEach((v, k) => g.fillText(v ? String(v) : '—', cx[k], yy+32)); });
         y += hh+26; return; }
+      if(x.rows){ g.font = '500 26px '+FB; const iw = 700, blocks = x.rows.map(t => wrapT(g, t[1], iw)); g.font = '500 28px '+FB; const il = x.intro ? wrapT(g, x.intro, 830) : [];
+        const hh = 170 + il.length*40 + blocks.reduce((a, b2) => a + 56 + b2.length*36 + 30, 0) + (x.note ? 110 : 56); card(X,y,WD,hh); lab(X+40,y+52,x.lab); ttl(XR,y+118,x.t);
+        let yy = y+186; g.direction = 'rtl'; g.textAlign = 'right'; g.fillStyle = '#cfc6e6'; g.font = '500 28px '+FB; il.forEach(t => { g.fillText(t, XR, yy); yy += 40; }); yy += 18;
+        x.rows.forEach((t, k) => { const bh2 = 56 + blocks[k].length*36 + 12; rr(g, X+30, yy-4, WD-60, bh2+8, 22); g.fillStyle = 'rgba(255,255,255,.04)'; g.fill();
+          g.beginPath(); g.arc(XR-26, yy+34, x.ord ? 28 : 14, 0, Math.PI*2); g.fillStyle = ['#ffe14d','#00f0ff','#ff2bd6'][k % 3]; g.fill();
+          if(x.ord){ g.direction = 'ltr'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#07070d'; g.font = '800 32px '+FD; g.fillText(String(k+1), XR-26, yy+36); }
+          g.direction = 'rtl'; g.textAlign = 'right'; g.fillStyle = '#f1ecfa'; g.font = '700 32px '+FB; g.fillText(t[0], XR-76, yy+34);
+          g.fillStyle = '#b8aed4'; g.font = '500 26px '+FB; blocks[k].forEach((ln, m2) => g.fillText(ln, XR-76, yy+78+m2*36)); yy += bh2+22; });
+        if(x.note){ g.textAlign = 'right'; g.fillStyle = '#8f84ad'; g.font = '500 26px '+FB; g.fillText(x.note, XR, yy+24); } y += hh+26; return; }
       g.font = '500 28px '+FB; const lines = x.table ? x.table.map(r => r[0]+': '+r[1].map((v, i) => ['٨','١٢','١٦'][i]+' ← '+v).join('  ·  ')) : x.b; const hh = 150 + lines.reduce((a,t) => a + wrapT(g,t,830).length*40+8, 0) + 20; card(X,y,WD,hh); lab(X+40,y+52,x.lab); ttl(XR,y+118,x.t); bullets(XR,y+186,lines,830,28,40); y += hh+26; }); }
     S.rules.forEach((r, ri) => { if(cupM || !want('n'+ri)) return; g.font = '500 28px '+FB; const hh = 150 + r.items.reduce((a,t) => a + wrapT(g,t,830).length*40+8, 0) + 20; card(X,y,WD,hh); lab(X+40,y+52,'NOTES'); ttl(XR,y+118,r.title); bullets(XR,y+186,r.items,830,28,40); y += hh+26; });
     const top = 330, H = top + y + 150, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const f = cv.getContext('2d');
@@ -4655,7 +4711,7 @@ async function drawPlayerClassic(p){
     const ms = C.matches.filter(m => m.st === 'g' && m.gi === gi && lgPlayed(m));
     ms.forEach(m => { const A = st[m.a], B = st[m.b]; if(!A || !B) return; A.p++; B.p++; A.gf += m.sa; A.ga += m.sb; B.gf += m.sb; B.ga += m.sa; if(m.sa > m.sb){ A.w++; B.l++; } else { B.w++; A.l++; } });
     return ids.map(id => st[id]).filter(x => x.t).sort((x, y) => { if(y.w !== x.w) return y.w - x.w;
-      if((y.gf - y.ga) !== (x.gf - x.ga)) return (y.gf - y.ga) - (x.gf - x.ga); if(y.gf !== x.gf) return y.gf - x.gf;
+      if((y.gf - y.ga) !== (x.gf - x.ga)) return (y.gf - y.ga) - (x.gf - x.ga);
       const h = ms.find(m => (m.a === x.t.id && m.b === y.t.id) || (m.a === y.t.id && m.b === x.t.id)); if(h){ return ((h.a === x.t.id) === (h.sa > h.sb)) ? -1 : 1; }
       return x.t.name.localeCompare(y.t.name); });
   }
