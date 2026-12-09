@@ -2119,9 +2119,8 @@ html[dir=ltr] .nt-lb{clip-path:polygon(0 0,calc(100% - 0px) 0,100% 100%,14px 100
 .nt-lb .nt-dot{width:8px;height:8px;flex:none}
 @keyframes ntp{70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
 .nt-v{position:relative;flex:1;min-width:0;overflow:hidden;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
-.nt-tr{display:flex;width:max-content;height:100%;animation:ntm linear infinite;will-change:transform;direction:rtl}
+.nt-tr{display:flex;width:max-content;height:100%;will-change:transform;direction:rtl}
 .nt-tr{position:absolute;top:0;bottom:0;right:0}html[dir=ltr] .nt-tr{direction:ltr;right:auto;left:0}
-.tick.hold .nt-tr{animation-play-state:paused}
 @keyframes ntm{from{transform:translateX(0)}to{transform:translateX(calc(var(--d,1)*var(--w,0px)))}}
 .nt-set{display:flex;align-items:center;flex:none}
 .nt-i{display:flex;align-items:center;gap:10px;flex:none;border:0;background:none;color:var(--fg);cursor:pointer;padding:0 6px;height:100%;--tc:var(--accent)}
@@ -2625,11 +2624,20 @@ html[dir=ltr] .nt-lb{clip-path:polygon(0 0,calc(100% - 0px) 0,100% 100%,14px 100
     
   }
   const TK_IC = {cup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg>'};
+  function tickLoop(){
+    if(tk.raf) return; let last = 0;
+    const step = t => {
+      tk.raf = requestAnimationFrame(step); const dt = last ? Math.min(0.05, (t - last)/1000) : 0; last = t;
+      const box = $('tick'), tr = box && !box.hidden ? box.querySelector('.nt-tr') : null; if(!tr || !tk.w || document.hidden || box.classList.contains('hold')) return;
+      tk.off = ((tk.off || 0) + tk.d*58*dt) % tk.w; tr.style.transform = 'translate3d('+tk.off.toFixed(2)+'px,0,0)';
+    };
+    tk.raf = requestAnimationFrame(step);
+  }
   function tickFit(one){
     const box = $('tick'); if(!box || box.hidden) return; const tr = box.querySelector('.nt-tr'), v = box.querySelector('.nt-v'); if(!tr || !v) return;
     const set = tr.querySelector('.nt-set'); const w = set.getBoundingClientRect().width; if(!w){ setTimeout(() => tickFit(one), 300); return; }
     let n = Math.max(2, Math.ceil(v.getBoundingClientRect().width / w) + 1); while(tr.children.length < n) tr.insertAdjacentHTML('beforeend', one);
-    const dir = document.documentElement.getAttribute('dir') === 'ltr' ? -1 : 1; tr.style.setProperty('--w', w+'px'); tr.style.setProperty('--d', dir); tr.style.animationDuration = Math.max(14, w / 55)+'s';
+    const dir = document.documentElement.getAttribute('dir') === 'ltr' ? -1 : 1; tk.w = w; tk.d = dir; if(tk.off === undefined) tk.off = 0; tickLoop();
   }
   window.addEventListener('resize', () => { clearTimeout(tk.rz); tk.rz = setTimeout(() => { if($('tick') && !$('tick').hidden) renderTicker(); }, 250); });
   function renderTicker(){
