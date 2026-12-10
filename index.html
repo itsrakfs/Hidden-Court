@@ -1098,7 +1098,7 @@ td.empty .emp{padding:20px 0}
 .hcup b{font-family:var(--display);font-size:34px;line-height:1;background:linear-gradient(180deg,#fff1b8,#f2b632 60%,#c9831a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
 .hlab{position:relative;font-size:11.5px;letter-spacing:.08em;color:#e9c46a;margin:4px 0 10px;opacity:.9}
 .hgc{display:flex;flex-wrap:wrap;gap:6px;min-width:0}.hgc.c{justify-content:center;position:relative}.hrow .hgc{flex:1 1 0}.hrow .hc .av{display:none}.hrow .hc{padding:3px 11px}.hrow .hc b{font-size:12px}.hrow .hgn{min-width:42px}
-.hc.bg{padding:3px 12px 3px 4px;gap:8px;background:rgba(0,0,0,.25);border-color:rgba(242,182,50,.45)}
+.hallgap{height:14px}button.hc{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}.hc.bg{padding:3px 12px 3px 4px;gap:8px;background:rgba(0,0,0,.25);border-color:rgba(242,182,50,.45)}
 .hc.bg .av{width:30px;height:30px;font-size:11px;box-shadow:0 0 0 1.5px #f2b632}
 .hc.bg b{font-size:13.5px}
 .hrow{display:flex;align-items:flex-start;gap:10px;margin-top:8px;padding:8px 10px;border-radius:14px;border:1px solid var(--line);background:var(--surface);position:relative}
@@ -2395,7 +2395,7 @@ html[dir=ltr] .nt-lb{clip-path:polygon(0 0,calc(100% - 0px) 0,100% 100%,14px 100
   const ui = {ld:true, n:0, q:'', sort:'points', team:'', view:'rank', tab:'over', auth:false, aq:'', fails:0, lock:0};
   const RESET = ':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif;background:#fafafa}img{max-width:100%}[hidden]{display:none!important}';
   const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Chakra+Petch:wght@400;500;600;700&family=Changa:wght@500;700&family=Cairo:wght@400;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap">';
-  const NUM = ['points','streak','streak_peak','tournaments','mvp_count','mw','ml'];
+  const NUM = ['points','streak','streak_peak','tournaments','mvp_count','mw','ml','cup_w','cup_n'];
   const TYPES = {tournament:'دورة', adjust:'تعديل نقاط', edit:'تعديل', add:'إضافة', delete:'حذف', undo:'استرجاع', restore:'استعادة ستريك', rules:'قواعد', import:'استيراد'};
   const ORD = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن'];
   const ICONS = {
@@ -3158,17 +3158,19 @@ function lgSchedule(L){
     L.forEach(e => { if(!e.lg || !A.some(l => l.id === e.lg)) items.push({t:e.t, n:e.n, l:null, ev:e}); });
     items.sort((a,b) => String(b.t).localeCompare(String(a.t)) || (b.n||0)-(a.n||0));
     const mt = A.reduce((a,l) => a+l.matches.filter(lgPlayed).length, 0);
-    let h = '<section class="evstats"><div class="stat"><b class="num">'+Math.max(S.total_tournaments, items.length)+'</b><span>دورة</span></div><div class="stat"><b class="num">'+Math.max(S.total_cups|0, S.cups.length)+'</b><span>بطولة</span></div><div class="stat"><b class="num">'+mt+'</b><span>ماتش</span></div><div class="stat"><b class="num">'+champs.length+'</b><span>بطل</span></div></section>';
+    let h = '<section class="evstats"><div class="stat"><b class="num">'+Math.max(S.total_tournaments, items.length)+'</b><span>دورة</span></div><div class="stat"><b class="num">'+Math.max(S.total_cups|0, S.cups.length)+'</b><span>بطولة</span></div><div class="stat"><b class="num">'+mt+'</b><span>ماتش</span></div><div class="stat"><b class="num">'+new Set(champs.concat(S.players.filter(p => p.cup_w > 0)).map(p => p.id)).size+'</b><span>بطل</span></div></section>';
     const stats = h; h = '';
-    if(champs.length){ const gr = {}; champs.forEach(p => { (gr[p.tournaments] = gr[p.tournaments] || []).push(p); });
-      let seen = 0; const LIM = 10, ks = Object.keys(gr).map(Number).sort((a,b) => b-a);
-      const chip = (p, big) => { seen++; return '<span class="hc'+(big ? ' bg' : '')+(seen > LIM ? ' hx' : '')+'">'+avatar({name:p.name,image:p.image},big ? '' : 'xs')+'<b class="en">'+esc(p.name)+'</b></span>'; };
-      h += '<section class="honor hall"><div class="hh">'+LAUREL+'<h2>لوحة الأبطال</h2>'+LAUREL.replace('class="lau"','class="lau r"')+'</div>';
+    const hallOf = (list, fld, title, one, many) => { if(!list.length) return ''; const gr = {}; list.forEach(p => { (gr[p[fld]] = gr[p[fld]] || []).push(p); });
+      let seen = 0, o = ''; const LIM = 10, ks = Object.keys(gr).map(Number).sort((a,b) => b-a);
+      const chip = (p, big) => { seen++; return '<button type="button" class="hc'+(big ? ' bg' : '')+(seen > LIM ? ' hx' : '')+'" data-rec="'+esc(p.id)+'">'+avatar({name:p.name,image:p.image},big ? '' : 'xs')+'<b class="en">'+esc(p.name)+'</b></button>'; };
+      o += '<section class="honor hall"><div class="hh">'+LAUREL+'<h2>'+title+'</h2>'+LAUREL.replace('class="lau"','class="lau r"')+'</div>';
       ks.forEach((n, gi) => {
-        if(gi === 0) h += '<div class="hhero"><div class="hglow" aria-hidden="true"></div><div class="hcup">'+CUP+'<b class="num">×'+n+'</b></div><div class="hlab">'+(ks.length > 1 ? 'الأكتر تتويجًا' : 'أبطال الدوري')+'</div><div class="hgc c">'+gr[n].map(p => chip(p, true)).join('')+'</div></div>';
-        else h += '<div class="hrow r'+Math.min(gi,3)+'"><span class="hgn">'+CUP+'<b class="num">×'+n+'</b></span><div class="hgc">'+gr[n].map(p => chip(p, false)).join('')+'</div></div>';
+        if(gi === 0) o += '<div class="hhero"><div class="hglow" aria-hidden="true"></div><div class="hcup">'+CUP+'<b class="num">×'+n+'</b></div><div class="hlab">'+(ks.length > 1 ? 'الأكتر تتويجًا' : one)+'</div><div class="hgc c">'+gr[n].map(p => chip(p, true)).join('')+'</div></div>';
+        else o += '<div class="hrow r'+Math.min(gi,3)+'"><span class="hgn">'+CUP+'<b class="num">×'+n+'</b></span><div class="hgc">'+gr[n].map(p => chip(p, false)).join('')+'</div></div>';
       });
-      h += (champs.length > LIM ? '<button type="button" class="hmore btn sm" data-hmore aria-expanded="false">عرض الباقي (<bdi class="num">'+(champs.length-LIM)+'</bdi>)</button>' : '')+'</section>'; }
+      return o+(list.length > LIM ? '<button type="button" class="hmore btn sm" data-hmore aria-expanded="false">عرض الباقي (<bdi class="num">'+(list.length-LIM)+'</bdi>)</button>' : '')+'</section>'; };
+    const cupW = S.players.filter(p => p.cup_w > 0).sort((a,b) => b.cup_w-a.cup_w || b.points-a.points || a.name.localeCompare(b.name));
+    h = hallOf(champs, 'tournaments', 'أبطال الدورات', 'أبطال الدوري', 'x') + (cupW.length ? '<div class="hallgap"></div>' : '') + hallOf(cupW, 'cup_w', 'أبطال البطولات', 'أبطال البطولة', 'x');
     const hall = h, tb = ui.evTab === 'ch' || ui.evTab === 'rc' || ui.evTab === 'cp' ? ui.evTab : 'lg';
     h = stats+'<div class="evtabs seg" role="group" aria-label="أقسام الفعاليات">'+[['lg','الدورات'],['cp','البطولات'],['ch','الأبطال'],['rc','الأرقام القياسية']].map(t => '<button type="button" data-evtab="'+t[0]+'" aria-pressed="'+(tb === t[0])+'">'+t[1]+'</button>').join('')+'</div>';
     if(tb === 'cp') return h+cupsTabHtml();
@@ -4611,7 +4613,8 @@ async function drawPlayerClassic(p){
       lgEditDlg(L, latest ? ev : null);
     };
     $('lg-del').onclick = () => { const evd = evList().find(e => e.lg === L.id);
-      lgConfirm('حذف "'+L.name+'"؟ '+(evd ? 'الدورة دي معتمدة: النقاط والنتايج المنشورة هتفضل زي ما هي، والمحذوف جدول الماتشات والفرق بس. ' : '')+'تقدر ترجّعها من «سجل العمليات».', 'حذف', () => commit(() => {
+      lgConfirm('حذف "'+L.name+'"؟ '+(evd ? 'الدورة دي معتمدة: الحذف هيلغي اعتمادها ويشيل نقاطها وأبطالها وعدّاد الدورات من كل مكان. ' : '')+'تقدر ترجّعها من «سجل العمليات».', 'حذف', () => commit(() => {
+        if(evd) undoEntry(evd.aid);
         const act = newAct('delete', 'حذف دورة: '+L.name, ''); act.lgop = {op:'del', l:snap(L), i:S.leagues.indexOf(L)};
         S.leagues = S.leagues.filter(x => x.id !== L.id); ui.lg = ''; pushLog(act); }, 'تم حذف الدورة. لو غلطت اضغط تراجع')); };
   }
@@ -4904,7 +4907,7 @@ async function drawPlayerClassic(p){
       const latest = !(S.events || []).some(x => aidNum(x.aid) > aidNum(ev.aid)) && !!S.log.find(x => x.id === ev.aid);
       cupEditDlg(C, latest ? ev : null); };
     const fn = $('cp-fin'); if(fn) fn.onclick = () => { ui.fromCup = C.id; ui.tstep = 'final'; renderAdmin(); window.scrollTo(0, 0); };
-    const dl = $('cp-del'); if(dl) dl.onclick = () => lgConfirm('تحذف «'+C.name+'»؟', 'احذف', () => commit(() => { const act = newAct('delete', 'حذف بطولة: '+C.name, ''); act.snap = {cups:snap(S.cups)}; S.cups = S.cups.filter(x => x.id !== C.id); ui.cup = ''; pushLog(act); }, 'تم حذف البطولة. لو غلطت اضغط تراجع'));
+    const dl = $('cp-del'); if(dl) dl.onclick = () => lgConfirm('تحذف «'+C.name+'»؟'+(cupEvList().some(e => e.cup === C.id) ? ' البطولة دي معتمدة: الحذف هيلغي اعتمادها ويشيل نقاطها وأبطالها وعدّاد البطولات من كل مكان.' : ''), 'احذف', () => commit(() => { const evd = cupEvList().find(e => e.cup === C.id); if(evd) undoEntry(evd.aid); const act = newAct('delete', 'حذف بطولة: '+C.name, ''); act.snap = {cups:snap(S.cups)}; S.cups = S.cups.filter(x => x.id !== C.id); ui.cup = ''; pushLog(act); }, 'تم حذف البطولة. لو غلطت اضغط تراجع'));
   }
   function tournFromCup(id){
     const C = S.cups.find(x => x.id === id); if(!C) return; const R = cupResult(C), P = cupPtsCfg()[C.size]; let ok = 0;
@@ -4949,7 +4952,7 @@ async function drawPlayerClassic(p){
   function cupsTabHtml(){
     const A = S.cups.slice().sort((a,b) => (b.n||0)-(a.n||0)); if(!A.length) return emp('court', 'لسه مفيش بطولات. أي بطولة بتتعتمد من لوحة الإدارة هتظهر هنا بمجموعاتها وشجرتها ونتايجها.');
     const cur = A.find(c => c.id === ui.cpSel) || A[0];
-    return '<div class="evtop"><div class="evlbl">اختار البطولة</div></div><div class="evsel" role="group">'+A.map(c => '<button type="button" class="evchip" data-cpsel2="'+esc(c.id)+'" aria-pressed="'+(c === cur)+'"><span class="num">'+c.n+'</span><small>بطولة</small></button>').join('')+'</div><div class="tcs">'+cupCardHtml(cur, 0, true)+'</div>'+cupHallHtml();
+    return '<div class="evtop"><div class="evlbl">اختار البطولة</div></div><div class="evsel" role="group">'+A.map(c => '<button type="button" class="evchip" data-cpsel2="'+esc(c.id)+'" aria-pressed="'+(c === cur)+'"><span class="num">'+c.n+'</span><small>بطولة</small></button>').join('')+'</div><div class="tcs">'+cupCardHtml(cur, 0, true)+'</div>';
   }
   function cupHallHtml(){
     const W = S.players.filter(p => p.cup_w > 0).sort((a,b) => b.cup_w-a.cup_w || b.points-a.points || a.name.localeCompare(b.name)); if(!W.length) return '';
