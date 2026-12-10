@@ -4876,6 +4876,14 @@ async function drawPlayerClassic(p){
         boxes.forEach((bx, i) => { Array.from(bx.querySelectorAll('.pk2')).forEach((pk, j) => { const id = pairs[i][j]; pk.setAttribute('data-v', id); pk.querySelector('.pk2-in').value = (byId(id) || {}).name || ''; pk.querySelector('.pk2-x').hidden = false; pk.querySelector('.pk2-ul').hidden = true; }); });
         toast('اتكوّنت '+n+' فرق. راجعها واضغط ابدأ البطولة'); };
       $('cp-auto').onclick = () => auto(false); $('cp-auto2').onclick = () => auto(true);
+      /* draft: keep the form across re-renders */
+      const dsave = () => { const R = $('apanel'); if(!R || !R.querySelector('#cp-create')) return; ui.cpd = {n:$('cp-n').value, mode:$('cp-mode').value, name:$('cp-name').value, date:$('cp-date').value, dbl:$('cp-dbl') ? $('cp-dbl').value : '', sel:sel(),
+        teams:Array.from(R.querySelectorAll('#cp-teams [data-ti]')).map(bx => Array.from(bx.querySelectorAll('.pk2')).map(pk => pk.getAttribute('data-v') || ''))}; };
+      if(!root._cpdOn){ root._cpdOn = 1; ['change','input','click','mousedown','mouseup','touchend','keyup','focusout'].forEach(ev => root.addEventListener(ev, () => { dsave(); setTimeout(dsave, 200); }, true)); }
+      if(ui.cpd){ const d = ui.cpd; nn.value = d.n; nn.dispatchEvent(new Event('change')); $('cp-mode').value = d.mode; $('cp-name').value = d.name; $('cp-date').value = d.date; if($('cp-dbl')) $('cp-dbl').value = d.dbl || '';
+        root.querySelectorAll('#cp-pl [data-cpp]').forEach(b => b.setAttribute('aria-pressed', d.sel.indexOf(b.getAttribute('data-cpp')) >= 0 ? 'true' : 'false'));
+        Array.from(root.querySelectorAll('#cp-teams [data-ti]')).forEach((bx, i) => { Array.from(bx.querySelectorAll('.pk2')).forEach((pk, j) => { const id = (d.teams[i] || [])[j]; if(!id) return; pk.setAttribute('data-v', id); pk.querySelector('.pk2-in').value = (byId(id) || {}).name || ''; pk.querySelector('.pk2-x').hidden = false; pk.querySelector('.pk2-ul').hidden = true; }); });
+        cnt(); }
       $('cp-create').onclick = async () => {
         const n = +nn.value, boxes = Array.from(root.querySelectorAll('#cp-teams [data-ti]')).slice(0, n);
         const bd = boxes.findIndex(b => pkBad(b)); if(bd >= 0){ toast('الفريق '+(bd+1)+': اختار اللاعب من القايمة اللي بتظهر'); return; }
@@ -4883,7 +4891,7 @@ async function drawPlayerClassic(p){
         const teams = pls.map((pl, i) => ({id:'t'+(i+1), name:pl.map(id => (byId(id) || {}).name).join(' و '), pl:pl, pn:pl.map(id => (byId(id) || {}).name || '')}));
         const x9 = n === 9, groups = cupSeed(teams, x9 ? 12 : n, $('cp-mode').value, x9), id = 'c'+Date.now().toString(36), date = $('cp-date').value ? new Date($('cp-date').value+'T12:00:00').toISOString() : nowIso(), no = cupNo();
         const fs = {name:$('cp-name').value, date:$('cp-date').value, n:n, mode:$('cp-mode').value, pls:pls};
-        const ok = await commit(() => { S.cups.unshift({id:id, n:no, name:$('cp-name').value.trim() || ('بطولة #'+no), date:date, size:x9 ? 12 : n, fmt:x9 ? 'x9' : undefined, status:'live', teams:teams, groups:groups, matches:cupGroupMatches(groups), direct:''}); ui.cup = id; ui.cupNew = false; }, 'تم إنشاء البطولة');
+        const ok = await commit(() => { S.cups.unshift({id:id, n:no, name:$('cp-name').value.trim() || ('بطولة #'+no), date:date, size:x9 ? 12 : n, fmt:x9 ? 'x9' : undefined, status:'live', teams:teams, groups:groups, matches:cupGroupMatches(groups), direct:''}); ui.cup = id; ui.cupNew = false; ui.cpd = null; }, 'تم إنشاء البطولة');
         if(!ok){
           const R = $('apanel'); if(!R || !R.querySelector('#cp-create')) return;
           $('cp-name').value = fs.name; $('cp-date').value = fs.date; $('cp-mode').value = fs.mode; const nn2 = $('cp-n'); nn2.value = String(fs.n); nn2.dispatchEvent(new Event('change'));
@@ -4892,10 +4900,10 @@ async function drawPlayerClassic(p){
           const ft = R.querySelector('#cp-create').parentNode; const er = document.createElement('p'); er.className = 'hint'; er.id = 'cp-err'; er.style.cssText = 'color:var(--down,#ff6b6b);font-weight:700;margin:10px 0 0'; er.textContent = 'البطولة متعملتش: '+msg+'. الفرق متسابة زي ما هي، جرّب تضغط ابدأ البطولة تاني.'; ft.parentNode.insertBefore(er, ft);
         }
       };
-      const c = $('cp-cancel'); if(c) c.onclick = () => { ui.cupNew = false; renderAdmin(); }; return;
+      const c = $('cp-cancel'); if(c) c.onclick = () => { ui.cupNew = false; ui.cpd = null; renderAdmin(); }; return;
     }
     const C = cupCurC(); if(!C) return;
-    $('cp-new').onclick = () => { ui.cupNew = true; renderAdmin(); };
+    $('cp-new').onclick = () => { ui.cupNew = true; ui.cpd = null; renderAdmin(); };
     root.querySelectorAll('[data-cpsel]').forEach(b => { b.onclick = () => { ui.cup = b.getAttribute('data-cpsel'); renderAdmin(); }; });
     const regroup = (mode) => { C.groups = cupSeed(C.teams, C.size, mode, cupX9(C)); C.matches = cupGroupMatches(C.groups); ui.cpSw = ''; renderAdmin(); lgAutoSave(); };
     const rb = $('cp-rebal'); if(rb) rb.onclick = () => regroup('bal'); const rr2 = $('cp-rernd'); if(rr2) rr2.onclick = () => regroup('rnd');
