@@ -4755,11 +4755,7 @@ async function drawPlayerClassic(p){
       if([a,b,c,d].every(cupWin)){ const s1 = add('sf1','sf',cupWin(a),cupWin(b)), s2 = add('sf2','sf',cupWin(c),cupWin(d)); fin(s1, s2); } }
     else { let Q;
       if(cupX9(C)){
-        const adj = (gi, r) => { const g = T[gi], t = g[r], last = g.length > 4 ? g[g.length-1].t.id : '', ms = C.matches.filter(m => m.st === 'g' && m.gi === gi && lgPlayed(m) && (m.a === t.t.id || m.b === t.t.id) && m.a !== last && m.b !== last); let w = 0, d = 0;
-          ms.forEach(m => { const mine = m.a === t.t.id, a = mine ? m.sa : m.sb, b = mine ? m.sb : m.sa; if(a > b) w++; d += a - b; }); return {id:t.t.id, gi:gi, r:r, w:w, d:d}; };
-        const cmp = (x, y) => y.w - x.w || y.d - x.d || x.gi - y.gi, thirds = [adj(0,2), adj(1,2)].sort(cmp), seconds = [adj(0,1), adj(1,1)].sort(cmp);
-        let p2 = seconds[1], p3 = seconds[0]; if(thirds[0].gi === p2.gi){ p2 = seconds[0]; p3 = seconds[1]; }
-        Q = [add('qf1','qf',q(0,0),q(1,0)), add('qf2','qf',thirds[0].id,p2.id), add('qf3','qf',thirds[1].id,p3.id)];
+        Q = [add('qf1','qf',q(0,0),q(1,2)), add('qf2','qf',q(1,0),q(0,2)), add('qf3','qf',q(0,1),q(1,1))];
       } else Q = [add('qf1','qf',q(0,0),q(1,1)), add('qf2','qf',q(1,0),q(2,1)), add('qf3','qf',q(2,0),q(0,1))];
       if(Q.every(cupWin)){ const info = Q.map((m, i) => { const w = cupWin(m), gi = gs.findIndex(g => g.indexOf(w) >= 0), rk = T[gi].findIndex(r => r.t.id === w); return {m:m, w:w, mg:Math.abs(m.sa - m.sb), rk:rk, gi:gi}; });
         info.sort((x, y) => y.mg - x.mg || x.rk - y.rk || x.gi - y.gi); const dir = info[0].w; out.direct = dir;
@@ -4808,7 +4804,7 @@ async function drawPlayerClassic(p){
   function cupGroupsHtml(C, admin){
     const canSw = admin && C.status !== 'done' && cupPlayed(C) === 0;
     return '<div class="cpgs">'+C.groups.map((g, gi) => { const T = cupTable(C, gi);
-      return '<div class="cpg"><h4>المجموعة '+CUP_GN[gi]+'</h4><table class="lgtb"><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>خسر</th><th>الفرق</th></tr></thead><tbody>'+T.map((r, k) => '<tr class="'+(k < (cupX9(C) ? 3 : 2) && r.p ? 'cpq' : '')+'"><td class="num">'+(k+1)+'</td><td>'+(canSw ? '<button type="button" class="cpsw'+(ui.cpSw === r.t.id ? ' on' : '')+'" data-cpsw="'+r.t.id+'">'+tnHtml(tName(r.t))+'</button>' : tnHtml(tName(r.t)))+'</td><td class="num">'+r.p+'</td><td class="num pt">'+r.w+'</td><td class="num">'+r.l+'</td><td class="num">'+sgn(r.gf-r.ga)+'</td></tr>').join('')+'</tbody></table></div>'; }).join('')+'</div>'+(cupX9(C) ? '<p class="hint" style="margin:8px 0 0">نظام خاص: يصعد أول ٣ من كل مجموعة. ولما بنقارن التالتين والتانيين ببعض، ماتشات المجموعة الكبيرة (٥ فرق) ما بتحسبش ضد آخر فريق فيها.</p>' : '');
+      return '<div class="cpg"><h4>المجموعة '+CUP_GN[gi]+'</h4><table class="lgtb"><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>خسر</th><th>الفرق</th></tr></thead><tbody>'+T.map((r, k) => '<tr class="'+(k < (cupX9(C) ? 3 : 2) && r.p ? 'cpq' : '')+'"><td class="num">'+(k+1)+'</td><td>'+(canSw ? '<button type="button" class="cpsw'+(ui.cpSw === r.t.id ? ' on' : '')+'" data-cpsw="'+r.t.id+'">'+tnHtml(tName(r.t))+'</button>' : tnHtml(tName(r.t)))+'</td><td class="num">'+r.p+'</td><td class="num pt">'+r.w+'</td><td class="num">'+r.l+'</td><td class="num">'+sgn(r.gf-r.ga)+'</td></tr>').join('')+'</tbody></table></div>'; }).join('')+'</div>'+(cupX9(C) ? '<p class="hint" style="margin:8px 0 0">نظام خاص: يصعد أول ٣ من كل مجموعة. ربع النهائي: أول أ ضد تالت ب، وأول ب ضد تالت أ، وتاني أ ضد تاني ب.</p>' : '');
   }
   function cupPanel(){
     const C = cupCurC();
