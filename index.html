@@ -2925,7 +2925,8 @@ html[dir=ltr] .nt-lb{clip-path:polygon(0 0,calc(100% - 0px) 0,100% 100%,14px 100
   const seasonLen = () => Math.max(1, ((S.cfg && S.cfg.seasonLen) | 0) || 8);
   const seasonOf = n => Math.floor((Math.max(1, n | 0) - 1) / seasonLen()) + 1;
   const curSeason = () => Math.floor((S.total_tournaments | 0) / seasonLen()) + 1;
-  const seasonEvents = k => evList().filter(e => e.n && seasonOf(e.n) === k);
+  const evSeason = e => e.sn || (Math.floor(evList().filter(x => aidNum(x.aid) < aidNum(e.aid)).length / seasonLen()) + 1);
+  const seasonEvents = k => evList().filter(e => e.n && seasonOf(e.n) === k).concat((S.events || []).filter(e => e.kind === 'cup' && evVisible(e) && evSeason(e) === k));
   function seasonList(k){
     const evs = seasonEvents(k), pts = {}, att = {}, wins = {};
     evs.forEach(e => { (e.rows || []).forEach(r => { pts[r.pid] = (pts[r.pid] || 0) + (r.d || 0); if(r.att) att[r.pid] = (att[r.pid] || 0) + 1; }); (e.win || []).forEach(id => { wins[id] = (wins[id] || 0) + 1; }); });
@@ -3808,7 +3809,7 @@ function lgSchedule(L){
     let y = 330;
     if(hasW){
       const md = MED[1], n = ev.win.length, cw = 440, gap = 40, x0 = (W - (n*cw + (n-1)*gap))/2;
-      g.direction = 'rtl'; g.textAlign = 'right'; g.fillStyle = md[1]; g.font = '600 26px '+FB; g.fillText('الفايزين بالدورة', 1020, y+14);
+      g.direction = 'rtl'; g.textAlign = 'right'; g.fillStyle = md[1]; g.font = '600 26px '+FB; g.fillText(ev.kind === 'cup' ? 'أبطال البطولة' : 'الفايزين بالدورة', 1020, y+14);
       for(let i=0;i<n;i++){
         const q = evNm(ev, ev.win[i]), im = q.image ? await loadImg(q.image) : null, x = x0 + (n-1-i)*(cw+gap), cy = y+170;
         rr(g,x,y+50,cw,250,30); const tg = g.createLinearGradient(0,y+50,0,y+300); tg.addColorStop(0,'rgba('+md[3]+',.20)'); tg.addColorStop(1,'rgba(21,14,37,1)'); g.fillStyle = tg; g.fill(); g.lineWidth = 2.5; g.strokeStyle = 'rgba('+md[3]+',.7)'; rr(g,x,y+50,cw,250,30); g.stroke();
@@ -4334,12 +4335,12 @@ async function drawPlayerClassic(p){
   /* ---------- admin: tournament wizard ---------- */
   const swMul = pid => (ui.sw && ui.swP && ui.swP.indexOf(pid) >= 0) ? 2 : 1;
   function calcRow(p, row, auto){
-    const parts = [], mul = ui.x2 ? 2 : 1, sm = swMul(p.id); let total = p.points; const add = (row.add || 0) * mul * sm; let streak = p.streak;
-    if(add){ total += add; parts.push('<bdi>'+sgn(add)+' دورة'+(mul > 1 ? ' ×2' : '')+(sm > 1 ? ' · فوز كامل ×2' : '')+'</bdi>'); }
-    if(row.win) parts.push('<bdi>+1 دورة</bdi>');
+    const cu = !!(ui.tCup || ui.fromCup), nw = cu ? 'بطولة' : 'دورة', parts = [], mul = ui.x2 ? 2 : 1, sm = swMul(p.id); let total = p.points; const add = (row.add || 0) * mul * sm; let streak = p.streak;
+    if(add){ total += add; parts.push('<bdi>'+sgn(add)+' '+nw+(mul > 1 ? ' ×2' : '')+(sm > 1 ? ' · فوز كامل ×2' : '')+'</bdi>'); }
+    if(row.win) parts.push('<bdi>+1 '+nw+'</bdi>');
     if(auto){
       if(row.att){ streak = p.streak + 1; { const sb = stkBonus(streak) * mul; if(sb){ total += sb; parts.push('<bdi>'+sgn(sb)+' بونص'+(mul > 1 ? ' ×2' : '')+'</bdi>'); } } }
-      else streak = 0;
+      else if(!cu) streak = 0;
       if(row.mvp){ const mb = S.cfg.mvpBonus * mul; total += mb; parts.push('<bdi>'+sgn(mb)+' MVP</bdi>'); }
     }
     return {total:total, streak:streak, parts:parts};
@@ -4347,8 +4348,8 @@ async function drawPlayerClassic(p){
   function trowHtml(p){
     return '<div class="trow off" data-pid="'+p.id+'"><label class="tg"><input type="checkbox" data-f="att" aria-label="حضر"><span class="tgl"></span></label>'+
       '<div class="tmain">'+avatar(p,'sm')+'<div><b class="en">'+esc(p.name)+'</b><small>الآن <bdi>'+p.points+'</bdi> · '+cx(FLAME,p.streak)+' '+cx(CUP,p.tournaments)+'</small></div></div>'+
-      '<div class="stepper"><button type="button" data-step="-1" aria-label="أقل">−</button><input type="number" step="1" value="0" data-f="add" aria-label="نقاط الدورة"><button type="button" data-step="1" aria-label="أكتر">+</button></div>'+
-      '<div class="tfoot"><div class="tchips"><label class="winc"><input type="checkbox" data-f="win"><span>'+CUP+' فاز بالدورة</span></label><label class="mvpc"><input type="radio" name="tmvp" value="'+p.id+'"><span>MVP</span></label></div><span class="pv" data-pv></span></div></div>';
+      '<div class="stepper"><button type="button" data-step="-1" aria-label="أقل">−</button><input type="number" step="1" value="0" data-f="add" aria-label="نقاط"><button type="button" data-step="1" aria-label="أكتر">+</button></div>'+
+      '<div class="tfoot"><div class="tchips"><label class="winc"><input type="checkbox" data-f="win"><span>'+CUP+(ui.tCup || ui.fromCup ? ' فاز بالبطولة' : ' فاز بالدورة')+'</span></label><label class="mvpc"><input type="radio" name="tmvp" value="'+p.id+'"><span>MVP</span></label></div><span class="pv" data-pv></span></div></div>';
   }
 
   /* ---------- admin: league tracker ---------- */
@@ -4460,6 +4461,7 @@ async function drawPlayerClassic(p){
   const payAll = () => { try{ return JSON.parse(localStorage.getItem('hc_pay') || '{}') || {}; }catch(e){ return {}; } };
   const payGet = lid => { const a = payAll(); return a[lid] || {price:'', m:{}}; };
   const paySet = (lid, v) => { try{ const a = payAll(); a[lid] = v; localStorage.setItem('hc_pay', JSON.stringify(a)); }catch(e){ toast('مقدرتش أحفظ على الجهاز'); } };
+  const payHost = id => S.leagues.find(x => x.id === id) || (S.cups || []).find(x => x.id === id);
   const payPlayers = L => { const seen = {}, out = []; L.teams.forEach(t => (t.pl || []).forEach(id => { if(!seen[id] && byId(id)){ seen[id] = 1; out.push(byId(id)); } })); return out; };
   const fmtN = n => Number(n || 0).toLocaleString('en-US');
   function payBox(L){
@@ -4473,9 +4475,9 @@ async function drawPlayerClassic(p){
       '<div class="pun'+(un.length ? '' : ' alld')+'">'+(un.length ? '<b>لسه مدفعش ('+un.length+')'+(pr ? ' · '+fmtN(pr*un.length) : '')+'</b>'+un.map(p => '<span class="en">'+esc(p.name)+'</span>').join('') : '<b>الكل دفع ✓</b>')+'</div></div>'+
       '<div class="foot" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="pay-wa"'+(un.length ? '' : ' disabled')+'>نسخ رسالة اللي مدفعش</button><button class="btn" type="button" id="pay-clr">تصفير الدفع</button></div></div>';
   }
-  function payRedo(){ const b = document.getElementById('paybox'); if(!b) return; const L = S.leagues.find(x => x.id === b.getAttribute('data-lid')); if(!L) return; const t = document.createElement('div'); t.innerHTML = payBox(L); b.replaceWith(t.firstChild); const d = payGet(L.id), n = payPlayers(L).filter(q => !d.m[q.id]).length, bd = document.querySelector('.lgtab[data-lgsec=p] .bd'); if(bd) bd.innerHTML = n ? '<b class="num warn">'+n+'</b>' : '✓'; }
+  function payRedo(){ const b = document.getElementById('paybox'); if(!b) return; const L = payHost(b.getAttribute('data-lid')); if(!L) return; const t = document.createElement('div'); t.innerHTML = payBox(L); b.replaceWith(t.firstChild); const d = payGet(L.id), n = payPlayers(L).filter(q => !d.m[q.id]).length, bd = document.querySelector('.lgtab[data-lgsec=p] .bd'); if(bd) bd.innerHTML = n ? '<b class="num warn">'+n+'</b>' : '✓'; }
   document.addEventListener('click', async e => {
-    const box = e.target.closest('#paybox'); if(!box) return; const lid = box.getAttribute('data-lid'), L = S.leagues.find(x => x.id === lid); if(!L) return;
+    const box = e.target.closest('#paybox'); if(!box) return; const lid = box.getAttribute('data-lid'), L = payHost(lid); if(!L) return;
     const b = e.target.closest('[data-pay]');
     if(b){ const D = payGet(lid), id = b.getAttribute('data-pay'), m = b.getAttribute('data-m'); if(D.m[id] === m) delete D.m[id]; else D.m[id] = m; paySet(lid, D); payRedo(); return; }
     if(e.target.closest('#pay-clr')){ if(!confirm('تصفير الدفع للدورة دي؟')) return; const D = payGet(lid); D.m = {}; paySet(lid, D); payRedo(); return; }
@@ -4641,10 +4643,10 @@ async function drawPlayerClassic(p){
   function tournPanel(){
     ui.x2 = false; ui.sw = false; ui.swP = [];
     const isCup = !!(ui.fromCup || ui.tCup), lgsel = '<div class="lglink"><button class="btn" type="button" id="t-back">← رجوع للمباريات</button>'+(ui.fromLg || ui.tLg || isCup ? '<span class="hint">النقاط والحضور متعبيين من ترتيب المباريات. راجعهم واختار الـ MVP.</span>' : '<span class="hint">تسجيل يدوي بدون مباريات.</span>')+'</div>';
-    return lgsel+'<div class="ph"><div><h2>'+(isCup ? 'اعتماد البطولة ونشرها' : 'اعتماد الدورة ونشرها')+'</h2><p>علّم اللي حضروا، واكتب نقاط كل لاعب، وحدد لاعب الدورة (MVP). علّم الفايزين بالكاس (المركز الأول، لاعبين بس)، وعداد الدورات بيزيد ليهم هما بس. لو غلطت، زر التراجع فوق بيرجّع كل حاجة زي ما كانت.</p></div></div>'+
+    return lgsel+'<div class="ph"><div><h2>'+(isCup ? 'اعتماد البطولة ونشرها' : 'اعتماد الدورة ونشرها')+'</h2><p>'+(isCup ? 'علّم اللي حضروا، واكتب نقاط كل لاعب، وحدد لاعب البطولة (MVP). علّم الفايزين بالكاس (البطل، لاعبين بس)، وعداد البطولات بيزيد ليهم هما بس. الستريك: اللي حضر بيزيد ومحدش بيتصفّر. لو غلطت، زر التراجع فوق بيرجّع كل حاجة زي ما كانت.' : 'علّم اللي حضروا، واكتب نقاط كل لاعب، وحدد لاعب الدورة (MVP). علّم الفايزين بالكاس (المركز الأول، لاعبين بس)، وعداد الدورات بيزيد ليهم هما بس. لو غلطت، زر التراجع فوق بيرجّع كل حاجة زي ما كانت.')+'</p></div></div>'+
       '<div class="tt-opts"><label class="lbl">'+(isCup ? 'اسم البطولة' : 'اسم الدورة')+'<input id="t-label" value="'+(isCup ? 'بطولة #'+(S.total_cups+1) : 'دورة #'+(S.total_tournaments+1))+'"></label><label class="chk"><input type="checkbox" id="t-auto" checked> طبّق قواعد الستريك والبونص ونقطة لاعب الدورة تلقائيًا</label><label class="chk x2"><input type="checkbox" id="t-x2"> ⚡ نقاط مضاعفة ×2 (مناسبة خاصة)</label><label class="chk x2" id="t-swl" hidden><input type="checkbox" id="t-sw"> 🔥 <span id="t-swt">فوز كامل 6-0: نقاط المركز الأول ×2</span></label><button class="btn" type="button" id="t-all">تحديد الكل</button>'+(isCup ? '' : '<button class="btn" type="button" data-act="tt">عدد الدورات الكلي: <bdi class="num">'+S.total_tournaments+'</bdi> · تعديل</button>')+'</div>'+
-      '<div class="tlist" id="t-body"><label class="tnone"><input type="radio" name="tmvp" value="" checked><span>بدون لاعب دورة (MVP) في الدورة دي</span></label>'+tRowsHtml()+'</div>'+
-      '<div class="sumbar sticky"><span id="t-sum" class="hint"></span><button class="btn pri" type="button" id="t-go">اعتماد ونشر الدورة</button></div>';
+      '<div class="tlist" id="t-body"><label class="tnone"><input type="radio" name="tmvp" value="" checked><span>'+(isCup ? 'بدون لاعب بطولة (MVP) في البطولة دي' : 'بدون لاعب دورة (MVP) في الدورة دي')+'</span></label>'+tRowsHtml()+'</div>'+
+      '<div class="sumbar sticky"><span id="t-sum" class="hint"></span><button class="btn pri" type="button" id="t-go">'+(isCup ? 'اعتماد ونشر البطولة' : 'اعتماد ونشر الدورة')+'</button></div>';
   }
   function tournRows(){
     const mvpId = ($('t-body').querySelector('input[name=tmvp]:checked')||{}).value || '';
@@ -4654,7 +4656,7 @@ async function drawPlayerClassic(p){
     const auto = $('t-auto').checked; let n = 0, pts = 0;
     tournRows().forEach(r => { const p = byId(r.id); const c = calcRow(p, r, auto); r.tr.classList.toggle('off', !r.att && !r.add && !r.mvp && !r.win);
       const d = c.total - p.points; if(d || r.att || r.mvp) n++; pts += d;
-      r.tr.querySelector('[data-pv]').innerHTML = (r.att||r.add||r.mvp||r.win) ? '<b class="num">'+c.total+'</b> '+(c.parts.length?'<span>'+c.parts.join(' · ')+'</span>':'')+(auto && r.att ? ' <span><bdi>ستريك '+c.streak+'</bdi></span>' : '') : (auto && p.streak ? '<span>الستريك هيتصفّر</span>' : ''); });
+      r.tr.querySelector('[data-pv]').innerHTML = (r.att||r.add||r.mvp||r.win) ? '<b class="num">'+c.total+'</b> '+(c.parts.length?'<span>'+c.parts.join(' · ')+'</span>':'')+(auto && r.att ? ' <span><bdi>ستريك '+c.streak+'</bdi></span>' : '') : (auto && p.streak && !(ui.tCup || ui.fromCup) ? '<span>الستريك هيتصفّر</span>' : ''); });
     $('t-sum').innerHTML = 'هيتأثر <b class="num">'+n+'</b> لاعب · صافي النقاط <b class="num">'+sgn(pts)+'</b>';
   }
   function tournBind(){
@@ -4688,14 +4690,14 @@ async function drawPlayerClassic(p){
         rows.forEach(r => { const p = byId(r.id);
           if(CUPX){ if(r.att) bump(act, p, 'cup_n', 1); if(r.win) bump(act, p, 'cup_w', 1); } else if(r.win) bump(act, p, 'tournaments', 1);
           if(auto){
-            if(r.att){ bump(act, p, 'streak', 1); bump(act, p, 'streak_peak', Math.max(0, p.streak - p.streak_peak)); } else bump(act, p, 'streak', -p.streak);
+            if(r.att){ bump(act, p, 'streak', 1); bump(act, p, 'streak_peak', Math.max(0, p.streak - p.streak_peak)); } else if(!CUPX) bump(act, p, 'streak', -p.streak);
           }
-          if(r.add) bump(act, p, 'points', r.add * mul * swMul(r.id), label+' — نقاط الدورة'+(mul > 1 ? ' ×2' : '')+(swMul(r.id) > 1 ? ' · فوز كامل 6-0 ×2' : ''));
+          if(r.add) bump(act, p, 'points', r.add * mul * swMul(r.id), label+' — '+(CUPX ? 'نقاط البطولة' : 'نقاط الدورة')+(mul > 1 ? ' ×2' : '')+(swMul(r.id) > 1 ? ' · فوز كامل 6-0 ×2' : ''));
           if(auto && r.att && stkBonus(p.streak)) bump(act, p, 'points', stkBonus(p.streak) * mul, label+' — بونص ستريك '+p.streak+(mul > 1 ? ' ×2' : ''));
         });
-        if(mvpRow){ S.players.forEach(q => setMvp(act, q, q.id === mvpRow.id ? 1 : 0)); const p = byId(mvpRow.id); bump(act, p, 'mvp_count', 1); if(auto) bump(act, p, 'points', S.cfg.mvpBonus * mul, label+' — MVP'+(mul > 1 ? ' ×2' : '')); }
+        if(mvpRow){ S.players.forEach(q => setMvp(act, q, q.id === mvpRow.id ? 1 : 0)); const p = byId(mvpRow.id); bump(act, p, 'mvp_count', 1); if(auto) bump(act, p, 'points', S.cfg.mvpBonus * mul, label+' — '+(CUPX ? 'لاعب البطولة (MVP)' : 'MVP')+(mul > 1 ? ' ×2' : '')); }
         const evRows = rows.map(r => { const p = byId(r.id), c = act.ch.find(x => x.pid === r.id); return {pid:r.id, name:p.name, att:r.att ? 1 : 0, d:(c && c.d && c.d.points) || 0}; }).filter(x => x.att || x.d);
-        S.events.unshift({lg:ui.tLg || '', cup:CUPX ? CUPX.id : undefined, kind:CUPX ? 'cup' : undefined, aid:act.id, t:act.t, label:label, n:CUPX ? S.total_cups : S.total_tournaments, win:rows.filter(r => r.win).map(r => r.id), mvp:mvpRow ? mvpRow.id : '', rows:evRows, x2:mul > 1 ? 1 : 0, sw:(ui.sw && ui.swP && ui.swP.length) ? ui.swP.slice() : undefined});
+        S.events.unshift({lg:ui.tLg || '', cup:CUPX ? CUPX.id : undefined, kind:CUPX ? 'cup' : undefined, sn:CUPX ? curSeason() : undefined, aid:act.id, t:act.t, label:label, n:CUPX ? S.total_cups : S.total_tournaments, win:rows.filter(r => r.win).map(r => r.id), mvp:mvpRow ? mvpRow.id : '', rows:evRows, x2:mul > 1 ? 1 : 0, sw:(ui.sw && ui.swP && ui.swP.length) ? ui.swP.slice() : undefined});
         S.events = S.events.slice(0, 200);
         pushLog(act);
       }, 'تم تسجيل '+label+(mul > 1 ? ' (نقاط ×2)' : '')+'. لو غلطت اضغط تراجع'); ui.tLg = ''; ui.tCup = ''; ui.x2 = false; ui.sw = false; ui.swP = [];
@@ -4767,7 +4769,9 @@ async function drawPlayerClassic(p){
   const cupStageNow = C => { const o = ['g','qf','sf','tp','f']; for(const s of o){ if(C.matches.some(m => m.st === s && !lgPlayed(m))) return s; } return ''; };
   function cupSave(C){ cupSync(C); }
   /* ---- admin ---- */
-  const kindSw = () => '<div class="seg kindsw" id="kindsw" role="group" aria-label="نوع البطولة"><button type="button" data-kind="lg" aria-pressed="'+(ui.kind !== 'cup')+'">دورة</button><button type="button" data-kind="cup" aria-pressed="'+(ui.kind === 'cup')+'">بطولة</button></div>';
+  const kindGet = () => { if(ui.kind) return ui.kind; const lc = (S.cups || []).some(c => c.status !== 'done'), ll = (S.leagues || []).some(l => l.status !== 'done'); ui.kind = lc && !ll ? 'cup' : 'lg'; return ui.kind; };
+  const kindSw = () => { const nl = (S.leagues || []).filter(l => l.status !== 'done').length, nc = (S.cups || []).filter(c => c.status !== 'done').length, k = kindGet();
+    return '<div class="seg kindsw" id="kindsw" role="group" aria-label="نوع الفعالية"><button type="button" data-kind="lg" aria-pressed="'+(k !== 'cup')+'">دورة'+(nl ? ' <bdi class="num">· '+nl+' جارية</bdi>' : '')+'</button><button type="button" data-kind="cup" aria-pressed="'+(k === 'cup')+'">بطولة'+(nc ? ' <bdi class="num">· '+nc+' جارية</bdi>' : '')+'</button></div>'; };
   function cupCurC(){ return (S.cups || []).find(c => c.id === ui.cup) || (S.cups || [])[0] || null; }
   function cupNewForm(){
     const hd = '<div class="ph"><div><h2>بطولة جديدة</h2><p>٨ أو ١٢ أو ١٦ فريق، كل ٤ في مجموعة ويصعد الأول والتاني. الترقيم منفصل عن الدورات.</p></div><button class="btn" type="button" id="lg-view">افتح صفحة الدورات</button></div>';
@@ -4796,16 +4800,50 @@ async function drawPlayerClassic(p){
   function cupPanel(){
     const C = cupCurC();
     if(ui.cupNew || !C) return kindSw()+cupNewForm();
-    ui.cup = C.id; const R = cupResult(C), done = C.status === 'done', tot = C.matches.length, pl = cupPlayed(C);
+    ui.cup = C.id; const R = cupResult(C), done = C.status === 'done', tot = C.matches.length, pl = cupPlayed(C), stNow = cupStageNow(C);
+    const head = '<div class="ph"><div><h2>بطولة جديدة</h2><p>كوّن الفرق، دوس على الفايز في كل ماتش واختار النتيجة (الحفظ تلقائي)، وفي الآخر «إنهاء واعتماد» ينشر كل حاجة.</p></div><button class="btn" type="button" id="lg-view">افتح صفحة البطولات</button></div>';
     const chips = '<div class="lgchips">'+S.cups.map(x => '<button class="btn sm" type="button" data-cpsel="'+x.id+'" aria-pressed="'+(x.id === C.id)+'">'+esc(x.name)+'</button>').join('')+'<button class="btn sm pri" type="button" id="cp-new">+ بطولة جديدة</button></div>';
-    const stNow = cupStageNow(C);
-    let h = kindSw()+'<div class="ph"><div><h2>'+esc(C.name)+'</h2><p>'+C.size+' فريق · '+C.groups.length+' مجموعات · '+(done ? 'اتعتمدت' : (R.done ? 'خلصت. جاهزة للاعتماد' : 'المرحلة الحالية: '+(CUP_ST[stNow] || '—')))+' · <bdi class="num">'+pl+'/'+tot+'</bdi> ماتش</p></div><button class="btn" type="button" id="lg-view">افتح صفحة الدورات</button></div>'+chips;
-    h += '<div class="box"><h3>المجموعات</h3>'+(cupPlayed(C) === 0 && !done ? '<p class="hint">دوس على فريقين عشان تبدّل مكانهم بين المجموعات (قبل أول ماتش).</p>' : '')+cupGroupsHtml(C, true)+(cupPlayed(C) === 0 && !done ? '<div class="foot"><button class="btn" type="button" id="cp-rebal">إعادة توزيع متوازن</button><button class="btn" type="button" id="cp-rernd">توزيع عشوائي</button></div>' : '')+'</div>';
-    ['g','qf','sf','tp','f'].forEach(st => { const ms = C.matches.filter(m => m.st === st); if(!ms.length) return;
-      h += '<div class="box"><h3>'+CUP_ST[st]+'</h3>'+(st === 'f' && C.direct ? '' : '')+'<div class="lgrd">'+ms.map(m => cpMatchCard(C, m)).join('')+'</div></div>'; });
-    if(C.direct && !done) h += '<div class="box"><p class="hint">🏅 '+esc(cupTn(C, C.direct))+' تأهل مباشرة للنهائي (أحسن فارق في ربع النهائي).</p></div>';
-    h += '<div class="foot" style="margin-top:14px">'+(R.done && !done ? '<button class="btn pri" type="button" id="cp-fin">إنهاء واعتماد البطولة</button>' : '')+(!done ? '<button class="btn dng" type="button" id="cp-del">حذف البطولة</button>' : '')+'</div>';
-    return h;
+    const strip = '<div class="lgstrip"><b>'+esc(C.name)+'</b><span class="lgst '+(done ? 'done' : 'live')+'">'+(done ? 'انتهت' : 'جارية')+' · <bdi class="num">'+pl+'/'+tot+'</bdi></span><div class="lgbar"><i style="width:'+(tot ? Math.round(pl/tot*100) : 0)+'%"></i></div></div>';
+    const tf = C.teams.some(t => t.id === ui.cpTeam) ? ui.cpTeam : '', base = tf ? C.matches.filter(m => m.a === tf || m.b === tf) : C.matches;
+    const pend = base.filter(m => !lgPlayed(m)), play = base.filter(lgPlayed);
+    const tps = '<div class="lgtp">'+C.teams.map(t => { const ms = C.matches.filter(m => m.a === t.id || m.b === t.id), d = ms.filter(lgPlayed).length, out = R.lvl[t.id] && R.lvl[t.id] !== 'c' && ms.length && ms.every(lgPlayed) && C.matches.some(m => m.st !== 'g') && !C.matches.some(m => !lgPlayed(m) && (m.a === t.id || m.b === t.id));
+      return '<button type="button" class="tp'+(ms.length && d === ms.length ? ' dn' : '')+(tf === t.id ? ' on' : '')+'" data-cpteam="'+t.id+'">'+tnHtml(tName(t))+'<span class="cn"><span><b class="num">'+d+'</b>/'+ms.length+' ماتش</span><span>'+(ms.length && d === ms.length ? '<b>✓ خلص</b>' : 'باقي <b class="num">'+(ms.length-d)+'</b>')+'</span></span><span class="bar2"><i style="width:'+(ms.length ? Math.round(d/ms.length*100) : 0)+'%"></i></span></button>'; }).join('')+'</div>'+
+      (tf ? '<div class="lgfl"><span>ماتشات: <b style="color:var(--fg)">'+esc(cupTn(C, tf))+'</b></span><button class="btn sm" type="button" data-cpteam="'+tf+'">عرض الكل</button></div>' : '<div class="lgfl"><span>دوس على أي فريق تشوف ماتشاته بس</span></div>');
+    const stages = ['g','qf','sf','tp','f'].map(st => { const ms = pend.filter(m => m.st === st); return ms.length ? '<div class="lgrd'+(st === stNow ? ' now' : '')+'"><h4>'+CUP_ST[st]+(st === stNow ? '<em>دلوقتي</em>' : '')+'</h4>'+ms.map(m => cpMatchCard(C, m)).join('')+'</div>' : ''; }).join('');
+    const sec = ui.lgSec || 'm', pdD = payGet(C.id), pdN = payPlayers(C).filter(p => !pdD.m[p.id]).length;
+    const TABS_ = [['m','الماتشات', pend.length ? '<b class="num">'+pend.length+'</b>' : '✓'], ['t','الفرق', '<b class="num">'+C.teams.length+'</b>'], ['r','الترتيب',''], ['p','الدفع', pdN ? '<b class="num warn">'+pdN+'</b>' : '✓']];
+    const tabs = '<div class="lgtabs" role="tablist">'+TABS_.map(t => '<button type="button" role="tab" class="lgtab'+(sec === t[0] ? ' on' : '')+'" data-lgsec="'+t[0]+'" aria-selected="'+(sec === t[0])+'">'+t[1]+(t[2] ? '<span class="bd">'+t[2]+'</span>' : '')+'</button>').join('')+'</div>';
+    const matchSec = tps + (pend.length ? stages : '<div class="lgalld">'+(R.done || done ? 'كل الماتشات خلصت ✓ روح لقسم «الترتيب» وادوس «إنهاء واعتماد»' : (tf ? 'الفريق ده مفيش عليه ماتشات دلوقتي' : 'الماتشات الحالية خلصت ✓ الدور الجاي هيتفتح أول ما النتايج تكتمل'))+'</div>') +
+      (play.length ? '<h3 style="margin:18px 0 10px">اتلعبت ('+play.length+')</h3><div class="stack" style="display:flex;flex-direction:column;gap:8px">'+play.map(m => cpMatchCard(C, m)).join('')+'</div>' : '');
+    const teamsSec = '<div class="box"><div class="rowb" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">الفرق المسجلة <small class="hint">· '+C.teams.length+' فريق · '+payPlayers(C).length+' لاعب</small></h3><button class="btn sm" type="button" data-lgsec-edit>تعديل الفرق</button></div><div class="lgtl">'+C.teams.map((t, k) => { const ms = C.matches.filter(m => m.a === t.id || m.b === t.id), d = ms.filter(lgPlayed).length;
+      return '<div class="lgt1"><span class="no num">'+(k+1)+'</span><div class="tn2">'+tnHtml(tName(t))+'</div><span class="cn2"><b class="num">'+d+'</b>/'+ms.length+' ماتش</span></div>'; }).join('')+'</div></div>'+
+      '<div class="box"><h3>المجموعات</h3>'+(pl === 0 && !done ? '<p class="hint">دوس على فريقين عشان تبدّل مكانهم بين المجموعات (قبل أول ماتش).</p>' : '')+cupGroupsHtml(C, true)+(pl === 0 && !done ? '<div class="foot"><button class="btn" type="button" id="cp-rebal">إعادة توزيع متوازن</button><button class="btn" type="button" id="cp-rernd">توزيع عشوائي</button></div>' : '')+'</div>';
+    const rankSec = '<div class="box"><h3 style="margin:0 0 10px">الترتيب <small class="hint">· '+evDate(C.date)+' · '+(done ? 'اتعتمدت' : (R.done ? 'خلصت. جاهزة للاعتماد' : 'المرحلة الحالية: '+(CUP_ST[stNow] || '—')))+'</small></h3>'+cupGroupsHtml(C, false)+
+      (C.direct && !done ? '<p class="hint" style="margin-top:10px">🏅 '+esc(cupTn(C, C.direct))+' تأهل مباشرة للنهائي (أحسن فارق في ربع النهائي).</p>' : '')+
+      (C.matches.some(m => m.st !== 'g') ? '<h3 style="margin:16px 0 10px">الشجرة</h3>'+cupBracket(C) : '')+
+      '<div class="foot" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">'+(done ? '<span class="hint" style="flex:1 0 100%">البطولة اتعتمدت واتنشرت. لو في غلطة دوس «تعديل البطولة».</span><button class="btn pri" type="button" id="cp-edit">تعديل البطولة</button>' : (R.done ? '<button class="btn pri" type="button" id="cp-fin">إنهاء واعتماد البطولة</button>' : '<span class="hint" style="flex:1 0 100%">الاعتماد بيتفتح لما النهائي (وماتش المركز التالت) يخلصوا.</span>')+'<button class="btn" type="button" id="cp-edit">تعديل بيانات البطولة</button>')+'<button class="btn dng" type="button" id="cp-del">حذف</button></div></div>';
+    return kindSw()+head+chips+strip+tabs+
+      '<div class="lgsec" data-sec="m"'+(sec === 'm' ? '' : ' hidden')+'>'+matchSec+'</div>'+
+      '<div class="lgsec" data-sec="t"'+(sec === 't' ? '' : ' hidden')+'>'+teamsSec+'</div>'+
+      '<div class="lgsec" data-sec="r"'+(sec === 'r' ? '' : ' hidden')+'>'+rankSec+'</div>'+
+      '<div class="lgsec" data-sec="p"'+(sec === 'p' ? '' : ' hidden')+'>'+payBox(C)+'</div>';
+  }
+  function cupEditDlg(C, reopenEv){
+    show('<div class="ch"><div><h3>تعديل بيانات البطولة</h3><small>غيّر الاسم أو التاريخ أو لاعبين أي فريق. نتايج الماتشات بتفضل زي ما هي.</small>'+(C.status === 'done' ? '<p class="hint" style="margin:6px 0 0">البطولة معتمدة: التعديل هنا مابيلمسش النقاط ولا الستريك ولا الـMVP.</p>' : '')+'</div>'+closeBtn+'</div>'+
+      '<div class="rform"><label>اسم البطولة<input id="le-name" value="'+esc(C.name)+'"></label><label>التاريخ<input id="le-date" type="date" value="'+esc(String(C.date).slice(0,10))+'"></label></div>'+
+      '<div class="lgteams" id="le-teams" style="margin-top:12px">'+C.teams.map((t,i) => '<div class="lgtm" data-t="'+t.id+'"><b>الفريق '+(i+1)+'</b>'+pkHtml('لاعب 1', (t.pl||[])[0]||'')+pkHtml('لاعب 2', (t.pl||[])[1]||'')+'</div>').join('')+'</div>'+
+      '<div class="foot" style="margin-top:14px"><button class="btn pri" type="button" id="le-save">حفظ التعديل</button><button class="btn" type="button" data-close>إلغاء</button>'+(reopenEv ? '<button class="btn dng" type="button" id="le-reopen">إلغاء الاعتماد وتعديل النتايج</button>' : '')+'</div>', () => {
+      const ro = $('le-reopen'); if(ro) ro.onclick = () => lgConfirm('إلغاء الاعتماد هيرجّع النقاط والستريك والـMVP اللي اتحسبوا للبطولة دي، والبطولة ترجع جارية. دي آخر فعالية معتمدة فمفيش حاجة بعدها هتتأثر. كمل؟', 'أيوه، إلغاء الاعتماد', () => commit(() => { undoEntry(reopenEv.aid); }, 'اتلغى الاعتماد. عدّل وبعدين اعتمد تاني'));
+      pkBind($('le-teams'));
+      $('le-save').onclick = () => {
+        const boxes = Array.from($('card').querySelectorAll('[data-t]')), pls = boxes.map(b => pkVals(b));
+        if(boxes.some(b => pkBad(b))){ toast('اختار اللاعب من القايمة اللي بتظهر'); return; }
+        if(pls.some(a => !a.length)){ toast('كل فريق لازم فيه لاعب واحد على الأقل'); return; }
+        const flat = [].concat.apply([], pls); if(new Set(flat).size !== flat.length){ toast('في لاعب متكرر في أكتر من فريق'); return; }
+        const nm = $('le-name').value.trim() || C.name, dt = $('le-date').value ? new Date($('le-date').value+'T12:00:00').toISOString() : C.date;
+        hide();
+        commit(() => { C.name = nm; C.date = dt; boxes.forEach((b,i) => { const t = C.teams.find(x => x.id === b.getAttribute('data-t')); t.pl = pls[i]; t.pn = pls[i].map(id => (byId(id)||{}).name || ''); t.name = t.pn.join(' و '); }); }, 'تم تعديل البطولة');
+      }; });
   }
   function cupBind(){
     const root = $('apanel'), sw = $('kindsw'); if(sw) sw.onclick = e => { const b = e.target.closest('[data-kind]'); if(!b) return; ui.kind = b.getAttribute('data-kind'); renderAdmin(); };
@@ -4859,6 +4897,12 @@ async function drawPlayerClassic(p){
       if(act === 'cancel'){ ui.cpEdit = ''; ui.cpPick = null; renderAdmin(); return; }
       if(act === 'score'){ const pk = ui.cpPick; if(!pk || pk.m !== m.id) return; if(lgPlayed(m) && later(m)){ lgConfirm('تغيير النتيجة دي هيأثر على أدوار بعدها. تكمل؟', 'كمّل', apply); return; } apply(); return; }
       if(act === 'clear'){ if(later(m)){ lgConfirm('مسح النتيجة دي هيمسح أدوار بعدها. تكمل؟', 'امسح', apply); return; } apply(); } }; });
+    root.querySelectorAll('[data-cpteam]').forEach(b => { b.onclick = () => { const id = b.getAttribute('data-cpteam'); ui.cpTeam = ui.cpTeam === id ? '' : id; renderAdmin(); }; });
+    const ce = $('cp-edit'); if(ce) ce.onclick = () => { if(C.status !== 'done'){ cupEditDlg(C); return; }
+      const ev = cupEvList().find(e => e.cup === C.id);
+      if(!ev){ lgConfirm('البطولة دي اتعتمدت قبل كده. هنفتحها للتعديل، والنقاط اللي اتحسبت قبل كده مش هتتغير تلقائي. كمل؟', 'أيوه، افتحها', () => commit(() => { C.status = 'live'; }, 'البطولة اتفتحت للتعديل')); return; }
+      const latest = !(S.events || []).some(x => aidNum(x.aid) > aidNum(ev.aid)) && !!S.log.find(x => x.id === ev.aid);
+      cupEditDlg(C, latest ? ev : null); };
     const fn = $('cp-fin'); if(fn) fn.onclick = () => { ui.fromCup = C.id; ui.tstep = 'final'; renderAdmin(); window.scrollTo(0, 0); };
     const dl = $('cp-del'); if(dl) dl.onclick = () => lgConfirm('تحذف «'+C.name+'»؟', 'احذف', () => commit(() => { const act = newAct('delete', 'حذف بطولة: '+C.name, ''); act.snap = {cups:snap(S.cups)}; S.cups = S.cups.filter(x => x.id !== C.id); ui.cup = ''; pushLog(act); }, 'تم حذف البطولة. لو غلطت اضغط تراجع'));
   }
@@ -5047,6 +5091,7 @@ async function drawPlayerClassic(p){
   function renderAdmin(){
     if(ui.view !== 'admin' || !ui.auth) return;
     if(ui.tab === 'matches') ui.tab = 'tourn';
+    kindGet();
     $('side').innerHTML = TABS.map(t => tabBtn(t,false)).join('');
     $('tabbar').innerHTML = TABS.map(t => tabBtn(t,true)).join('');
     $('apanel').innerHTML = lastBar() + panelHtml();
