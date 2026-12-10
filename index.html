@@ -4157,7 +4157,7 @@ async function drawLeagueSummary(L){
 }
 function cupFit(g, txt, maxW, size, weight){ let fs = size; g.font = (weight || 700)+' '+fs+'px '+FB; while(fs > 18 && g.measureText(txt).width > maxW){ fs -= 2; g.font = (weight || 700)+' '+fs+'px '+FB; } return fs; }
 async function drawCupGroups(C){
-  await loadFonts(); const G = C.groups.length, rows = Math.ceil(G/2), cw = 466, ch = 70+4*72+20, W = 1080, H = Math.max(1350, 340+rows*(ch+26)+170), cv = mkCv(W, H), g = cv.getContext('2d');
+  await loadFonts(); const G = C.groups.length, rows = Math.ceil(G/2), cw = 466, mx = Math.max.apply(null, C.groups.map(z => z.length).concat([4])), ch = 70+mx*72+20, W = 1080, H = Math.max(1350, 340+rows*(ch+26)+170), cv = mkCv(W, H), g = cv.getContext('2d');
   courtBg(g, W, H, 420, H-300); brandHead(g);
   g.textBaseline = 'middle'; g.direction = 'rtl'; g.textAlign = 'right'; g.fillStyle = '#f1ecfa'; g.font = '700 76px '+FD; g.fillText(C.name.replace(/#/g, '‎#'), 1020, 200, 940);
   g.fillStyle = '#a094bd'; g.font = '500 28px '+FB; g.fillText('المجموعات · '+evDate(C.date)+' · '+C.teams.length+' فريق', 1020, 266);
@@ -4165,7 +4165,7 @@ async function drawCupGroups(C){
     rr(g, x, y, cw, ch, 30); g.fillStyle = '#150e25'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#2d2248'; rr(g, x, y, cw, ch, 30); g.stroke();
     g.direction = 'rtl'; g.textAlign = 'right'; g.fillStyle = '#00f0ff'; g.font = '700 30px '+FB; g.fillText('المجموعة '+CUP_GN[gi], x+cw-28, y+40);
     g.textAlign = 'center'; g.fillStyle = '#7d7298'; g.font = '500 20px '+FB; g.fillText('فوز', x+118, y+40); g.fillText('خسارة', x+60, y+40);
-    T.forEach((r, k) => { const yy = y+70+k*72, q = k < 2 && r.p;
+    T.forEach((r, k) => { const yy = y+70+k*72, q = k < (cupX9(C) ? 3 : 2) && r.p;
       rr(g, x+14, yy, cw-28, 62, 18); g.fillStyle = q ? 'rgba(95,214,138,.12)' : 'rgba(255,255,255,.03)'; g.fill();
       g.direction = 'ltr'; g.textAlign = 'center'; g.fillStyle = q ? '#5fd68a' : '#7d7298'; g.font = '700 26px '+FD; g.fillText(String(k+1), x+cw-44, yy+32);
       const nm = tName(r.t).replace(/ و /g, ' & '); g.textAlign = 'right'; g.fillStyle = '#f1ecfa'; cupFit(g, nm, cw-250, 26, 600); g.fillText(nm, x+cw-70, yy+32, cw-250);
@@ -4359,7 +4359,7 @@ async function drawPlayerClassic(p){
   function lgCur(){ return S.leagues.find(l => l.id === ui.lg) || S.leagues[0] || null; }
   const pkHtml = (ph, id) => '<div class="pk2" data-v="'+(id || '')+'"><input class="pk2-in" placeholder="'+ph+'" value="'+esc(id && byId(id) ? byId(id).name : '')+'" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="pk2-x" aria-label="مسح"'+(id ? '' : ' hidden')+'>×</button><ul class="pk2-ul" hidden></ul></div>';
   function pkBind(root, scope){
-    const all = () => Array.from(root.querySelectorAll(scope || '.pk2')), used = () => new Set(all().map(x => x.getAttribute('data-v')).filter(Boolean));
+    const all = () => Array.from(root.querySelectorAll(scope || '.pk2')), used = () => root.getAttribute('data-dup') ? new Set() : new Set(all().map(x => x.getAttribute('data-v')).filter(Boolean));
     const nameOf = id => (byId(id) || {}).name || '';
     const fill = (box, force) => { const inp = box.querySelector('.pk2-in'), ul = box.querySelector('.pk2-ul'), cur = box.getAttribute('data-v'); let q = inp.value.trim().toLowerCase(); if(cur && q === nameOf(cur).toLowerCase()) q = '';
       const u = used(), av = S.players.filter(p => !u.has(p.id) || p.id === cur), ws = p => p.name.toLowerCase().split(/\s+/).some(w => w.indexOf(q) === 0); let L = q ? av.filter(ws) : av; if(q && !L.length) L = av.filter(p => p.name.toLowerCase().indexOf(q) >= 0); L = L.sort((a,b) => a.name.localeCompare(b.name)).slice(0, 60);
@@ -4730,9 +4730,12 @@ async function drawPlayerClassic(p){
   }
   const cupGDone = (C, gi) => { const ms = C.matches.filter(m => m.st === 'g' && m.gi === gi); return ms.length > 0 && ms.every(lgPlayed); };
   function cupGroupMatches(groups){
-    const out = []; groups.forEach((g, gi) => { const P = [[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]]; P.forEach((p, k) => out.push({id:'g'+gi+'_'+(k+1), st:'g', gi:gi, a:g[p[0]], b:g[p[1]], sa:null, sb:null})); }); return out;
+    const out = []; groups.forEach((g, gi) => { let P = [[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]]; if(g.length !== 4){ P = []; for(let i = 0; i < g.length; i++) for(let j = i+1; j < g.length; j++) P.push([i,j]); } P.forEach((p, k) => out.push({id:'g'+gi+'_'+(k+1), st:'g', gi:gi, a:g[p[0]], b:g[p[1]], sa:null, sb:null})); }); return out;
   }
-  function cupSeed(teams, size, mode){
+  const cupStr = t => (t.pl || []).reduce((s, id) => s + ((byId(id) || {}).points || 0), 0), cupX9 = C => C && C.fmt === 'x9';
+  function cupSeed(teams, size, mode, x9){
+    if(x9){ let a9 = teams.slice(); if(mode === 'rnd') a9.sort(() => Math.random() - .5); const g9 = [[], []];
+      if(mode === 'bal'){ a9.sort((a, b) => cupStr(b) - cupStr(a)); a9.forEach((t, i) => { g9[[0,1,1,0,0,1,1,0,0][i] || 0].push(t.id); }); } else a9.forEach((t, i) => g9[i < 5 ? 0 : 1].push(t.id)); return g9; }
     const G = size / 4, str = t => (t.pl || []).reduce((s, id) => s + ((byId(id) || {}).points || 0), 0); let arr = teams.slice();
     const gs = Array.from({length:G}, () => []);
     if(mode === 'rnd') arr.sort(() => Math.random() - .5);
@@ -4750,7 +4753,14 @@ async function drawPlayerClassic(p){
     if(n === 8){ const s1 = add('sf1', 'sf', q(0,0), q(1,1)), s2 = add('sf2', 'sf', q(1,0), q(0,1)); fin(s1, s2); }
     else if(n === 16){ const a = add('qf1','qf',q(0,0),q(1,1)), b = add('qf2','qf',q(2,0),q(3,1)), c = add('qf3','qf',q(1,0),q(0,1)), d = add('qf4','qf',q(3,0),q(2,1));
       if([a,b,c,d].every(cupWin)){ const s1 = add('sf1','sf',cupWin(a),cupWin(b)), s2 = add('sf2','sf',cupWin(c),cupWin(d)); fin(s1, s2); } }
-    else { const Q = [add('qf1','qf',q(0,0),q(1,1)), add('qf2','qf',q(1,0),q(2,1)), add('qf3','qf',q(2,0),q(0,1))];
+    else { let Q;
+      if(cupX9(C)){
+        const adj = (gi, r) => { const g = T[gi], t = g[r], last = g.length > 4 ? g[g.length-1].t.id : '', ms = C.matches.filter(m => m.st === 'g' && m.gi === gi && lgPlayed(m) && (m.a === t.t.id || m.b === t.t.id) && m.a !== last && m.b !== last); let w = 0, d = 0;
+          ms.forEach(m => { const mine = m.a === t.t.id, a = mine ? m.sa : m.sb, b = mine ? m.sb : m.sa; if(a > b) w++; d += a - b; }); return {id:t.t.id, gi:gi, r:r, w:w, d:d}; };
+        const cmp = (x, y) => y.w - x.w || y.d - x.d || x.gi - y.gi, thirds = [adj(0,2), adj(1,2)].sort(cmp), seconds = [adj(0,1), adj(1,1)].sort(cmp);
+        let p2 = seconds[1], p3 = seconds[0]; if(thirds[0].gi === p2.gi){ p2 = seconds[0]; p3 = seconds[1]; }
+        Q = [add('qf1','qf',q(0,0),q(1,0)), add('qf2','qf',thirds[0].id,p2.id), add('qf3','qf',thirds[1].id,p3.id)];
+      } else Q = [add('qf1','qf',q(0,0),q(1,1)), add('qf2','qf',q(1,0),q(2,1)), add('qf3','qf',q(2,0),q(0,1))];
       if(Q.every(cupWin)){ const info = Q.map((m, i) => { const w = cupWin(m), gi = gs.findIndex(g => g.indexOf(w) >= 0), rk = T[gi].findIndex(r => r.t.id === w); return {m:m, w:w, mg:Math.abs(m.sa - m.sb), rk:rk, gi:gi}; });
         info.sort((x, y) => y.mg - x.mg || x.rk - y.rk || x.gi - y.gi); const dir = info[0].w; out.direct = dir;
         const s = add('sf1', 'sf', info[1].w, info[2].w), w = cupWin(s); if(w) add('f', 'f', dir, w); } }
@@ -4780,11 +4790,11 @@ async function drawPlayerClassic(p){
     const hd = '<div class="ph"><div><h2>بطولة جديدة</h2><p>٨ أو ١٢ أو ١٦ فريق، كل ٤ في مجموعة ويصعد الأول والتاني. الترقيم منفصل عن الدورات.</p></div><button class="btn" type="button" id="lg-view">افتح صفحة الدورات</button></div>';
     if(S.players.length < 8) return hd+'<div class="box"><h3>سجّل اللاعبين الأول</h3><p class="hint">محتاج لاعبين مسجلين عشان تكوّن الفرق.</p></div>';
     return hd+'<div class="box"><h3>بطولة جديدة</h3><div class="lgteams"><label class="lbl">اسم البطولة<input id="cp-name" value="بطولة #'+cupNo()+'"></label><label class="lbl">التاريخ<input id="cp-date" type="date" value="'+lgToday()+'"></label></div>'+
-      '<div class="lgteams" style="margin-top:10px"><label class="lbl">عدد الفرق<select id="cp-n">'+[8,12,16].map(n => '<option value="'+n+'">'+n+' فريق</option>').join('')+'</select></label><label class="lbl">توزيع المجموعات<select id="cp-mode"><option value="bal">متوازن (حسب قوة الفرق)</option><option value="rnd">عشوائي</option><option value="ord">بالترتيب اللي كتبته</option></select></label></div>'+
+      '<div class="lgteams" style="margin-top:10px"><label class="lbl">عدد الفرق<select id="cp-n">'+[8,12,16,9].map(n => '<option value="'+n+'">'+(n === 9 ? '٩ فرق (نظام خاص ٥+٤)' : n+' فريق')+'</option>').join('')+'</select></label><label class="lbl">توزيع المجموعات<select id="cp-mode"><option value="bal">متوازن (حسب قوة الفرق)</option><option value="rnd">عشوائي</option><option value="ord">بالترتيب اللي كتبته</option></select></label></div>'+
       '<div class="box prv" style="margin:14px 0"><h3>تجهيز الفرق تلقائيًا</h3><p class="hint">اختار اللاعبين الجايين وبعدين «كوّن الفرق»: كل فريق لاعبين (الأقوى مع الأضعف عشان الفرق تبقى متوازنة). تقدر تعدّل أي فريق بعدها. اللاعبين اللي ردّوا «جاي» في الحضور متعلّمين.</p>'+
       '<div class="prvc" id="cp-pl">'+S.players.slice().sort((a,b) => a.name.localeCompare(b.name)).map(p => '<button type="button" class="prvb" data-cpp="'+p.id+'" aria-pressed="'+(attSt().st[p.id] === 'y')+'">'+esc(p.name)+'</button>').join('')+'</div>'+
       '<div class="foot" style="margin-top:12px;align-items:center"><button class="btn pri" type="button" id="cp-auto">كوّن فرق متوازنة</button><button class="btn" type="button" id="cp-auto2">فرق عشوائية</button><span class="hint" id="cp-cnt"></span></div></div>'+
-      '<p class="hint" style="margin:12px 0 8px">اختار لاعبين كل فريق (اللاعب اللي اتختار بيختفي من باقي الفرق). تقدر تبدّل الفرق بين المجموعات بعد الإنشاء.</p>'+
+      '<div class="box" id="cp-x9" hidden style="margin:0 0 12px"><p class="hint" style="margin:0 0 8px">نظام خاص: مجموعة ٥ فرق ومجموعة ٤ فرق، يصعد أول ٣ من كل مجموعة (٦ فرق): ربع النهائي ٣ ماتشات، وأحسن فارق يروح النهائي على طول، والاتنين التانيين نصف نهائي. ممكن لاعب واحد يدخل في فريقين.</p><label class="lbl">اللاعب اللي داخل في فريقين (اختياري، للتكوين التلقائي)<select id="cp-dbl"><option value="">— مفيش —</option>'+S.players.slice().sort((a,b) => a.name.localeCompare(b.name)).map(p => '<option value="'+p.id+'">'+esc(p.name)+'</option>').join('')+'</select></label></div><p class="hint" style="margin:12px 0 8px">اختار لاعبين كل فريق (اللاعب اللي اتختار بيختفي من باقي الفرق). تقدر تبدّل الفرق بين المجموعات بعد الإنشاء.</p>'+
       '<div class="lgteams" id="cp-teams">'+Array.from({length:16}, (x, i) => '<div class="lgtm" data-ti="'+(i+1)+'"><b>الفريق '+(i+1)+'</b>'+pkHtml('لاعب 1 (اكتب جزء من الاسم)')+pkHtml('لاعب 2')+'</div>').join('')+'</div>'+
       '<div class="foot" style="margin-top:14px"><button class="btn pri" type="button" id="cp-create">ابدأ البطولة</button>'+(S.cups.length ? '<button class="btn" type="button" id="cp-cancel">إلغاء</button>' : '')+'</div></div>';
   }
@@ -4798,7 +4808,7 @@ async function drawPlayerClassic(p){
   function cupGroupsHtml(C, admin){
     const canSw = admin && C.status !== 'done' && cupPlayed(C) === 0;
     return '<div class="cpgs">'+C.groups.map((g, gi) => { const T = cupTable(C, gi);
-      return '<div class="cpg"><h4>المجموعة '+CUP_GN[gi]+'</h4><table class="lgtb"><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>خسر</th><th>الفرق</th></tr></thead><tbody>'+T.map((r, k) => '<tr class="'+(k < 2 && r.p ? 'cpq' : '')+'"><td class="num">'+(k+1)+'</td><td>'+(canSw ? '<button type="button" class="cpsw'+(ui.cpSw === r.t.id ? ' on' : '')+'" data-cpsw="'+r.t.id+'">'+tnHtml(tName(r.t))+'</button>' : tnHtml(tName(r.t)))+'</td><td class="num">'+r.p+'</td><td class="num pt">'+r.w+'</td><td class="num">'+r.l+'</td><td class="num">'+sgn(r.gf-r.ga)+'</td></tr>').join('')+'</tbody></table></div>'; }).join('')+'</div>';
+      return '<div class="cpg"><h4>المجموعة '+CUP_GN[gi]+'</h4><table class="lgtb"><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>خسر</th><th>الفرق</th></tr></thead><tbody>'+T.map((r, k) => '<tr class="'+(k < (cupX9(C) ? 3 : 2) && r.p ? 'cpq' : '')+'"><td class="num">'+(k+1)+'</td><td>'+(canSw ? '<button type="button" class="cpsw'+(ui.cpSw === r.t.id ? ' on' : '')+'" data-cpsw="'+r.t.id+'">'+tnHtml(tName(r.t))+'</button>' : tnHtml(tName(r.t)))+'</td><td class="num">'+r.p+'</td><td class="num pt">'+r.w+'</td><td class="num">'+r.l+'</td><td class="num">'+sgn(r.gf-r.ga)+'</td></tr>').join('')+'</tbody></table></div>'; }).join('')+'</div>'+(cupX9(C) ? '<p class="hint" style="margin:8px 0 0">نظام خاص: يصعد أول ٣ من كل مجموعة. ولما بنقارن التالتين والتانيين ببعض، ماتشات المجموعة الكبيرة (٥ فرق) ما بتحسبش ضد آخر فريق فيها.</p>' : '');
   }
   function cupPanel(){
     const C = cupCurC();
@@ -4834,7 +4844,7 @@ async function drawPlayerClassic(p){
   function cupEditDlg(C, reopenEv){
     show('<div class="ch"><div><h3>تعديل بيانات البطولة</h3><small>غيّر الاسم أو التاريخ أو لاعبين أي فريق. نتايج الماتشات بتفضل زي ما هي.</small>'+(C.status === 'done' ? '<p class="hint" style="margin:6px 0 0">البطولة معتمدة: التعديل هنا مابيلمسش النقاط ولا الستريك ولا الـMVP.</p>' : '')+'</div>'+closeBtn+'</div>'+
       '<div class="rform"><label>اسم البطولة<input id="le-name" value="'+esc(C.name)+'"></label><label>التاريخ<input id="le-date" type="date" value="'+esc(String(C.date).slice(0,10))+'"></label></div>'+
-      '<div class="lgteams" id="le-teams" style="margin-top:12px">'+C.teams.map((t,i) => '<div class="lgtm" data-t="'+t.id+'"><b>الفريق '+(i+1)+'</b>'+pkHtml('لاعب 1', (t.pl||[])[0]||'')+pkHtml('لاعب 2', (t.pl||[])[1]||'')+'</div>').join('')+'</div>'+
+      '<div class="lgteams" id="le-teams" style="margin-top:12px"'+(cupX9(C) ? ' data-dup="1"' : '')+'>'+C.teams.map((t,i) => '<div class="lgtm" data-t="'+t.id+'"><b>الفريق '+(i+1)+'</b>'+pkHtml('لاعب 1', (t.pl||[])[0]||'')+pkHtml('لاعب 2', (t.pl||[])[1]||'')+'</div>').join('')+'</div>'+
       '<div class="foot" style="margin-top:14px"><button class="btn pri" type="button" id="le-save">حفظ التعديل</button><button class="btn" type="button" data-close>إلغاء</button>'+(reopenEv ? '<button class="btn dng" type="button" id="le-reopen">إلغاء الاعتماد وتعديل النتايج</button>' : '')+'</div>', () => {
       const ro = $('le-reopen'); if(ro) ro.onclick = () => lgConfirm('إلغاء الاعتماد هيرجّع النقاط والستريك والـMVP اللي اتحسبوا للبطولة دي، والبطولة ترجع جارية. دي آخر فعالية معتمدة فمفيش حاجة بعدها هتتأثر. كمل؟', 'أيوه، إلغاء الاعتماد', () => commit(() => { undoEntry(reopenEv.aid); }, 'اتلغى الاعتماد. عدّل وبعدين اعتمد تاني'));
       pkBind($('le-teams'));
@@ -4842,7 +4852,7 @@ async function drawPlayerClassic(p){
         const boxes = Array.from($('card').querySelectorAll('[data-t]')), pls = boxes.map(b => pkVals(b));
         if(boxes.some(b => pkBad(b))){ toast('اختار اللاعب من القايمة اللي بتظهر'); return; }
         if(pls.some(a => !a.length)){ toast('كل فريق لازم فيه لاعب واحد على الأقل'); return; }
-        const flat = [].concat.apply([], pls); if(new Set(flat).size !== flat.length){ toast('في لاعب متكرر في أكتر من فريق'); return; }
+        const flat = [].concat.apply([], pls); if(cupX9(C)){ if(pls.some(a => new Set(a).size !== a.length)){ toast('اللاعب متكرر في نفس الفريق'); return; } const cn = {}; flat.forEach(id => { cn[id] = (cn[id]||0)+1; }); const dd = Object.keys(cn).filter(k => cn[k] > 1); if(dd.length > 1 || dd.some(k => cn[k] > 2)){ toast('مسموح لاعب واحد بس يدخل في فريقين'); return; } } else if(new Set(flat).size !== flat.length){ toast('في لاعب متكرر في أكتر من فريق'); return; }
         const nm = $('le-name').value.trim() || C.name, dt = $('le-date').value ? new Date($('le-date').value+'T12:00:00').toISOString() : C.date;
         hide();
         commit(() => { C.name = nm; C.date = dt; boxes.forEach((b,i) => { const t = C.teams.find(x => x.id === b.getAttribute('data-t')); t.pl = pls[i]; t.pn = pls[i].map(id => (byId(id)||{}).name || ''); t.name = t.pn.join(' و '); }); }, 'تم تعديل البطولة');
@@ -4853,13 +4863,15 @@ async function drawPlayerClassic(p){
     const lv = $('lg-view'); if(lv) lv.onclick = () => { ui.evTab = 'cp'; setView('events'); };
     const nn = $('cp-n');
     if(nn){
-      const upd = () => { const n = +nn.value; root.querySelectorAll('#cp-teams [data-ti]').forEach(l => { l.hidden = +l.getAttribute('data-ti') > n; }); }; nn.onchange = upd; upd();
+      const upd = () => { const n = +nn.value; root.querySelectorAll('#cp-teams [data-ti]').forEach(l => { l.hidden = +l.getAttribute('data-ti') > n; }); const t9 = n === 9; if(t9) $('cp-teams').setAttribute('data-dup', '1'); else $('cp-teams').removeAttribute('data-dup'); $('cp-x9').hidden = !t9; }; nn.onchange = upd; upd();
       pkBind($('cp-teams'), '[data-ti]:not([hidden]) .pk2');
-      const sel = () => Array.from(root.querySelectorAll('#cp-pl [data-cpp][aria-pressed=true]')).map(b => b.getAttribute('data-cpp')), cnt = () => { $('cp-cnt').textContent = 'اخترت '+sel().length+' لاعب · محتاج '+(+nn.value*2); };
+      const sel = () => Array.from(root.querySelectorAll('#cp-pl [data-cpp][aria-pressed=true]')).map(b => b.getAttribute('data-cpp')), cnt = () => { $('cp-cnt').textContent = 'اخترت '+sel().length+' لاعب · محتاج '+(+nn.value === 9 ? 17 : +nn.value*2); };
       root.querySelector('#cp-pl').onclick = e => { const b = e.target.closest('[data-cpp]'); if(!b) return; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); cnt(); }; nn.addEventListener('change', cnt); cnt();
-      const auto = rnd => { const n = +nn.value, ids = sel(); if(ids.length !== n*2){ toast(ids.length < n*2 ? 'ناقص '+(n*2-ids.length)+' لاعب (محتاج '+(n*2)+')' : 'زيادة '+(ids.length-n*2)+' لاعب، شيل اللي مش جاي'); return; }
-        const pts = id => (byId(id) || {}).points || 0; let L = ids.slice(); const pairs = [];
+      const auto = rnd => { const n = +nn.value, ids = sel(), need = n === 9 ? 17 : n*2, dbl = n === 9 ? $('cp-dbl').value : ''; if(ids.length !== need){ toast(ids.length < need ? 'ناقص '+(need-ids.length)+' لاعب (محتاج '+need+')' : 'زيادة '+(ids.length-need)+' لاعب، شيل اللي مش جاي'); return; }
+        if(n === 9 && !dbl){ toast('اختار اللاعب اللي هيدخل في فريقين'); return; } if(n === 9 && ids.indexOf(dbl) < 0){ toast('اللاعب اللي داخل مرتين لازم يكون من المختارين'); return; }
+        const pts = id => (byId(id) || {}).points || 0; let L = ids.slice(); if(dbl) L.push(dbl); const pairs = [];
         if(rnd){ L.sort(() => Math.random()-.5); for(let i = 0; i < n; i++) pairs.push([L[2*i], L[2*i+1]]); } else { L.sort((a,b) => pts(b)-pts(a)); for(let i = 0; i < n; i++) pairs.push([L[i], L[L.length-1-i]]); }
+        if(dbl){ const k = pairs.findIndex(pr => pr[0] === pr[1]); if(k >= 0){ const o = (k+1) % pairs.length; const t = pairs[k][1]; pairs[k][1] = pairs[o][1]; pairs[o][1] = t; } }
         const boxes = Array.from(root.querySelectorAll('#cp-teams [data-ti]')).slice(0, n);
         boxes.forEach((bx, i) => { Array.from(bx.querySelectorAll('.pk2')).forEach((pk, j) => { const id = pairs[i][j]; pk.setAttribute('data-v', id); pk.querySelector('.pk2-in').value = (byId(id) || {}).name || ''; pk.querySelector('.pk2-x').hidden = false; pk.querySelector('.pk2-ul').hidden = true; }); });
         toast('اتكوّنت '+n+' فرق. راجعها واضغط ابدأ البطولة'); };
@@ -4867,11 +4879,11 @@ async function drawPlayerClassic(p){
       $('cp-create').onclick = async () => {
         const n = +nn.value, boxes = Array.from(root.querySelectorAll('#cp-teams [data-ti]')).slice(0, n);
         const bd = boxes.findIndex(b => pkBad(b)); if(bd >= 0){ toast('الفريق '+(bd+1)+': اختار اللاعب من القايمة اللي بتظهر'); return; }
-        const pls = boxes.map(b => pkVals(b)), bi = pls.findIndex(a => !a.length); if(bi >= 0){ toast('الفريق '+(bi+1)+' مفيهوش لاعبين. محتاج لاعب واحد على الأقل في كل فريق ('+n+' فريق)'); return; }
+        const pls = boxes.map(b => pkVals(b)), bi = pls.findIndex(a => !a.length); if(bi < 0 && n === 9){ if(pls.some(a => new Set(a).size !== a.length)){ toast('لاعب متكرر في نفس الفريق'); return; } const cn = {}; [].concat.apply([], pls).forEach(id => { cn[id] = (cn[id]||0)+1; }); const dd = Object.keys(cn).filter(k => cn[k] > 1); if(dd.length > 1 || dd.some(k => cn[k] > 2)){ toast('مسموح لاعب واحد بس يدخل في فريقين'); return; } } if(bi >= 0){ toast('الفريق '+(bi+1)+' مفيهوش لاعبين. محتاج لاعب واحد على الأقل في كل فريق ('+n+' فريق)'); return; }
         const teams = pls.map((pl, i) => ({id:'t'+(i+1), name:pl.map(id => (byId(id) || {}).name).join(' و '), pl:pl, pn:pl.map(id => (byId(id) || {}).name || '')}));
-        const groups = cupSeed(teams, n, $('cp-mode').value), id = 'c'+Date.now().toString(36), date = $('cp-date').value ? new Date($('cp-date').value+'T12:00:00').toISOString() : nowIso(), no = cupNo();
+        const x9 = n === 9, groups = cupSeed(teams, x9 ? 12 : n, $('cp-mode').value, x9), id = 'c'+Date.now().toString(36), date = $('cp-date').value ? new Date($('cp-date').value+'T12:00:00').toISOString() : nowIso(), no = cupNo();
         const fs = {name:$('cp-name').value, date:$('cp-date').value, n:n, mode:$('cp-mode').value, pls:pls};
-        const ok = await commit(() => { S.cups.unshift({id:id, n:no, name:$('cp-name').value.trim() || ('بطولة #'+no), date:date, size:n, status:'live', teams:teams, groups:groups, matches:cupGroupMatches(groups), direct:''}); ui.cup = id; ui.cupNew = false; }, 'تم إنشاء البطولة');
+        const ok = await commit(() => { S.cups.unshift({id:id, n:no, name:$('cp-name').value.trim() || ('بطولة #'+no), date:date, size:x9 ? 12 : n, fmt:x9 ? 'x9' : undefined, status:'live', teams:teams, groups:groups, matches:cupGroupMatches(groups), direct:''}); ui.cup = id; ui.cupNew = false; }, 'تم إنشاء البطولة');
         if(!ok){
           const R = $('apanel'); if(!R || !R.querySelector('#cp-create')) return;
           $('cp-name').value = fs.name; $('cp-date').value = fs.date; $('cp-mode').value = fs.mode; const nn2 = $('cp-n'); nn2.value = String(fs.n); nn2.dispatchEvent(new Event('change'));
@@ -4885,7 +4897,7 @@ async function drawPlayerClassic(p){
     const C = cupCurC(); if(!C) return;
     $('cp-new').onclick = () => { ui.cupNew = true; renderAdmin(); };
     root.querySelectorAll('[data-cpsel]').forEach(b => { b.onclick = () => { ui.cup = b.getAttribute('data-cpsel'); renderAdmin(); }; });
-    const regroup = (mode) => { C.groups = cupSeed(C.teams, C.size, mode); C.matches = cupGroupMatches(C.groups); ui.cpSw = ''; renderAdmin(); lgAutoSave(); };
+    const regroup = (mode) => { C.groups = cupSeed(C.teams, C.size, mode, cupX9(C)); C.matches = cupGroupMatches(C.groups); ui.cpSw = ''; renderAdmin(); lgAutoSave(); };
     const rb = $('cp-rebal'); if(rb) rb.onclick = () => regroup('bal'); const rr2 = $('cp-rernd'); if(rr2) rr2.onclick = () => regroup('rnd');
     root.querySelectorAll('[data-cpsw]').forEach(b => { b.onclick = () => { const id = b.getAttribute('data-cpsw');
       if(!ui.cpSw){ ui.cpSw = id; renderAdmin(); return; } if(ui.cpSw === id){ ui.cpSw = ''; renderAdmin(); return; }
@@ -4913,8 +4925,9 @@ async function drawPlayerClassic(p){
     const C = S.cups.find(x => x.id === id); if(!C) return; const R = cupResult(C), P = cupPtsCfg()[C.size]; let ok = 0;
     $('t-body').querySelectorAll('.trow').forEach(tr => { tr.querySelector('[data-f=att]').checked = false; tr.querySelector('[data-f=add]').value = 0; tr.querySelector('[data-f=win]').checked = false; });
     const fl = R.champ && cupFlawless(C, R.champ) ? cupPtsCfg().fl : 0;
+    const seenP = {};
     C.teams.forEach(t => { const l = R.lvl[t.id] || 'g', pts = (P[l] || 0) + (t.id === R.champ ? fl : 0);
-      (t.pl || []).filter(byId).forEach(pid => { const tr = $('t-body').querySelector('.trow[data-pid="'+pid+'"]'); if(!tr) return; ok++; tr.querySelector('[data-f=att]').checked = true; tr.querySelector('[data-f=add]').value = pts; if(t.id === R.champ) tr.querySelector('[data-f=win]').checked = true; }); });
+      (t.pl || []).filter(byId).forEach(pid => { const tr = $('t-body').querySelector('.trow[data-pid="'+pid+'"]'); if(!tr) return; if(!seenP[pid]) ok++; tr.querySelector('[data-f=att]').checked = true; if(!seenP[pid] || pts > (+tr.querySelector('[data-f=add]').value || 0)) tr.querySelector('[data-f=add]').value = pts; seenP[pid] = 1; if(t.id === R.champ) tr.querySelector('[data-f=win]').checked = true; }); });
     ui.sw = false; ui.swP = []; const swl = $('t-swl'); if(swl) swl.hidden = true;
     $('t-label').value = C.name; ui.tCup = C.id; tournUpdate();
     toast(ok ? 'اتعبّت نقاط «'+C.name+'»'+(fl ? ' (+'+fl+' للبطل لأنه فاز بكل ماتشاته)' : '')+'. راجعها واختار MVP ودوس اعتماد ونشر' : 'مفيش لاعبين مسجلين في فرق البطولة دي');
