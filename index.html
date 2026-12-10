@@ -4777,6 +4777,7 @@ async function drawPlayerClassic(p){
   const cupPlayed = C => C.matches.filter(lgPlayed).length;
   const cupStageNow = C => { const o = ['g','qf','sf','tp','f']; for(const s of o){ if(C.matches.some(m => m.st === s && !lgPlayed(m))) return s; } return ''; };
   function cupSave(C){ cupSync(C); }
+  function cupFix(C){ if(C && C.status !== 'done' && C.groups && C.groups.length && !C.matches.some(m => m.st !== 'g' && lgPlayed(m))) cupSync(C); return C; }
   /* ---- admin ---- */
   const kindGet = () => { if(ui.kind) return ui.kind; const lc = (S.cups || []).some(c => c.status !== 'done'), ll = (S.leagues || []).some(l => l.status !== 'done'); ui.kind = lc && !ll ? 'cup' : 'lg'; return ui.kind; };
   const kindSw = () => { const nl = (S.leagues || []).filter(l => l.status !== 'done').length, nc = (S.cups || []).filter(c => c.status !== 'done').length, k = kindGet();
@@ -4807,7 +4808,7 @@ async function drawPlayerClassic(p){
       return '<div class="cpg"><h4>المجموعة '+CUP_GN[gi]+'</h4><table class="lgtb"><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>خسر</th><th>الفرق</th></tr></thead><tbody>'+T.map((r, k) => '<tr class="'+(k < (cupX9(C) ? 3 : 2) && r.p ? 'cpq' : '')+'"><td class="num">'+(k+1)+'</td><td>'+(canSw ? '<button type="button" class="cpsw'+(ui.cpSw === r.t.id ? ' on' : '')+'" data-cpsw="'+r.t.id+'">'+tnHtml(tName(r.t))+'</button>' : tnHtml(tName(r.t)))+'</td><td class="num">'+r.p+'</td><td class="num pt">'+r.w+'</td><td class="num">'+r.l+'</td><td class="num">'+sgn(r.gf-r.ga)+'</td></tr>').join('')+'</tbody></table></div>'; }).join('')+'</div>'+(cupX9(C) ? '<p class="hint" style="margin:8px 0 0">نظام خاص: يصعد أول ٣ من كل مجموعة. ربع النهائي: أول أ ضد تالت ب، وأول ب ضد تالت أ، وتاني أ ضد تاني ب.</p>' : '');
   }
   function cupPanel(){
-    const C = cupCurC();
+    const C = cupFix(cupCurC());
     if(ui.cupNew || !C) return kindSw()+cupNewForm();
     ui.cup = C.id; const R = cupResult(C), done = C.status === 'done', tot = C.matches.length, pl = cupPlayed(C), stNow = cupStageNow(C);
     const head = '<div class="ph"><div><h2>بطولة جديدة</h2><p>كوّن الفرق، دوس على الفايز في كل ماتش واختار النتيجة (الحفظ تلقائي)، وفي الآخر «إنهاء واعتماد» ينشر كل حاجة.</p></div><button class="btn" type="button" id="lg-view">افتح صفحة البطولات</button></div>';
@@ -4948,6 +4949,7 @@ async function drawPlayerClassic(p){
     return '<div class="cpbr"><div class="cpbi" style="--cols:'+spec.length+'">'+spec.map(s => '<div class="cpcol"><h4>'+CUP_ST[s[0]]+'</h4>'+Array.from({length:s[1]}, (x, i) => cupBox(C, C.matches.find(m => m.id === (s[0] === 'f' ? 'f' : s[0]+(i+1))))).join('')+(s[0] === 'sf' && C.size === 12 ? '<div class="cpbx dir"><small>تأهل مباشر للنهائي</small>'+(C.direct ? '<div class="cpt w">'+tnHtml(cupTn(C, C.direct))+'</div>' : '<div class="cpt"><span>—</span></div>')+'</div>' : '')+'</div>').join('')+'</div>'+(C.size === 12 ? '' : '<div class="cpbi cptp" style="--cols:1"><div class="cpcol"><h4>'+CUP_ST.tp+'</h4>'+cupBox(C, C.matches.find(m => m.id === 'tp'))+'</div></div>')+'</div>';
   }
   function cupCardHtml(C, i, open){
+    cupFix(C);
     const R = cupResult(C), ev = cupEvList().find(e => e.cup === C.id), pl = cupPlayed(C), live = C.status !== 'done';
     const share = open === 'c' ? '' : '<button class="btn sm" type="button" data-cpshare="'+esc(C.id)+'" aria-label="مشاركة البطولة">'+ico('share')+'</button>';
     let pod = '';
