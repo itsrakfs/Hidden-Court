@@ -2055,7 +2055,7 @@ a.spn:hover{border-color:rgba(0,240,255,.5);transform:translateY(-2px)}
 .cpg .lgtb tr.cpq td:first-child{box-shadow:inset -3px 0 #39ff88}
 .cpsw{all:unset;cursor:pointer;display:block;padding:2px 6px;border-radius:8px;border:1px dashed rgba(0,240,255,.35)}
 .cpsw.on{background:rgba(255,43,214,.25);border-color:#ff2bd6}
-.cpbr{overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
+.cpbr{overflow-x:auto;max-width:100%;min-width:0;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}.cpc,.tcs>.tc,.box:has(.cpbr){min-width:0;max-width:100%}.cpbh{display:none;margin:2px 0 8px!important;font-size:12px}@media (max-width:640px){.cpbh{display:block}}
 .cpbi{display:grid;grid-template-columns:repeat(var(--cols),minmax(170px,1fr));gap:12px;min-width:calc(var(--cols)*176px)}
 .cpcol{display:flex;flex-direction:column;justify-content:space-around;gap:10px}
 .cpbx{border:1px solid rgba(0,240,255,.3);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.03)}
@@ -2932,7 +2932,8 @@ html[dir=ltr] .nt-lb{clip-path:polygon(0 0,calc(100% - 0px) 0,100% 100%,14px 100
     evs.forEach(e => { (e.rows || []).forEach(r => { pts[r.pid] = (pts[r.pid] || 0) + (r.d || 0); if(r.att) att[r.pid] = (att[r.pid] || 0) + 1; }); (e.win || []).forEach(id => { wins[id] = (wins[id] || 0) + 1; }); });
     const L = S.players.filter(p => att[p.id] || pts[p.id]).map(p => Object.assign({}, p, {points: pts[p.id] || 0, tournaments: wins[p.id] || 0, _s: 1, _att: att[p.id] || 0}));
     L.sort((a, b) => b.points - a.points || b.tournaments - a.tournaments || a.name.localeCompare(b.name));
-    L.forEach(p => { p.rank = 1 + L.filter(q => q.points > p.points).length; p.is_mvp = false; });
+    const mvE = evs.filter(e => e.mvp).sort((a, b) => aidNum(b.aid) - aidNum(a.aid))[0], mvId = mvE ? mvE.mvp : '';
+    L.forEach(p => { p.rank = 1 + L.filter(q => q.points > p.points).length; p.is_mvp = !!mvId && p.id === mvId; });
     const ns = evs.map(e => e.n), lo = (k - 1) * seasonLen() + 1, hi = k * seasonLen();
     return {k:k, evs:evs, L:L, lo:lo, hi:hi, played:evs.length, done:k < curSeason()};
   }
@@ -4858,6 +4859,13 @@ async function drawPlayerClassic(p){
   function cupBind(){
     const root = $('apanel'), sw = $('kindsw'); if(sw) sw.onclick = e => { const b = e.target.closest('[data-kind]'); if(!b) return; ui.kind = b.getAttribute('data-kind'); renderAdmin(); };
     const lv = $('lg-view'); if(lv) lv.onclick = () => { ui.evTab = 'cp'; setView('events'); };
+    if(root && !$('cp-recalc')){ root.insertAdjacentHTML('beforeend', '<div class="foot" style="margin-top:18px"><button class="btn sm" type="button" id="cp-recalc">تصحيح عدادات البطولات</button><p class="hint" style="margin:6px 0 0">لو لاعب ظاهر عنده ألقاب أو بطولات أكتر من اللي لعبها فعلاً (مثلاً بسبب بطولة تجريبية)، الزر ده بيحسبها من جديد من البطولات المعتمدة بس.</p></div>'); }
+    const rc = $('cp-recalc'); if(rc) rc.onclick = () => {
+      const W = {}, N = {}; cupEvList().forEach(e => { (e.win || []).forEach(id => { W[id] = (W[id] || 0) + 1; }); (e.rows || []).forEach(r => { if(r.att) N[r.pid] = (N[r.pid] || 0) + 1; }); });
+      const D = S.players.map(q => ({p:q, dw:(W[q.id] || 0) - (q.cup_w || 0), dn:(N[q.id] || 0) - (q.cup_n || 0)})).filter(x => x.dw || x.dn);
+      if(!D.length){ toast('العدادات مظبوطة، مفيش حاجة تتصحح'); return; }
+      lgConfirm('هيتصحح: '+D.map(x => x.p.name+(x.dw ? ' (ألقاب '+(x.p.cup_w || 0)+'←'+(W[x.p.id] || 0)+')' : '')+(x.dn ? ' (بطولات لعبها '+(x.p.cup_n || 0)+'←'+(N[x.p.id] || 0)+')' : '')).join('، ')+'. تقدر تتراجع من سجل العمليات.', 'صحّح', () => commit(() => { const act = newAct('fix', 'تصحيح عدادات البطولات', ''); D.forEach(x => { bump(act, x.p, 'cup_w', x.dw); bump(act, x.p, 'cup_n', x.dn); }); pushLog(act); }, 'اتصحح'));
+    };
     const nn = $('cp-n');
     if(nn){
       const upd = () => { const n = +nn.value; root.querySelectorAll('#cp-teams [data-ti]').forEach(l => { l.hidden = +l.getAttribute('data-ti') > n; }); const t9 = n === 9; if(t9) $('cp-teams').setAttribute('data-dblok', '1'); else $('cp-teams').removeAttribute('data-dblok'); $('cp-x9').hidden = !t9; root.querySelectorAll('#cp-nseg [data-nn]').forEach(bt => bt.setAttribute('aria-pressed', +bt.getAttribute('data-nn') === n)); }; nn.onchange = upd; upd(); root.querySelectorAll('#cp-nseg [data-nn]').forEach(bt => { bt.onclick = () => { nn.value = bt.getAttribute('data-nn'); nn.dispatchEvent(new Event('change')); }; });
@@ -4946,7 +4954,7 @@ async function drawPlayerClassic(p){
   }
   function cupBracket(C){
     const spec = C.size === 16 ? [['qf',4],['sf',2],['f',1]] : C.size === 12 ? [['qf',3],['sf',1],['f',1]] : [['sf',2],['f',1]];
-    return '<div class="cpbr"><div class="cpbi" style="--cols:'+spec.length+'">'+spec.map(s => '<div class="cpcol"><h4>'+CUP_ST[s[0]]+'</h4>'+Array.from({length:s[1]}, (x, i) => cupBox(C, C.matches.find(m => m.id === (s[0] === 'f' ? 'f' : s[0]+(i+1))))).join('')+(s[0] === 'sf' && C.size === 12 ? '<div class="cpbx dir"><small>تأهل مباشر للنهائي</small>'+(C.direct ? '<div class="cpt w">'+tnHtml(cupTn(C, C.direct))+'</div>' : '<div class="cpt"><span>—</span></div>')+'</div>' : '')+'</div>').join('')+'</div>'+(C.size === 12 ? '' : '<div class="cpbi cptp" style="--cols:1"><div class="cpcol"><h4>'+CUP_ST.tp+'</h4>'+cupBox(C, C.matches.find(m => m.id === 'tp'))+'</div></div>')+'</div>';
+    return (spec.length >= 3 ? '<p class="hint cpbh">⇠ اسحب الشجرة يمين وشمال عشان تشوف كل الأدوار حتى النهائي</p>' : '')+'<div class="cpbr"><div class="cpbi" style="--cols:'+spec.length+'">'+spec.map(s => '<div class="cpcol"><h4>'+CUP_ST[s[0]]+'</h4>'+Array.from({length:s[1]}, (x, i) => cupBox(C, C.matches.find(m => m.id === (s[0] === 'f' ? 'f' : s[0]+(i+1))))).join('')+(s[0] === 'sf' && C.size === 12 ? '<div class="cpbx dir"><small>تأهل مباشر للنهائي</small>'+(C.direct ? '<div class="cpt w">'+tnHtml(cupTn(C, C.direct))+'</div>' : '<div class="cpt"><span>—</span></div>')+'</div>' : '')+'</div>').join('')+'</div>'+(C.size === 12 ? '' : '<div class="cpbi cptp" style="--cols:1"><div class="cpcol"><h4>'+CUP_ST.tp+'</h4>'+cupBox(C, C.matches.find(m => m.id === 'tp'))+'</div></div>')+'</div>';
   }
   function cupCardHtml(C, i, open){
     cupFix(C);
