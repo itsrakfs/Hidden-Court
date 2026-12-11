@@ -1990,9 +1990,11 @@ html[dir=ltr] .lnk svg{transform:scaleX(-1)}
 .hn{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"t d" "h h";gap:6px 10px;align-items:center;text-align:start;padding:13px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:#f1ecfa;cursor:pointer;font:inherit}
 .hn .ntag{grid-area:t;justify-self:start}.hn small{grid-area:d;justify-self:end;color:var(--muted,#8f84b0);font-size:12px}.hn b{grid-area:h;font-size:15px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .hn:hover{border-color:rgba(0,240,255,.5)}
-.hql{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.hql{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.hql2{margin:14px 0 10px}
+.hguide{margin:14px 0 8px;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}.hguide summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;cursor:pointer;list-style:none;font-weight:700}.hguide summary::-webkit-details-marker{display:none}.hguide summary small{color:var(--muted);font-weight:500;font-size:12px}.hguide summary::after{content:'+';color:#00f0ff;font-size:20px;line-height:1;margin-inline-start:6px}.hguide[open] summary::after{content:'−'}.hgl{display:flex;flex-direction:column;border-top:1px solid var(--line)}.hgi{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px dashed var(--line)}.hgi>svg{width:22px;height:22px;flex:none;color:#00f0ff;fill:none;stroke:currentColor;stroke-width:1.8}.hgi>div{flex:1;min-width:0}.hgi b{display:block;font-size:14px}.hgi p{margin:2px 0 0;color:var(--muted);font-size:12.5px;line-height:1.6}.hgt{padding:10px 16px 14px}.hgt p{margin:6px 0;color:var(--muted);font-size:12.5px;line-height:1.6}.hgt b{color:var(--fg)}
 .hql button{display:flex;align-items:center;gap:10px;padding:15px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:#f1ecfa;cursor:pointer;font:700 14px inherit;text-align:start}
 .hql button svg{width:22px;height:22px;flex:none;color:#00f0ff;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.hql button:hover{border-color:rgba(0,240,255,.5)}
+#v-rank .hero h2,#v-rank .hero>p,#v-rank .hero .court,#v-rank .hero .emb{display:none}#v-rank .hero{padding-block:14px 6px}#v-rank .hero h1{font-size:clamp(24px,7vw,34px);margin-bottom:0}#v-rank .podium{display:none}
 @media (min-width:700px){.hql{grid-template-columns:repeat(3,1fr)}#homebody .rgrid{grid-template-columns:repeat(4,1fr)}}
 .nxbox .rform{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nxbox .rform .full{grid-column:1/-1}@media (max-width:560px){.nxbox .rform{grid-template-columns:1fr}}
 .hhero{padding:6px 6px 8px!important;margin-inline:-6px}
@@ -2503,7 +2505,7 @@ html[dir=ltr] .nt-lb{clip-path:polygon(0 0,calc(100% - 0px) 0,100% 100%,14px 100
   function cnTxt(c){ const t = String(c.cancel || ''); if(LANG !== 'en') return t; const r = tr(t); return /[\u0600-\u06FF]/.test(r) ? 'Withdrawing a day or less before the tournament deducts '+(c.penalty|0)+' point'+((c.penalty|0) === 1 ? '' : 's') : r; }
   Object.assign(EN_D, {"المركز التالت":"Third place","خسرانين نصف النهائي بيلعبوا ماتش المركز التالت (في 8 و16 فريق). في 12 فريق مفيش ماتش تالت.":"The two semi-final losers play a third-place match (8 and 16 teams). With 12 teams there is no third-place match.","الألقاب":"Titles","دورات فاز بيها":"Tournaments won","إنت مين؟":"Who are you?","اختار اسمك والموقع هيفتحلك بروفايلك بسرعة. ده للعرض بس ومش بيعدّل أي حاجة.":"Pick your name and the site opens your profile quickly. View only, it never changes anything.","اختار اسمك":"Pick your name","مش دلوقتي":"Not now","إنت مين؟ اختار اسمك":"Who are you? Pick your name","أهلاً يا":"Welcome,","المركز":"Rank","ستريك":"Streak","ألقاب":"Titles","بروفايلي":"My profile","مش أنا":"Not me","اختار اسمك والموقع هيفتكره على جهازك. للعرض بس ومش بيعدّل أي حاجة، وتقدر تغيّره في أي وقت.":"Pick your name and the site remembers it on this device. View only, it never changes anything, and you can change it anytime.","ابحث عن اسمك":"Search your name","مفيش لاعب بالاسم ده":"No player with that name","امسح اختياري":"Clear my choice","اتحفظ اختيارك على الجهاز ده":"Saved on this device","اتمسح اختيارك":"Choice cleared"}); /* en-me */
   Object.assign(EN_D, {"باقي {} نقطة لـ {}": "{} pts to {}", "باقي {} نقطة لـ {} {}": "{} pts to {} {}", "أعلى مستوى في الدوري": "Top tier in the league", "التصنيفات": "Tiers", "تصنيفك بيتحدد بنقاطك، وكل تصنيف ليه 3 مستويات.": "Your tier is set by your points, and each tier has 3 levels.", "ليجيندري بيتفتح من {} نقطة وهو مستوى واحد.": "Legendary unlocks at {} points and has a single level."}); /* en-add3 */
-  Object.assign(EN_D, {"نقاط الشهر · الترتيب": "Month pts · Rank"}); /* en-add4 */
+  Object.assign(EN_D, {"نقاط الشهر · الترتيب": "Month pts · Rank"}); Object.assign(EN_D, {"دليل الموقع":"Site guide","كل صفحة بتعمل إيه":"What each page does","افتح":"Open","ترتيب كل اللاعبين بالنقاط. بدّل بين «الشهر» و«الكلي»، وابحث عن لاعب، وقارن، وشارك الترتيب.":"All players ranked by points. Switch between Month and All-time, search, compare and share.","أربع تبويبات: الدورات (نتايج كل دورة)، البطولات (مجموعات وشجرة)، الأبطال (قاعة الأبطال)، والأرقام القياسية.":"Four tabs: Rounds (results of each round), Cups (groups and bracket), Champions (hall of fame) and Records.","بيانات رسمية وتهاني وإعلانات الدوري.":"Official statements, congratulations and league announcements.","إزاي النقاط بتتوزع، البونص، الستريك، والشهر. وفيها قواعد البطولة كمان.":"How points are awarded, bonus, streak and the month. Cup rules are here too.","اختار لاعبين وشوف مين أقوى ضد التاني بالأرقام.":"Pick two players and see who is stronger head to head.","إنجازات بتتفتح مع اللعب. اختار لاعب وشوف الناقص إيه.":"Achievements you unlock by playing. Pick a player and see what is missing.","اضغط على أي لاعب:":"Tap any player:","تفتح بطاقته: نقاطه وألقابه والستريك ومشواره وشاراته.":"opens his card: points, titles, streak, journey and badges.","اختار اسمك من «إنت مين؟»:":"Choose your name from “Who are you?”:","الموقع يفتحلك بروفايلك على طول وتتعلّم صفّك في التصنيف. للعرض بس.":"the site opens your profile straight away and highlights your row. View only.","شريط LIVE:":"LIVE bar:","بيعرض آخر الأحداث وهو شغال لوحده.":"shows the latest events and runs by itself."}); /* en-add4 */
   Object.assign(EN_D, {"عدد الفرق": "Number of teams", "دور المجموعات": "Group stage", "الماتش": "The match", "توزيع المجموعات": "Group draw", "البطولة بـ {} فريق": "{}-team cup", "القرعة": "The draw", "ماتش المركز التالت": "Third-place match", "الخصم": "The deduction", "طريقة الحساب": "How it works", "التطبيق": "Applies to", "المواعيد": "Schedule", "الانسحاب": "Withdrawal", "بونص البطل": "Champion bonus", "لاعب البطولة": "Cup MVP", "الحضور": "Attendance", "الألقاب والشارات": "Titles and badges", "{} فرق": "{} teams", "{} فريق": "{} team"}); /* en-rows */
   Object.assign(EN_D, {"قواعد الصعود": "Advancement rules", "الأول والتاني في كل مجموعة بيصعدوا. لو فيه تساوي، بنرتب بالترتيب ده:": "The top two in each group advance. If teams are level, we rank them in this order:", "الماتشات المكسوبة": "Matches won", "الفريق الي فاز بماتشات أكتر بيتقدم.": "The team that won more matches goes ahead.", "لو الماتشات المكسوبة متساوية، بنجمع فارق الأشواط في كل ماتشات المجموعة. لو كسبت {}–{} يبقى +{}، ولو خسرت {}–{} يبقى −{}، والمجموع +{}.": "If matches won are equal, we add up the game difference across all group matches. Winning {}–{} counts as +{}, losing {}–{} counts as −{}, for a total of +{}.", "المواجهة المباشرة": "Head-to-head", "لو لسه متساويين، الي فاز في الماتش بينهم هو الي يتقدم.": "If still level, the winner of the match between them goes ahead."}); /* en-adv */
   Object.assign(EN_D, {"شارك القاعدة كصورة": "Share this rule as an image"}); /* en-add5 */
@@ -2771,6 +2773,18 @@ html[dir=ltr] .nt-lb{clip-path:polygon(0 0,calc(100% - 0px) 0,100% 100%,14px 100
     show(closeBtn+'<h3>إنت مين؟</h3><p class="hint">اختار اسمك والموقع هيفتكره على جهازك. للعرض بس ومش بيعدّل أي حاجة، وتقدر تغيّره في أي وقت.</p><input id="me-q" type="search" class="meq" placeholder="ابحث عن اسمك" autocomplete="off"><div class="mel" id="me-l">'+list('')+'</div>'+(cur ? '<div class="foot"><button class="btn" type="button" data-mepick="">امسح اختياري</button></div>' : ''), () => { const q = $('me-q'), l = $('me-l'); q.oninput = () => { l.innerHTML = list(q.value.trim().toLowerCase()); }; });
   }
   $('card').addEventListener('click', e => { const b = e.target.closest('[data-mepick]'); if(!b) return; const id = b.getAttribute('data-mepick'); meSet(id); hide(); toast(id ? 'اتحفظ اختيارك على الجهاز ده' : 'اتمسح اختيارك'); });
+  function guideHtml(){
+    const G = [
+      ['grid','التصنيف','ترتيب كل اللاعبين بالنقاط. بدّل بين «الشهر» و«الكلي»، وابحث عن لاعب، وقارن، وشارك الترتيب.','rank'],
+      ['trophy','الفعاليات','أربع تبويبات: الدورات (نتايج كل دورة)، البطولات (مجموعات وشجرة)، الأبطال (قاعة الأبطال)، والأرقام القياسية.','events'],
+      ['news','الأخبار','بيانات رسمية وتهاني وإعلانات الدوري.','news'],
+      ['book','القواعد','إزاي النقاط بتتوزع، البونص، الستريك، والشهر. وفيها قواعد البطولة كمان.','rules'],
+      ['users','قارن لاعبين','اختار لاعبين وشوف مين أقوى ضد التاني بالأرقام.','compare'],
+      ['star','الشارات','إنجازات بتتفتح مع اللعب. اختار لاعب وشوف الناقص إيه.','badges']
+    ];
+    const T = [['اضغط على أي لاعب','تفتح بطاقته: نقاطه وألقابه والستريك ومشواره وشاراته.'],['اختار اسمك من «إنت مين؟»','الموقع يفتحلك بروفايلك على طول وتتعلّم صفّك في التصنيف. للعرض بس.'],['شريط LIVE','بيعرض آخر الأحداث وهو شغال لوحده.']];
+    return '<details class="hguide"><summary><span>دليل الموقع</span><small>كل صفحة بتعمل إيه</small></summary><div class="hgl">'+G.map(x => '<div class="hgi">'+ico(x[0])+'<div><b>'+x[1]+'</b><p>'+x[2]+'</p></div><button type="button" class="btn sm" data-go="'+x[3]+'">افتح</button></div>').join('')+'</div><div class="hgt">'+T.map(x => '<p><b>'+x[0]+':</b> '+x[1]+'</p>').join('')+'</div></details>';
+  }
   function homeHtml(){
     if(ui.ld && !S.players.length) return skel('list');
     let h = meCard()+homeNext();
@@ -2779,12 +2793,13 @@ html[dir=ltr] .nt-lb{clip-path:polygon(0 0,calc(100% - 0px) 0,100% 100%,14px 100
       h += hSec('أفضل 3 لاعبين', 'rank', 'التصنيف الكامل', '<p class="hsub">'+sc+'</p><div class="podium hpod" id="hpodium">'+podHtml(top)+'</div>'); }
     const it = evAllItems()[0];
     if(it){ const key = it.l ? 'l:'+it.l.id : 'e:'+it.ev.aid; h += hSec('آخر دورة', 'events:lg:'+key, 'تفاصيل الدورة', tcardHtml(it, 0, 'c')); }
-    { const C0 = S.cups.slice().sort((a,b) => String(b.date).localeCompare(String(a.date)) || (b.n||0)-(a.n||0))[0]; h += hSec('آخر بطولة', 'events:cp', C0 ? 'تفاصيل البطولة' : 'صفحة البطولات', C0 ? cupCardHtml(C0, 0, 'c') : '<div class="emp"><p>لسه مفيش بطولات. أول بطولة هتظهر هنا.</p></div>'); }
-    const rc = recCards(4);
+    { const C0 = S.cups.slice().sort((a,b) => String(b.date).localeCompare(String(a.date)) || (b.n||0)-(a.n||0))[0]; if(C0) h += hSec('آخر بطولة', 'events:cp', 'تفاصيل البطولة', cupCardHtml(C0, 0, 'c')); }
+    const rc = recCards(2);
     if(rc) h += hSec('أرقام قياسية', 'events:rc', 'كل الأرقام', '<div class="rgrid">'+rc+'</div>');
     const nw = nList().slice(0,3);
     if(nw.length) h += hSec('آخر الأخبار', 'news', 'كل الأخبار', '<div class="hnl">'+nw.map(n => '<button type="button" class="hn" data-go="news"><span class="ntag">'+esc(nTName(n.type || 'letter'))+'</span><b>'+esc(n.title || '')+'</b><small>'+esc(nDate(n.t))+'</small></button>').join('')+'</div>');
-    h += hSec('روابط سريعة', '', '', '<div class="hql">'+[['rank','التصنيف','grid'],['events','الفعاليات','trophy'],['news','الأخبار','news'],['rules','القواعد','book'],['compare','قارن لاعبين','users'],['badges','الشارات','star']].map(x => '<button type="button" data-go="'+x[0]+'">'+ico(x[2])+'<span>'+x[1]+'</span></button>').join('')+'</div>');
+    h += '<div class="hql hql2">'+[['compare','قارن لاعبين','users'],['badges','الشارات','star']].map(x => '<button type="button" data-go="'+x[0]+'">'+ico(x[2])+'<span>'+x[1]+'</span></button>').join('')+'</div>';
+    h += guideHtml();
     const sp = spList();
     if(sp.length) h += '<section class="hsec hsp"><div class="hh2 spt"><h2>شركاء الدوري</h2></div><div class="spg">'+sp.map(x => { const inner = '<span class="spl">'+(x.img ? '<img alt="" loading="lazy" src="'+esc(x.img)+'">' : '<em class="en">'+esc(x.n.slice(0,2).toUpperCase())+'</em>')+'</span><b>'+esc(x.n)+'</b>'; return x.u ? '<a class="spn" href="'+esc(x.u)+'" target="_blank" rel="noopener sponsored">'+inner+'</a>' : '<div class="spn">'+inner+'</div>'; }).join('')+'</div></section>';
     return h+SIG;
@@ -2807,7 +2822,7 @@ html[dir=ltr] .nt-lb{clip-path:polygon(0 0,calc(100% - 0px) 0,100% 100%,14px 100
     $('homebody').addEventListener('click', e => {
       { const mb = e.target.closest('[data-me]'); if(mb){ const a = mb.getAttribute('data-me'); if(a === 'skip'){ ss('hc-meskip', '1'); putHome(); } else mePick(); return; } }
       if(e.target.closest('[data-ics]')){ nxIcs(); return; }
-      const g = e.target.closest('[data-go]'); if(g){ const p = g.getAttribute('data-go').split(':'); if(p[0] === 'events'){ ui.evTab = p[1] === 'rc' ? 'rc' : p[1] === 'cp' ? 'cp' : 'lg'; if(p[1] === 'lg') ui.evSel = p.slice(2).join(':'); } if(p[0] === 'badges'){ ranked(); const t = byId(ui.bpid) || viewList()[0] || S.players[0]; if(!t) return; setView('badges', [t.id, '']); return; } setView(p[0]); return; }
+      const g = e.target.closest('[data-go]'); if(g){ const p = g.getAttribute('data-go').split(':'); if(p[0] === 'events'){ ui.evTab = (p[1] === 'rc' || p[1] === 'cp' || p[1] === 'ch') ? p[1] : 'lg'; if(p[1] === 'lg') ui.evSel = p.slice(2).join(':'); } if(p[0] === 'badges'){ ranked(); const t = byId(ui.bpid) || viewList()[0] || S.players[0]; if(!t) return; setView('badges', [t.id, '']); return; } setView(p[0]); return; }
       const r = e.target.closest('[data-rec]'); if(r){ setView('player', r.getAttribute('data-rec')); return; }
       const d = e.target.closest('[data-id]'); if(d) openCard(d.getAttribute('data-id'));
     });
@@ -5044,7 +5059,8 @@ async function drawPlayerClassic(p){
   function playersBody(){
     const q = ui.aq.trim().toLowerCase();
     const L = ranked().filter(p => !q || p.name.toLowerCase().indexOf(q) > -1);
-    return L.length ? L.map(pcard).join('') : '<div class="empty" style="grid-column:1/-1">مفيش لاعب مطابق.</div>';
+    const lim = (q || ui.apAll) ? L.length : 12, more = L.length - lim;
+    return L.length ? L.slice(0, lim).map(pcard).join('')+(more > 0 ? '<div style="grid-column:1/-1;text-align:center"><button class="btn" type="button" data-act="pall">عرض باقي اللاعبين ('+more+')</button></div>' : '') : '<div class="empty" style="grid-column:1/-1">مفيش لاعب مطابق.</div>';
   }
   function logItem(e){
     const can = (e.ch.length || e.tt || e.snap || e.lgop) && !e.reverted_by, redo = e.type === 'undo', n = netPts(e);
@@ -5082,7 +5098,7 @@ async function drawPlayerClassic(p){
     if(ui.tab === 'news') return newsPanel();
     if(ui.tab === 'log'){
       return '<div class="ph"><div><h2>سجل العمليات</h2><p>أي عملية تقدر ترجّعها. الاسترجاع بيتسجل كعملية جديدة وبيظهر في سجل كل لاعب اتأثر.</p></div></div>'+
-        (S.log.length?'<ul class="lg">'+S.log.map(logItem).join('')+'</ul>':'<div class="box"><p class="hint">لسه مفيش عمليات. أول تعديل هتعمله هيظهر هنا.</p></div>');
+        (S.log.length?'<ul class="lg">'+S.log.slice(0, ui.logAll ? 80 : 12).map(logItem).join('')+'</ul>'+(!ui.logAll && S.log.length > 12 ? '<div style="text-align:center;margin-top:12px"><button class="btn" type="button" data-act="lall">عرض كل العمليات ('+S.log.length+')</button></div>' : ''):'<div class="box"><p class="hint">لسه مفيش عمليات. أول تعديل هتعمله هيظهر هنا.</p></div>');
     }
     if(ui.tab === 'rules'){
       const c = S.cfg, notes = S.rules.map(r => '# '+r.title+'\n'+r.items.map(i => '- '+i).join('\n')).join('\n\n');
@@ -5893,6 +5909,7 @@ async function drawPlayerClassic(p){
       await commit(() => { S.cfg = Object.assign({}, S.cfg, {maint:{on:on, msg:msg, until:un}}); }, kind === 'toggle' ? (on ? 'اتشغّل وضع الصيانة' : 'اتقفل وضع الصيانة') : 'تم حفظ رسالة الصيانة'); return; }
     const th = e.target.closest('[data-theme]'); if(th){ const k = th.getAttribute('data-theme'); if(k !== ((S.cfg && S.cfg.theme) || 'violet')) await commit(() => { S.cfg.theme = k; }, 'تم تغيير الثيم'); return; }
     const a = e.target.closest('[data-act]'); if(!a) return; const act = a.getAttribute('data-act'), pid = a.getAttribute('data-pid');
+    if(act === 'pall'){ ui.apAll = true; renderAdmin(); return; } if(act === 'lall'){ ui.logAll = true; renderAdmin(); return; }
     if(act === 'add') playerForm(null); else if(act === 'edit') playerForm(pid); else if(act === 'adj') adjForm(pid); else if(act === 'rs') restoreForm(pid); else if(act === 'del') delForm(pid); else if(act === 'tt') ttForm();
     else if(act === 'card'){ ranked(); openCard(pid, true); }
     else if(act === 'backup') backup();
