@@ -2467,6 +2467,22 @@ html body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//
 .ft{position:relative}
 .ft::after{content:"2027";display:block;text-align:center;font:800 56px/1.2 var(--body);color:rgba(255,79,154,.12);letter-spacing:.1em;direction:ltr;margin-top:10px}
 /*NY27C-END*/
+
+/*GIFT-CSS-START*/
+.hg-li{list-style:none;display:flex;justify-content:center;align-items:center;height:16px;border:0!important;padding:0!important}
+.hg{width:16px;height:16px;padding:0;border:0;background:none;cursor:pointer;opacity:.4;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.hg svg{width:12px;height:12px;display:block}
+#hg-ov{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));overflow:auto}
+#hg-ov[hidden]{display:none}
+#hg-ov .hg-c{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--pink);border-radius:16px;padding:22px 18px;text-align:center}
+#hg-ov h2{margin:8px 0 6px;font-size:22px;font-weight:700;color:#fff}
+#hg-ov p{margin:0 0 14px;color:var(--muted);font-size:14px}
+#hg-ov .hg-ic{width:56px;height:56px;color:var(--pink)}
+#hg-ov input{width:100%;box-sizing:border-box;padding:12px 14px;margin:0 0 12px;font-size:16px;text-align:center}
+#hg-ov .hg-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#hg-ov img{width:100%;border-radius:12px;border:1px solid var(--line);margin:0 0 12px;display:block}
+#hg-ov .hg-x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:14px;background:none;border:0;color:var(--muted);font-size:28px;cursor:pointer}
+/*GIFT-CSS-END*/
 </style>
 
 </head><body><div id="maint" hidden></div><div id="courtbg" aria-hidden="true"><svg viewBox="0 0 200 300" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="20" y="20" width="160" height="260" rx="4"/><path d="M20 150h160M100 80v140M20 80h160M20 220h160" /><path d="M20 150h160" stroke-width="3" stroke-dasharray="3 5"/></svg></div><div id="splash" aria-hidden="true"><svg class="sp-c" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="1"><rect class="l1" x="40" y="80" width="320" height="540" rx="4" pathLength="1"/><path class="l2" d="M40 350H360" pathLength="1"/><path class="l3" d="M40 215H360M40 485H360" pathLength="1"/><path class="l4" d="M200 215V485" pathLength="1"/></g></svg><i class="sp-ball"></i><div class="sp-m"><svg  viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ff4f9a"/><rect x="14" y="14" width="36" height="36" rx="3" fill="none" stroke="#000" stroke-width="4"/><path d="M32 14v36M14 32h36" fill="none" stroke="#000" stroke-width="4"/></svg></div><div class="sp-t"><b class="en">THE HIDDEN COURT</b><small class="en">PADEL RANKING</small></div><div class="sp-b"><i></i></div></div><script>try{if(!sessionStorage.getItem("hc_i")&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){document.getElementById("splash").classList.add("intro");sessionStorage.setItem("hc_i","1");}}catch(e){}</script><div id="root" dir="rtl" lang="ar">
@@ -6356,4 +6372,44 @@ async function drawPlayerClassic(p){
     for(var k=0;k<F.length;k++){ var f=F[k]; f.y+=f.v*dt; f.w+=dt*.6; f.x+=Math.sin(f.w)*4*dt; if(f.y>H+4){ f.y=-4; f.x=Math.random()*W; } g.beginPath(); g.arc(f.x,f.y,f.r,0,6.283); g.fill(); } }
   requestAnimationFrame(step);
 })();/*NY27B-END*/</script>
+<script>/*GIFT-START*/(function(){
+  var WA='201061759959', NEED=5, cnt=0, ICON='<svg viewBox="0 0 24 24" fill="none" stroke="#ff4f9a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19v3.5h-19zM12 9v11.5M12 9c-1-3.5-5-4.5-5-2s3 2 5 2c2 0 5 .5 5-2s-4-1.5-5 2"/></svg>';
+  function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){} return null; }
+  function place(){ var root=document.getElementById('eventsbody'); if(!root) return;
+    root.querySelectorAll('article.tc').forEach(function(a){ var n=a.querySelector('.evn'); if(!n||n.textContent.trim()!=='1') return; var ul=a.querySelector('ul.evrows'); if(!ul||ul.querySelector('.hg-li')) return;
+      var li=ul.children; var at=Math.min(3,li.length-1); if(at<1) return; var el=document.createElement('li'); el.className='hg-li'; el.innerHTML='<button type="button" class="hg" aria-label=" ">'+ICON+'</button>'; ul.insertBefore(el, li[at]); }); }
+  var mo=new MutationObserver(function(){ place(); }); var tgt=document.getElementById('eventsbody'); if(tgt) mo.observe(tgt,{childList:true,subtree:true}); place();
+  var anim=null;
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.hg'); if(!b) return; e.preventDefault(); e.stopPropagation();
+    cnt++; b.style.opacity=Math.min(1,.4+cnt*.15); if(anim) anim.cancel(); var amp=2+cnt*3;
+    try{ anim=b.animate([{transform:'rotate(0)'},{transform:'rotate('+amp+'deg) scale(1.'+cnt+')'},{transform:'rotate(-'+amp+'deg) scale(1.'+cnt+')'},{transform:'rotate(0)'}],{duration:260-cnt*25,iterations:Infinity}); }catch(x){}
+    if(cnt>=NEED){ if(anim) anim.cancel(); cnt=0; b.style.opacity=''; open(); } },true);
+  function ov(){ var o=document.getElementById('hg-ov'); if(!o){ o=document.createElement('div'); o.id='hg-ov'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); document.body.appendChild(o); } return o; }
+  function close(){ var o=document.getElementById('hg-ov'); if(o) o.hidden=true; }
+  function open(){ var o=ov(); o.hidden=false; var saved=null; try{ saved=JSON.parse(ls('hc-gift')||'null'); }catch(e){}
+    if(saved&&saved.name){ show(saved); return; }
+    o.innerHTML='<button class="hg-x" type="button" aria-label="x">×</button><div class="hg-c"><svg class="hg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19v3.5h-19zM12 9v11.5M12 9c-1-3.5-5-4.5-5-2s3 2 5 2c2 0 5 .5 5-2s-4-1.5-5 2"/></svg><h2>لقيت الهدية المستخبية!</h2><p>اكتب اسمك وهنعملك تذكرة تهنئة تبعتهالنا ونبعتلك الهدية.</p><input id="hg-name" maxlength="40" autocomplete="off" placeholder="اسمك"><div class="hg-row"><button class="btn pri" type="button" id="hg-go">اعمل تذكرتي</button></div></div>';
+    o.querySelector('.hg-x').onclick=close; document.getElementById('hg-go').onclick=function(){ var n=document.getElementById('hg-name').value.trim(); if(!n){ document.getElementById('hg-name').focus(); return; }
+      var code=''; var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; for(var i=0;i<6;i++) code+=A[Math.floor(Math.random()*A.length)];
+      var d=new Date(), ds=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+      var t={name:n,code:code,date:ds}; ls('hc-gift',JSON.stringify(t)); show(t); }; setTimeout(function(){ var i=document.getElementById('hg-name'); if(i) i.focus(); },50); }
+  function ticket(t){ var W=1080,H=1350,c=document.createElement('canvas'); c.width=W; c.height=H; var g=c.getContext('2d'), F='"IBM Plex Sans Arabic","Segoe UI",Arial,sans-serif', P='#ff4f9a';
+    g.fillStyle='#000'; g.fillRect(0,0,W,H); g.fillStyle=P; g.fillRect(0,0,W,12); g.strokeStyle='#1c1c1c'; g.lineWidth=2; g.strokeRect(28,40,W-56,H-80);
+    g.fillStyle=P; g.beginPath(); g.roundRect?g.roundRect(70,80,92,92,22):g.rect(70,80,92,92); g.fill(); g.strokeStyle='#000'; g.lineWidth=5; g.strokeRect(92,102,48,48); g.beginPath(); g.moveTo(116,102); g.lineTo(116,150); g.moveTo(92,126); g.lineTo(140,126); g.stroke();
+    g.textBaseline='alphabetic'; g.textAlign='left'; g.fillStyle='#fff'; g.font='700 44px '+F; g.fillText('THE HIDDEN COURT',186,128); g.fillStyle=P; g.font='600 24px '+F; g.fillText('HIDDEN GIFT 2027',188,166);
+    g.save(); g.translate(W/2-140,300); g.scale(11.7,11.7); g.strokeStyle=P; g.lineWidth=1.3/1; g.lineCap='round'; g.lineJoin='round'; g.stroke(new Path2D('M3.5 9h17v11.5h-17zM2.5 9h19v3.5h-19zM12 9v11.5M12 9c-1-3.5-5-4.5-5-2s3 2 5 2c2 0 5 .5 5-2s-4-1.5-5 2')); g.restore();
+    g.textAlign='center'; g.fillStyle='#fff'; g.font='700 64px '+F; g.fillText('CONGRATULATIONS',W/2,680); g.fillStyle='#bdbdbd'; g.font='500 34px '+F; g.fillText('You found the hidden gift',W/2,740);
+    g.strokeStyle='#2a2a2a'; g.setLineDash([14,12]); g.lineWidth=3; g.beginPath(); g.moveTo(90,810); g.lineTo(W-90,810); g.stroke(); g.setLineDash([]);
+    g.fillStyle='#8a8a8a'; g.font='600 26px '+F; g.fillText('WINNER',W/2,880); var fs=88; g.fillStyle='#fff'; do{ g.font='700 '+fs+'px '+F; fs-=4; }while(g.measureText(t.name).width>W-200&&fs>32); g.fillText(t.name,W/2,980);
+    g.fillStyle=P; g.font='700 40px '+F; g.fillText('TICKET #'+t.code,W/2,1070); g.fillStyle='#8a8a8a'; g.font='500 28px '+F; g.fillText(t.date,W/2,1118);
+    g.fillStyle='#bdbdbd'; g.font='500 28px '+F; g.fillText('Send this ticket to the organizer to claim your gift',W/2,1210); g.fillStyle=P; g.font='700 30px '+F; g.fillText('THEHIDDENCOURT.FUN',W/2,1262);
+    return c; }
+  function show(t){ var o=ov(); o.hidden=false; var c=ticket(t); var url=c.toDataURL('image/png');
+    o.innerHTML='<button class="hg-x" type="button" aria-label="x">×</button><div class="hg-c"><h2>مبروك يا '+t.name.replace(/[<>&"]/g,'')+'!</h2><p>ده تذكرتك. ابعتها على واتساب عشان نبعتلك الهدية.</p><img alt="" src="'+url+'"><div class="hg-row"><button class="btn pri" type="button" id="hg-wa">ابعتها على واتساب</button><button class="btn" type="button" id="hg-sv">حفظ الصورة</button></div></div>';
+    o.querySelector('.hg-x').onclick=close; var msg='لقيت الهدية المستخبية في THE HIDDEN COURT! اسمي '+t.name+' · تذكرة #'+t.code+' · '+t.date;
+    function file(cb){ c.toBlob(function(b){ cb(b?new File([b],'hidden-gift-'+t.code+'.png',{type:'image/png'}):null); },'image/png'); }
+    function dl(){ var a=document.createElement('a'); a.href=url; a.download='hidden-gift-'+t.code+'.png'; document.body.appendChild(a); a.click(); a.remove(); }
+    document.getElementById('hg-sv').onclick=dl;
+    document.getElementById('hg-wa').onclick=function(){ file(function(f){ try{ if(f&&navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],text:msg}).catch(function(){}); return; } }catch(e){} dl(); window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank'); }); }; }
+})();/*GIFT-END*/</script>
 </body></html>
