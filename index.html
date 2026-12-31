@@ -2483,6 +2483,15 @@ html body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//
 #hg-ov img{width:100%;border-radius:12px;border:1px solid var(--line);margin:0 0 12px;display:block}
 #hg-ov .hg-x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:14px;background:none;border:0;color:var(--muted);font-size:28px;cursor:pointer}
 /*GIFT-CSS-END*/
+
+.wa-join{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:var(--fg);text-decoration:none}
+.wa-join svg{width:28px;height:28px;flex:none;color:#4ade80}
+.wa-join span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.wa-join b{font-size:15px;font-weight:700;color:#fff}
+.wa-join small{font-size:12px;color:var(--muted)}
+.wa-join i{font-style:normal;font-size:22px;color:var(--muted)}
+html[dir=ltr] .wa-join i{transform:scaleX(-1)}
+.ig-join{margin-top:10px}.ig-join svg{color:#ff4f9a}
 </style>
 
 </head><body><div id="maint" hidden></div><div id="courtbg" aria-hidden="true"><svg viewBox="0 0 200 300" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="20" y="20" width="160" height="260" rx="4"/><path d="M20 150h160M100 80v140M20 80h160M20 220h160" /><path d="M20 150h160" stroke-width="3" stroke-dasharray="3 5"/></svg></div><div id="splash" aria-hidden="true"><svg class="sp-c" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="1"><rect class="l1" x="40" y="80" width="320" height="540" rx="4" pathLength="1"/><path class="l2" d="M40 350H360" pathLength="1"/><path class="l3" d="M40 215H360M40 485H360" pathLength="1"/><path class="l4" d="M200 215V485" pathLength="1"/></g></svg><i class="sp-ball"></i><div class="sp-m"><svg  viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ff4f9a"/><rect x="14" y="14" width="36" height="36" rx="3" fill="none" stroke="#000" stroke-width="4"/><path d="M32 14v36M14 32h36" fill="none" stroke="#000" stroke-width="4"/></svg></div><div class="sp-t"><b class="en">THE HIDDEN COURT</b><small class="en">PADEL RANKING</small></div><div class="sp-b"><i></i></div></div><script>try{if(!sessionStorage.getItem("hc_i")&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){document.getElementById("splash").classList.add("intro");sessionStorage.setItem("hc_i","1");}}catch(e){}</script><div id="root" dir="rtl" lang="ar">
@@ -2499,7 +2508,7 @@ html body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//
       </nav>
     </div>
 
-    <div id="v-home" hidden>
+    <div id="v-home" hidden><a class="wa-join" href="https://chat.whatsapp.com/GuMYd70xvtBGuA8QCO2w1q?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M9 9c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8c-.8-.4-1.6-1.2-2-2l.8-.8-1-2z"/></svg><span><b>انضم لجروب الواتساب</b><small>كل الأخبار والمواعيد والنتايج في مكان واحد</small></span><i aria-hidden="true">‹</i></a><a class="wa-join ig-join" href="https://www.instagram.com/thcpadel/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg><span><b>تابعنا على انستجرام</b><small><bdi>@thcpadel</bdi></small></span><i aria-hidden="true">‹</i></a>
       <header class="hero hhero" id="homehero"></header>
       <section class="tick" id="tick" aria-label="آخر الأحداث" hidden></section>
       <div id="homebody"></div>
@@ -2808,6 +2817,7 @@ html body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//
   function i18nTpl(s){ const v1 = [], v2 = []; let x = s.replace(DGX, m => { v1.push(m); return '\u0001'; }); x = x.replace(LTX, m => { v2.push(m); return '\u0002'; }); const vals = []; let a = 0, b = 0; for(const ch of x){ if(ch === '\u0001') vals.push(v1[a++]); else if(ch === '\u0002') vals.push(v2[b++]); } return {k:x.replace(/[\u0001\u0002]/g, '{}'), vals:vals}; }
   function trCore(c){ let d = EN_D[c]; if(d !== undefined) return d; const t = i18nTpl(c); d = EN_D[t.k]; if(d === undefined) return null; let i = 0; return d.replace(/\{(\d*)\}/g, (m, n) => { const v = n ? t.vals[n-1] : t.vals[i++]; return v === undefined ? '' : v.replace(/[\u0660-\u0669]/g, ch => String(ch.charCodeAt(0)-0x660)); }).replace(/\b1 (tournaments|wins|matches|partners|games|points|times|losses)\b/g, (m, w) => '1 '+(w === 'matches' ? 'match' : w.replace(/s$/, ''))); }
   function tr(s){ if(LANG !== 'en' || typeof s !== 'string' || !ARX.test(s)) return s; const lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], core = s.trim(); let r = trc.get(core); if(r === undefined){ r = trCore(core); trc.set(core, r); } return r === null ? s : lead+r+trail; }
+  Object.assign(EN_D, {"انضم لجروب الواتساب":"Join our WhatsApp group","كل الأخبار والمواعيد والنتايج في مكان واحد":"All news, schedules and results in one place","تابعنا على انستجرام":"Follow us on Instagram","نسخة انستجرام 4:5":"Instagram version 4:5","لقيت الهدية المستخبية!":"You found the hidden gift!","اكتب اسمك وهنعملك تذكرة تهنئة تبعتهالنا ونبعتلك الهدية.":"Enter your name and we'll make you a congratulations ticket. Send it to us and we'll send you the gift.","اسمك":"Your name","اعمل تذكرتي":"Make my ticket","ابعتها على واتساب":"Send it on WhatsApp","حفظ الصورة":"Save image","ده تذكرتك. ابعتها على واتساب عشان نبعتلك الهدية.":"This is your ticket. Send it on WhatsApp so we can send you the gift.","مبروك يا":"Congratulations,","إغلاق":"Close"});
   const I18N_AT = ['placeholder','aria-label','title','alt'];
   const i18nSkip = el => !el || (el.closest && el.closest('script,style,textarea,#v-admin,#splash,[data-noi18n]')) || (document.getElementById('v-admin') && !document.getElementById('v-admin').hidden);
   function trNode(n){
@@ -4559,7 +4569,11 @@ async function drawPlayerClassic(p){
     return cv;
   }
   const SH_OPTS = [['all','الكل'],['10','أفضل 10'],['5','أفضل 5'],['3','أفضل 3'],['one','لاعب واحد']];
-  const shSt = {mode:'10', cl:'sum', pid:'', tok:0, ds:'classic', ld:'table', fr:(function(){ try{ return localStorage.getItem('hc_frame') || 'round'; }catch(e){ return 'round'; } })()};
+  const IG_HANDLE = '@thcpadel';
+  function igWrap(c){ const W = 1080, H = 1350, o = document.createElement('canvas'); o.width = W; o.height = H; const g = o.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0,0,W,H); g.fillStyle = '#ff4f9a'; g.fillRect(0,0,W,8);
+    const aw = W-60, ah = H-60-120, k = Math.min(aw/c.width, ah/c.height), w = Math.round(c.width*k), h = Math.round(c.height*k); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(c, Math.round((W-w)/2), 36+Math.round((ah-h)/2), w, h);
+    g.fillStyle = '#ff4f9a'; g.font = '700 40px "IBM Plex Sans Arabic", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(IG_HANDLE, W/2, H-62); return o; }
+  const shSt = {ig:false, mode:'10', cl:'sum', pid:'', tok:0, ds:'classic', ld:'table', fr:(function(){ try{ return localStorage.getItem('hc_frame') || 'round'; }catch(e){ return 'round'; } })()};
   async function renderShare(){
     const my = ++shSt.tok, box = $('shbox'); if(!box) return;
     box.innerHTML = '<div class="shload">بنجهّز الصورة…</div>'; $('shfoot').innerHTML = '';
@@ -4575,12 +4589,13 @@ async function drawPlayerClassic(p){
       else if(shSt.mode === 'one'){ const p = byId(shSt.pid) || all[0]; if(!p) return; cv = await drawPlayer(p); name += 'player-'+p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
       else { const vl = viewList(), sfx = scopeNow() === 'season' ? ' · الشهر '+seasonShown() : '', n = shSt.mode === 'all' ? vl.length : +shSt.mode; if(!vl.length) return; cv = await drawList(vl.slice(0,n), (shSt.mode === 'all' ? 'التصنيف الكامل' : 'أفضل '+n+' لاعبين')+sfx); name += shSt.mode === 'all' ? 'ranking' : 'top'+n; }
     }catch(e){ if(my === shSt.tok) box.innerHTML = '<div class="msg">تعذر تجهيز الصورة</div>'; return; }
-    const cvs = Array.isArray(cv) ? cv : [cv], many = cvs.length > 1;
+    let cvs = Array.isArray(cv) ? cv : [cv]; const many = cvs.length > 1; if(shSt.ig){ cvs = cvs.map(igWrap); name += '-instagram'; }
     const blobs = await Promise.all(cvs.map(c => new Promise(r => c.toBlob(r, 'image/png')))); if(my !== shSt.tok || blobs.some(x => !x)) return;
     box.innerHTML = cvs.map((c,i) => '<img alt="صفحة '+(i+1)+'" src="'+c.toDataURL('image/png')+'"'+(many ? ' style="margin-bottom:12px"' : '')+'>').join('');
     const canCopy = !many && !!(navigator.clipboard && window.ClipboardItem), blob = blobs[0];
     let files = [], canShare = false; try{ files = blobs.map((b,i) => new File([b], name+(many ? '-'+(i+1) : '')+'.png', {type:'image/png'})); canShare = !!(navigator.canShare && navigator.canShare({files:files})); }catch(e){}
-    $('shfoot').innerHTML = (canShare ? '<button class="btn" type="button" id="sh-share">'+ico('share')+'مشاركة'+(many ? ' ('+cvs.length+' صفحات)' : '')+'</button>' : '') + (canCopy ? '<button class="btn" type="button" id="sh-copy">نسخ الصورة</button>' : '') + '<button class="btn pri" type="button" id="sh-save">'+ico('download')+(many ? 'حفظ كل الصفحات ('+cvs.length+')' : 'حفظ الصورة')+'</button>';
+    $('shfoot').innerHTML = '<button class="btn" type="button" id="sh-ig" aria-pressed="'+shSt.ig+'" style="'+(shSt.ig ? 'border-color:#ff4f9a;color:#ff4f9a' : '')+'">نسخة انستجرام 4:5</button>' + (canShare ? '<button class="btn" type="button" id="sh-share">'+ico('share')+'مشاركة'+(many ? ' ('+cvs.length+' صفحات)' : '')+'</button>' : '') + (canCopy ? '<button class="btn" type="button" id="sh-copy">نسخ الصورة</button>' : '') + '<button class="btn pri" type="button" id="sh-save">'+ico('download')+(many ? 'حفظ كل الصفحات ('+cvs.length+')' : 'حفظ الصورة')+'</button>';
+    $('sh-ig').onclick = () => { shSt.ig = !shSt.ig; renderShare(); };
     $('sh-save').onclick = async () => { try{ for(let i = 0; i < blobs.length; i++){ await saveFile(name+(many ? '-'+(i+1) : '')+'.png', blobs[i]); if(many) await new Promise(r => setTimeout(r, 450)); } toast(many ? 'تم حفظ الصفحات' : 'تم حفظ الصورة'); }catch(e){ if(!e || e.code !== 'declined') toast('تعذر حفظ الصورة'); } };
     if($('sh-share')) $('sh-share').onclick = async () => { try{ await navigator.share({files:files, title:'THE HIDDEN COURT'}); }catch(e){} };
     if($('sh-copy')) $('sh-copy').onclick = async () => { try{ await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]); toast('تم نسخ الصورة'); }catch(e){ toast('النسخ مش متاح هنا. احفظ الصورة بدل كده'); } };
@@ -6405,8 +6420,8 @@ async function drawPlayerClassic(p){
     g.fillStyle='#bdbdbd'; g.font='500 28px '+F; g.fillText('Send this ticket to the organizer to claim your gift',W/2,1210); g.fillStyle=P; g.font='700 30px '+F; g.fillText('THEHIDDENCOURT.FUN',W/2,1262);
     return c; }
   function show(t){ var o=ov(); o.hidden=false; var c=ticket(t); var url=c.toDataURL('image/png');
-    o.innerHTML='<button class="hg-x" type="button" aria-label="x">×</button><div class="hg-c"><h2>مبروك يا '+t.name.replace(/[<>&"]/g,'')+'!</h2><p>ده تذكرتك. ابعتها على واتساب عشان نبعتلك الهدية.</p><img alt="" src="'+url+'"><div class="hg-row"><button class="btn pri" type="button" id="hg-wa">ابعتها على واتساب</button><button class="btn" type="button" id="hg-sv">حفظ الصورة</button></div></div>';
-    o.querySelector('.hg-x').onclick=close; var msg='لقيت الهدية المستخبية في THE HIDDEN COURT! اسمي '+t.name+' · تذكرة #'+t.code+' · '+t.date;
+    o.innerHTML='<button class="hg-x" type="button" aria-label="x">×</button><div class="hg-c"><h2>مبروك يا <bdi>'+t.name.replace(/[<>&"]/g,'')+'</bdi>!</h2><p>ده تذكرتك. ابعتها على واتساب عشان نبعتلك الهدية.</p><img alt="" src="'+url+'"><div class="hg-row"><button class="btn pri" type="button" id="hg-wa">ابعتها على واتساب</button><button class="btn" type="button" id="hg-sv">حفظ الصورة</button></div></div>';
+    o.querySelector('.hg-x').onclick=close; var en=document.documentElement.getAttribute('lang')==='en'; var msg=en?('I found the hidden gift on THE HIDDEN COURT! My name is '+t.name+' · Ticket #'+t.code+' · '+t.date):('لقيت الهدية المستخبية في THE HIDDEN COURT! اسمي '+t.name+' · تذكرة #'+t.code+' · '+t.date);
     function file(cb){ c.toBlob(function(b){ cb(b?new File([b],'hidden-gift-'+t.code+'.png',{type:'image/png'}):null); },'image/png'); }
     function dl(){ var a=document.createElement('a'); a.href=url; a.download='hidden-gift-'+t.code+'.png'; document.body.appendChild(a); a.click(); a.remove(); }
     document.getElementById('hg-sv').onclick=dl;
